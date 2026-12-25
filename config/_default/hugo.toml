@@ -81,7 +81,7 @@ copyright = "2026 行书"
 
 [[menus.main]]
   identifier = "archives"
-  name = "Archives"
+  name = "归档"
   url = "archives/"
   weight = 2
   [menus.main.params]
@@ -89,7 +89,7 @@ copyright = "2026 行书"
 
 [[menus.main]]
   identifier = "categories"
-  name = "Categories"
+  name = "分类"
   url = "categories/"
   weight = 3
   [menus.main.params]
@@ -97,7 +97,7 @@ copyright = "2026 行书"
 
 [[menus.main]]
   identifier = "tags"
-  name = "Tags"
+  name = "标签"
   url = "tags/"
   weight = 4
   [menus.main.params]

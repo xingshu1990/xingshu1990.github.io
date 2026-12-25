@@ -2,6 +2,9 @@
 {{- with resources.Get "css/seo-nav.css" -}}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{- end -}}
+{{- with resources.Get "css/article-style.css" -}}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end -}}
 {{- if .IsPage -}}
 {{- $cat := "" -}}
 {{- with index .Params.categories 0 }}{{ $cat = . }}{{ end -}}

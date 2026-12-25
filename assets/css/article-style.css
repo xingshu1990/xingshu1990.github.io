@@ -1,0 +1,130 @@
+/* 正文可读性样式：沿用原 Theme Stack 时期调好的视觉风格（适配 FixIt） */
+
+/* 1. 本地 Lato 字体（英文数字） + 系统中文字体 */
+@font-face {
+  font-family: 'LatoLocal';
+  src: url('/fonts/Lato-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LatoLocal';
+  src: url('/fonts/Lato-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LatoLocal';
+  src: url('/fonts/Lato-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --fi-global-font-family: 'LatoLocal', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --fi-code-font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* 2. 正文字色与行距 */
+.single #content {
+  color: #33383d;
+  line-height: 1.9;
+  font-family: var(--fi-global-font-family);
+}
+
+/* 3. 代码块：加深背景 + 边框 + 标题栏区分 */
+.single .content .code-block.highlight {
+  background-color: #e8eef6;
+  border: 1px solid #c3d3e6;
+  border-radius: 8px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.single .content .code-block .code-header {
+  background-color: #dce7f4;
+  color: #34495e;
+  border-bottom: 1px solid #c3d3e6;
+}
+.single .content .code-block pre,
+.single .content .code-block pre.chroma {
+  background-color: transparent;
+}
+/* 未包裹 code-block 的裸 pre（流程图、纯文本输出等） */
+.single .content > pre {
+  background-color: #e8eef6;
+  border: 1px solid #c3d3e6;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+/* 4. 行内代码：玫红字 + 浅蓝灰底 + 细边框 */
+.single .content :not(pre) > code {
+  color: #c2185b;
+  background-color: #eef2f7;
+  border: 1px solid #d7e1ee;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-weight: 600;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+/* 5. 引用块：深蓝左边框提示卡片 */
+.single .content blockquote:not(.alert):not(.blockquote-center) {
+  background-color: #eef4fb;
+  border-inline-start: 5px solid #34495e;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 20px;
+  margin: 1.2rem 0;
+  color: #2c3e50;
+  box-shadow: 0 1px 3px rgba(52, 73, 94, 0.08);
+}
+.single .content blockquote:not(.alert):not(.blockquote-center) > :first-child { margin-top: 0; }
+.single .content blockquote:not(.alert):not(.blockquote-center) > :last-child { margin-bottom: 0; }
+
+/* 6. 表头加粗加深 + 正文链接下划线（排除标题锚点图标） */
+.single .content table thead th {
+  background-color: #eaf0f7;
+  font-weight: 600;
+}
+.single .content p a:not(.heading-mark):not(.footnote-ref),
+.single .content li a:not(.heading-mark) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(52, 73, 94, 0.4);
+}
+
+/* 7. 暗色模式适配（FixIt 使用 data-theme-mode） */
+html[data-theme-mode="dark"] .single #content {
+  color: rgba(255, 255, 255, 0.88);
+}
+html[data-theme-mode="dark"] .single .content .code-block.highlight,
+html[data-theme-mode="dark"] .single .content > pre {
+  background-color: #1e242b;
+  border-color: #3a4654;
+}
+html[data-theme-mode="dark"] .single .content .code-block .code-header {
+  background-color: #252d38;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: #3a4654;
+}
+html[data-theme-mode="dark"] .single .content :not(pre) > code {
+  color: #ff8fb1;
+  background-color: #2b3440;
+  border-color: #3f4c5c;
+}
+html[data-theme-mode="dark"] .single .content blockquote:not(.alert):not(.blockquote-center) {
+  background-color: #26313d;
+  border-inline-start-color: #8fb4d9;
+  color: rgba(255, 255, 255, 0.9);
+}
+html[data-theme-mode="dark"] .single .content table thead th {
+  background-color: #36424f;
+}
+html[data-theme-mode="dark"] .single .content p a:not(.heading-mark),
+html[data-theme-mode="dark"] .single .content li a:not(.heading-mark) {
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+}
