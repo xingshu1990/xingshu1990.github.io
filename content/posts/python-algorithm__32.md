@@ -18,8 +18,8 @@ lesson: 32
 
 ---
 
-> 本课定位：第三阶段「常见算法与设计思想」第 7 课。归并排序是第二种 O(n log n) 分治排序——先一路拆到单个，再两两合并排好。它稳定、不怕有序也不怕逆序，正好补上上一课[快速排序](/python-algorithm/31/)的两大短板。
-> 只需用到已学的：列表切片、`if/while`、[递归](/python-algorithm/35/)（第 22 课）、[二分查找](/python-algorithm/27/)（第 27 课）。
+> 本课定位：第三阶段「常见算法与设计思想」[第 7 课](/python-algorithm/07/)。归并排序是第二种 O(n log n) 分治排序——先一路拆到单个，再两两合并排好。它稳定、不怕有序也不怕逆序，正好补上上一课[快速排序](/python-algorithm/31/)的两大短板。
+> 只需用到已学的：列表切片、`if/while`、[递归](/python-algorithm/35/)（[第 22 课](/python-algorithm/22/)）、[二分查找](/python-algorithm/27/)（[第 27 课](/python-algorithm/27/)）。
 
 ## 一、本课学习目标
 

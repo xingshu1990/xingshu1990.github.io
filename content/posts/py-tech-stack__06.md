@@ -335,7 +335,7 @@ sorted(字典.items(), key=lambda pair: pair[1], reverse=True)
 
 `reverse` 直译"反过来"。`True` = 从大到小（排行榜就是从多到少），不写就是从小到大。
 
-> 注意 `True` 首字母大写，第 3 课强调过。
+> 注意 `True` 首字母大写，[第 3 课](/py-tech-stack/03-if/)强调过。
 
 **结果长什么样？** `ranked` 是一个**列表**，里面装的是排好序的"对"：
 

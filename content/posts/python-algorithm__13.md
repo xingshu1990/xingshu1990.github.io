@@ -28,7 +28,7 @@ lesson: 13
 4. 用 `random` 抽签、造随机数，理解「种子 seed」让结果可复现。
 5. 用 `math` 做向上/向下取整、开平方、取圆周率。
 6. 用 `os` 拼路径、判断文件夹是否存在、创建文件夹、列文件、查文件大小。
-7. 把前面学的[变量](/python-algorithm/03/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/01/)、列表、文件、异常、模块综合起来，写出一个真正能用的小工具。
+7. 把前面学的[变量](/python-algorithm/03/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/06/)、列表、文件、异常、模块综合起来，写出一个真正能用的小工具。
 8. 看懂并排查 `ModuleNotFoundError`（模块名错）、`IndexError`（空列表抽签）、`TypeError`（传错类型）三类错误。
 
 **本课必须掌握**：四个模块最常用的功能、`import` 调用方式、综合报表案例的思路。

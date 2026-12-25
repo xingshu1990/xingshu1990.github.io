@@ -15,7 +15,7 @@ lesson: 8
 > Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 8 课
 > 日期：2026-12-12｜学员：零基础 / 数学英语偏弱 → 术语先翻译成大白话，多举例
 > 实战：奶茶店「小票文字排版」——把文字拼好、切开、查找、替换
-> 前置知识：[变量](/python-algorithm/03/)、四种类型、运算、[条件判断](/python-algorithm/04/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/01/)、列表/字典（第 01—07 课）
+> 前置知识：[变量](/python-algorithm/03/)、四种类型、运算、[条件判断](/python-algorithm/04/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/06/)、列表/字典（第 01—07 课）
 
 ---
 

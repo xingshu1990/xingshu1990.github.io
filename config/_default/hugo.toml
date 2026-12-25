@@ -36,7 +36,7 @@ copyright = "2026 行书"
 [params]
   version = "1.0.X"
   description = "行书的个人博客：Python 算法、Python 技术栈、心理学与生活应用"
-  lightgallery = true
+  lightgallery = "force"
   summary_plainify = true
   collection_navigation = true
   follow = "github"

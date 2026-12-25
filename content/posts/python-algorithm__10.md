@@ -15,7 +15,7 @@ lesson: 10
 > Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 10 课
 > 日期：2026-12-13｜学员：零基础 / 数学英语偏弱 → 术语先翻译成大白话，多举例
 > 实战：奶茶店「更结实的账本」——读账本时文件找不到、某行价格写坏，程序不崩，给句人话继续干活
-> 前置知识：[变量](/python-algorithm/03/)、类型、运算、[条件判断](/python-algorithm/04/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/01/)、列表/字典、[字符串](/python-algorithm/17/)、[文件操作](/python-algorithm/09/)（第 01—09 课）
+> 前置知识：[变量](/python-algorithm/03/)、类型、运算、[条件判断](/python-algorithm/04/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/06/)、列表/字典、[字符串](/python-algorithm/17/)、[文件操作](/python-algorithm/09/)（第 01—09 课）
 
 ---
 

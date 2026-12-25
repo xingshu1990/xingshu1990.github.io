@@ -13,7 +13,7 @@ lesson: 4
 ---
 
 > 学习路线：Python 基础 → Python 实战 → Rust 基础 → [NLP](/py-tech-stack/32-nlp/) 入门
-> 本节课位置：Python 基础 · 模块一「数据容器与[循环](/py-tech-stack/02-for/)」第 4 讲（紧接第 3 课 `if` 判断）
+> 本节课位置：Python 基础 · 模块一「数据容器与[循环](/py-tech-stack/02-for/)」第 4 讲（紧接[第 3 课](/py-tech-stack/03-if/) `if` 判断）
 > 配套代码：`code/day04.py`（已在本机实跑，文中输出为真实输出）
 
 ---

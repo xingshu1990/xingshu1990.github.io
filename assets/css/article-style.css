@@ -91,11 +91,29 @@
   background-color: #eaf0f7;
   font-weight: 600;
 }
-.single .content p a:not(.heading-mark):not(.footnote-ref),
-.single .content li a:not(.heading-mark) {
+.single .content p a:not(.heading-mark):not(.footnote-ref):not(.lightgallery),
+.single .content li a:not(.heading-mark):not(.lightgallery) {
+  color: #1a5fb4;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(52, 73, 94, 0.4);
+  text-decoration-color: rgba(26, 95, 180, 0.55);
+}
+.single .content blockquote a:not(.lightgallery) {
+  color: #1a5fb4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(26, 95, 180, 0.55);
+}
+.single .content a.lightgallery {
+  display: block;
+  text-align: center;
+  margin: 1.2rem auto;
+  text-decoration: none !important;
+  cursor: zoom-in;
+}
+.single .content a.lightgallery img {
+  display: inline-block;
+  margin: 0 auto;
 }
 
 /* 7. 暗色模式适配（FixIt 使用 data-theme-mode） */
@@ -225,4 +243,24 @@ html[data-theme-mode="dark"] .single .content .code-download-box .cd-zip-btn {
 html[data-theme-mode="dark"] .single .content .code-download-box .cd-single-link {
   background: #26364a;
   color: #9ec5ff;
+}
+html[data-theme-mode="dark"] .single .content p a:not(.heading-mark):not(.lightgallery),
+html[data-theme-mode="dark"] .single .content li a:not(.heading-mark):not(.lightgallery),
+html[data-theme-mode="dark"] .single .content blockquote a:not(.lightgallery) {
+  color: #8cc8ff;
+}
+
+/* 10. 心理学术语高亮（荧光笔底纹，与玫红行内代码区分） */
+.single .content mark.term-hl {
+  background-color: #fff0a8;
+  color: #4a3500;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+html[data-theme-mode="dark"] .single .content mark.term-hl {
+  background-color: #4a3b12;
+  color: #ffe9a8;
 }

@@ -28,7 +28,7 @@ lesson: 2
 4. 看懂 Python 变量「随时能改、换了值还能换类型」的特点。
 5. 用 `f-string` 把变量塞进打印文字里，做出一张库存便签。
 
-本课**不要求**掌握：[条件判断](/python-algorithm/04/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/01/)、列表——那些是后面的课。
+本课**不要求**掌握：[条件判断](/python-algorithm/04/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/06/)、列表——那些是后面的课。
 
 ---
 

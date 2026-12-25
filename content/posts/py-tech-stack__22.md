@@ -13,7 +13,7 @@ tags:
 lesson: 22
 ---
 
-> 上一课（第 21 课）我们让机器认识了「番茄」和「西红柿」是一回事。
+> 上一课（[第 21 课](/py-tech-stack/21-rag/)）我们让机器认识了「番茄」和「西红柿」是一回事。
 > 那一课结束时，留下了两个必须解决的问题。这一课就是来解决它们的。
 
 ---
@@ -183,7 +183,7 @@ day22_data.py —— 第 22 课的公共底座
 
 运行：python day22_data.py   （单独运行只做体检打印，不改任何文件）
 """
-[import](/py-tech-stack/12-import/) math
+import math
 
 import day21_data as D21          # 第 21 课的底座：分词、共现矩阵、余弦
 
@@ -199,7 +199,7 @@ AXES = {
              "质量", "保质期", "个头", "分量", "均匀"],
     "口感": ["很甜", "很面", "炒蛋", "炖肉", "味道", "不错", "很好", "孩子"],
 }
-AXIS_NAMES = [list](/py-tech-stack/02-for/)(AXES.keys())        # ["售后", "物流", "品质", "口感"]
+AXIS_NAMES = list(AXES.keys())        # ["售后", "物流", "品质", "口感"]
 
 
 # ---------- 2. 把数据准备好 ----------
@@ -258,7 +258,7 @@ def vec(mat, w):
 def topk(vocab, mat, word, k=5, space=None):
     """
     找 word 最像的 k 个词（不算它自己）。
-    space 可以是任意「词 -> 向量」的[函数](/py-tech-stack/08-def/)；不传就用 103 维原版。
+    space 可以是任意「词 -> 向量」的函数；不传就用 103 维原版。
     返回 [(相似度, 词), ...]，从大到小。
     """
     if space is None:
@@ -281,7 +281,7 @@ def topk(vocab, mat, word, k=5, space=None):
 # ---------- 4. 单独运行时的体检 ----------
 if __name__ == "__main__":
     sents, vocab, mat, pos = load()
-    [print](/py-tech-stack/01/)("语料：%d 条留言" % len(sents))
+    print("语料：%d 条留言" % len(sents))
     print("词表：%d 个词  →  每个词的向量有 %d 个数" % (len(vocab), len(vocab)))
     print("矩阵：%d 行 × %d 列 = %d 格" % (len(vocab), len(vocab), len(vocab) ** 2))
     print()

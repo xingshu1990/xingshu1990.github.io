@@ -12,7 +12,7 @@ tags:
 lesson: 32
 ---
 
-> 本课定位：**[NLP](/py-tech-stack/35-web/) 入门⑯ 收官项目**。前面 16 课学了分词、[TF-IDF](/py-tech-stack/17-tf-idf/)、[朴素贝叶斯](/py-tech-stack/18/)、[TextRank](/py-tech-stack/19-textrank/)、聚类、共现向量、[word2vec](/py-tech-stack/23-word2vec/)、注意力、[Transformer](/py-tech-stack/25-transformer/)、生成、问答、多轮、工具调用、Agent —— 这一课不学新算法，只干一件事：**把它们组装成一个真能用的「社区团购小助手」**。一个入口、四条出路、19 条混合消息批量验收、报告和 JSON 自动落盘。
+> 本课定位：**[NLP](/py-tech-stack/17-tf-idf/) 入门⑯ 收官项目**。前面 16 课学了分词、[TF-IDF](/py-tech-stack/17-tf-idf/)、[朴素贝叶斯](/py-tech-stack/18/)、[TextRank](/py-tech-stack/19-textrank/)、聚类、共现向量、[word2vec](/py-tech-stack/23-word2vec/)、注意力、[Transformer](/py-tech-stack/25-transformer/)、生成、问答、多轮、工具调用、Agent —— 这一课不学新算法，只干一件事：**把它们组装成一个真能用的「社区团购小助手」**。一个入口、四条出路、19 条混合消息批量验收、报告和 JSON 自动落盘。
 > 学习约 60 分钟。数学只用到「分数相乘」「对数」「除法」，全部摊开手算，数学弱不用怕。
 
 ---
@@ -1427,7 +1427,7 @@ python day32_assistant.py --ask "番茄还有货吗？"
 
 `sys.argv` 是命令行参数的列表：`sys.argv[0]` 是脚本名，`sys.argv[1]` 是 `--ask`，`sys.argv[2]` 是那句话。这就是「批量跑」和「现场问」共用同一套 `handle()` 的好处 —— **一个大脑，两个入口**。
 
-> 记住：**报告要有结论、指标要有分母、文件要分「给人看」和「给程序看」。** 这是第 16 课就立的规矩，收官项目再落一遍。
+> 记住：**报告要有结论、指标要有分母、文件要分「给人看」和「给程序看」。** 这是[第 16 课](/py-tech-stack/16/)就立的规矩，收官项目再落一遍。
 
 ---
 

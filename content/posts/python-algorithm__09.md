@@ -15,7 +15,7 @@ lesson: 9
 > Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 9 课
 > 日期：2026-12-12｜学员：零基础 / 数学英语偏弱 → 术语先翻译成大白话，多举例
 > 实战：奶茶店「订单存盘 + 读回统计」——把数据写进文件长期保存，下次读回来接着用
-> 前置知识：[变量](/python-algorithm/03/)、类型、运算、[条件判断](/python-algorithm/04/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/01/)、列表/字典、[字符串](/python-algorithm/17/) split/strip（第 01—08 课）
+> 前置知识：[变量](/python-algorithm/03/)、类型、运算、[条件判断](/python-algorithm/04/)、[循环](/python-algorithm/05/)、[函数](/python-algorithm/06/)、列表/字典、[字符串](/python-algorithm/17/) split/strip（第 01—08 课）
 
 ---
 

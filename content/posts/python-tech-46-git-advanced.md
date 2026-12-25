@@ -164,7 +164,7 @@ git bisect reset        # 回到 main，一定要做！
   2) 自动 bisect：git bisect run python 测试.py，让 Git 自己跑二分。
   3) git bisect reset 回到 main。
 """
-[import](/py-tech-stack/12-import/) json
+import json
 import os
 import subprocess
 import sys

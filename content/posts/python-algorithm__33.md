@@ -110,7 +110,7 @@ lesson: 33
 
 ## 五、Python 完整实现
 
-代码在 `算法/Python/代码/第33课_双指针.py`，共 6 段。先看两个核心[函数](/python-algorithm/01/)：
+代码在 `算法/Python/代码/第33课_双指针.py`，共 6 段。先看两个核心[函数](/python-algorithm/06/)：
 
 **暴力法**（两两都试）：
 

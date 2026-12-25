@@ -13,9 +13,9 @@ tags:
 lesson: 17
 ---
 
-> **[NLP](/py-tech-stack/32-nlp/) 入门第 1 课**（NLP = Natural Language Processing，自然语言处理）
+> **[NLP](/py-tech-stack/32-nlp/) 入门[第 1 课](/py-tech-stack/01/)**（NLP = Natural Language Processing，自然语言处理）
 > 上课日期：2026-12-10
-> 上一课：第 16 课 [文本清洗](/py-tech-stack/11/)与[词频统计](/py-tech-stack/16/)·正式版 —— 我们得到了一个 `{词: 次数}` 的[字典](/py-tech-stack/05-dict/)
+> 上一课：[第 16 课](/py-tech-stack/16/) [文本清洗](/py-tech-stack/11/)与[词频统计](/py-tech-stack/16/)·正式版 —— 我们得到了一个 `{词: 次数}` 的[字典](/py-tech-stack/05-dict/)
 > 这一课：把这个字典排成"一排数字"，让电脑能算距离、算相似、算权重
 > 下一课：NLP 入门② 用这些数字做真正的情感分类（机器学习入门）
 

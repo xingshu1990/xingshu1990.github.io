@@ -18,9 +18,9 @@ lesson: 40
 
 ---
 
-> 本课定位：第三阶段「常见算法与设计思想」第 17 课。承接第25课图（邻接表）、第36课[回溯](/python-algorithm/36/)、第38课贪心、第39课[动态规划](/python-algorithm/39/)。
+> 本课定位：第三阶段「常见算法与设计思想」[第 17 课](/python-algorithm/17/)。承接[第25课](/python-algorithm/25/)图（邻接表）、[第36课](/python-algorithm/36/)[回溯](/python-algorithm/36/)、[第38课](/python-algorithm/38/)贪心、[第39课](/python-algorithm/39/)[动态规划](/python-algorithm/39/)。
 > 一句话：**无权图找最少几条路用 BFS（一层层扩散、先到即最短）；带权图找最快几分钟用 Dijkstra（贪心挑最近点 + 松弛）。**
-> 学员背景：零基础、数学较弱——本课只用字典、列表、[函数](/python-algorithm/01/)、[循环](/python-algorithm/05/)、if、min，不引入新语法。
+> 学员背景：零基础、数学较弱——本课只用字典、列表、[函数](/python-algorithm/06/)、[循环](/python-algorithm/05/)、if、min，不引入新语法。
 
 ## 一、本课学习目标
 

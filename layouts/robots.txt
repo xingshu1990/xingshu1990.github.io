@@ -1,5 +1,17 @@
+# Allow all search engine crawlers
 User-agent: *
 Allow: /
+
+# Block tag and category pages to prevent duplicate content
+Disallow: /tags/
+Disallow: /categories/
+Disallow: /archives/
+Disallow: /search/
+Disallow: /links/
+
+# Block auxiliary / duplicate listing pages
+Disallow: /posts/
+Disallow: /page/
 Disallow: /*link/
 Disallow: /*offline/
 Disallow: /*404.html$

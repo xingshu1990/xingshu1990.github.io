@@ -191,7 +191,7 @@ print("'Python' == 'python' 吗？", "Python" == "python")   # False
 2. **切片不含终点**。`[0:3]` 是"要 3 个"，不是"到第 3 个"。这个坑第 6 课已经踩过一次，这里再确认一次。
 3. **`in` 是大小写敏感的**。`"TH" in "Python"` 是 `False`。所以待会儿洗完菜必须统一大小写。
 
-> **小提醒**：`in` 在字符串里查的是"内容"，跟第 5 课字典里 `in` 只查"键"完全不同。同一个字，两种用法，别混。
+> **小提醒**：`in` 在字符串里查的是"内容"，跟[第 5 课](/py-tech-stack/05-dict/)字典里 `in` 只查"键"完全不同。同一个字，两种用法，别混。
 
 ---
 
@@ -292,7 +292,7 @@ print("原始内容：", dirty)             # 输出    张伟       ← 空格�
 
 这就是为什么光有 `strip()` 不够，中间的空格得靠后面的 `split()` 来解决。
 
-> **第 7 课的那句老话再说一遍**：凡是 `input()` 拿到的东西，后面都跟一个 `.strip()`。因为用户手一抖就多打个空格，而你永远发现不了。
+> **[第 7 课](/py-tech-stack/07/)的那句老话再说一遍**：凡是 `input()` 拿到的东西，后面都跟一个 `.strip()`。因为用户手一抖就多打个空格，而你永远发现不了。
 
 ---
 
@@ -1258,7 +1258,7 @@ clean_orders.append(new_order)
 
 **第 5 题**：`clean_text` 函数最后为什么要写 `return text`，不写会怎样？
 
-> 答案：不写就交回 `None`（第 8 课）。调用处 `washed = clean_text(raw)` 会得到 `None`，接着 `washed.split()` 就报 `AttributeError: 'NoneType' object has no attribute 'split'`。**这就是"跑完没报错但结果全空"的典型原因。**
+> 答案：不写就交回 `None`（[第 8 课](/py-tech-stack/08-def/)）。调用处 `washed = clean_text(raw)` 会得到 `None`，接着 `washed.split()` 就报 `AttributeError: 'NoneType' object has no attribute 'split'`。**这就是"跑完没报错但结果全空"的典型原因。**
 
 ---
 
