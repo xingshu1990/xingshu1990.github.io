@@ -1,5 +1,5 @@
 ---
-title: "第 08 课 · 字符串处理"
+title: "第8课｜字符串处理"
 url: "/python-algorithm/08/"
 slug: "08"
 date: 2026-12-12

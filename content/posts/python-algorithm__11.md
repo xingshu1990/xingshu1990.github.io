@@ -1,5 +1,5 @@
 ---
-title: "第 11 课 · 模块与包：让代码分工协作"
+title: "第11课｜模块与包：让代码分工协作"
 url: "/python-algorithm/11/"
 slug: "11"
 date: 2026-12-13

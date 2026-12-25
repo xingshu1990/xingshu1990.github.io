@@ -1,5 +1,5 @@
 ---
-title: "第 4 课 ｜ 让电脑'反复问，直到条件不满足'：`while` 循环"
+title: "第4课｜让电脑'反复问，直到条件不满足'：`while` 循环"
 url: "/py-tech-stack/04-while/"
 slug: "04-while"
 date: 2026-12-07

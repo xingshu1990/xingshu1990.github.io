@@ -1,5 +1,5 @@
 ---
-title: "第14课 ｜ 算法的基本概念"
+title: "第14课｜算法的基本概念"
 url: "/python-algorithm/14/"
 slug: "14"
 date: 2026-12-14

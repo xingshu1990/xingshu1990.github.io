@@ -1,5 +1,5 @@
 ---
-title: "第30课 · 插入排序"
+title: "第30课｜插入排序"
 url: "/python-algorithm/30/"
 slug: "30"
 date: 2026-12-19

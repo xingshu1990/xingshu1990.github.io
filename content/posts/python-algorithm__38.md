@@ -1,5 +1,5 @@
 ---
-title: "第 38 课：贪心算法"
+title: "第38课｜贪心算法"
 url: "/python-algorithm/38/"
 slug: "38"
 date: 2026-12-22

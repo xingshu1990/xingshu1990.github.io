@@ -1,5 +1,5 @@
 ---
-title: "第 07 课 · 列表、元组、字典与集合"
+title: "第7课｜列表、元组、字典与集合"
 url: "/python-algorithm/07/"
 slug: "07"
 date: 2026-12-11

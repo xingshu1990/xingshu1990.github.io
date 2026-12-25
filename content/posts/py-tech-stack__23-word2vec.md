@@ -1,5 +1,5 @@
 ---
-title: "第 23 课 ｜ 从「数邻居」到「猜上下文」：word2vec 直觉与词向量算术"
+title: "第23课｜从「数邻居」到「猜上下文」：word2vec 直觉与词向量算术"
 url: "/py-tech-stack/23-word2vec/"
 slug: "23-word2vec"
 date: 2026-12-13

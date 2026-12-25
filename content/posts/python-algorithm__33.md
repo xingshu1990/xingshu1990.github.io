@@ -1,5 +1,5 @@
 ---
-title: "第 33 课：双指针"
+title: "第33课｜双指针"
 url: "/python-algorithm/33/"
 slug: "33"
 date: 2026-12-20

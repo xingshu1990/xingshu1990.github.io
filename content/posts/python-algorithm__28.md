@@ -1,5 +1,5 @@
 ---
-title: "第 28 课 · 冒泡排序"
+title: "第28课｜冒泡排序"
 url: "/python-algorithm/28/"
 slug: "28"
 date: 2026-12-18

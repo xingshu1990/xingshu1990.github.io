@@ -1,5 +1,5 @@
 ---
-title: "第32课 综合实战：把整条 NLP 线串成一个小助手"
+title: "第32课｜综合实战：把整条 NLP 线串成一个小助手"
 url: "/py-tech-stack/32-nlp/"
 slug: "32-nlp"
 date: 2026-12-17

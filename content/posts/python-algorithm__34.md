@@ -1,5 +1,5 @@
 ---
-title: "第 34 课：滑动窗口"
+title: "第34课｜滑动窗口"
 url: "/python-algorithm/34/"
 slug: "34"
 date: 2026-12-21

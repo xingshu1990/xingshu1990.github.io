@@ -1,5 +1,5 @@
 ---
-title: "第 03 课 · Python 运算符与表达式（让变量真正算起来）"
+title: "第3课｜Python 运算符与表达式（让变量真正算起来）"
 url: "/python-algorithm/03/"
 slug: "03"
 date: 2026-12-10

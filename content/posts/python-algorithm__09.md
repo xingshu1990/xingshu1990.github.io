@@ -1,5 +1,5 @@
 ---
-title: "第 09 课 · 文件操作"
+title: "第9课｜文件操作"
 url: "/python-algorithm/09/"
 slug: "09"
 date: 2026-12-12

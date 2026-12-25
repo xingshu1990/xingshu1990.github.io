@@ -1,5 +1,5 @@
 ---
-title: "第 3 课 ｜ 让电脑学会'看情况办事'：条件判断 `if` / `elif` / `else`"
+title: "第3课｜让电脑学会'看情况办事'：条件判断 `if` / `elif` / `else`"
 url: "/py-tech-stack/03-if/"
 slug: "03-if"
 date: 2026-12-07

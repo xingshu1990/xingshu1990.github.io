@@ -1,5 +1,5 @@
 ---
-title: "第 15 课 ｜ 时间复杂度与空间复杂度"
+title: "第15课｜时间复杂度与空间复杂度"
 url: "/python-algorithm/15/"
 slug: "15"
 date: 2026-12-15

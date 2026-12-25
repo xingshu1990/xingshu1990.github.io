@@ -1,5 +1,5 @@
 ---
-title: "第 15 课 批量生成 Word 通知单 + 自动发邮件"
+title: "第15课｜批量生成 Word 通知单 + 自动发邮件"
 url: "/py-tech-stack/15-word/"
 slug: "15-word"
 date: 2026-12-09

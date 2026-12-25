@@ -1,5 +1,5 @@
 ---
-title: "第23课 二叉搜索树（BST）"
+title: "第23课｜二叉搜索树（BST）"
 url: "/python-algorithm/23/"
 slug: "23"
 date: 2026-12-17

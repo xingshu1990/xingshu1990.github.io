@@ -1,5 +1,5 @@
 ---
-title: "第 8 课 ｜ 函数 `def`：把一套动作打包成一个'按钮'"
+title: "第8课｜函数 `def`：把一套动作打包成一个'按钮"
 url: "/py-tech-stack/08-def/"
 slug: "08-def"
 date: 2026-12-08

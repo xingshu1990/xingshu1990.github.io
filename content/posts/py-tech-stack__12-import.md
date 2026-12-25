@@ -1,5 +1,5 @@
 ---
-title: "第 12 课 ｜ 模块与 import：把别人的工具箱借过来用"
+title: "第12课｜模块与 import：把别人的工具箱借过来用"
 url: "/py-tech-stack/12-import/"
 slug: "12-import"
 date: 2026-12-08

@@ -1,5 +1,5 @@
 ---
-title: "第 14 课 ｜ 批量处理 Excel：45 行台账 → 一张能交差的月报"
+title: "第14课｜批量处理 Excel：45 行台账 → 一张能交差的月报"
 url: "/py-tech-stack/14-excel/"
 slug: "14-excel"
 date: 2026-12-09

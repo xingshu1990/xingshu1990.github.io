@@ -1,5 +1,5 @@
 ---
-title: "第 2 课｜收纳盒与流水线：列表（list）和 for 循环"
+title: "第2课｜收纳盒与流水线：列表（list）和 for 循环"
 url: "/py-tech-stack/02-for/"
 slug: "02-for"
 date: 2026-12-07

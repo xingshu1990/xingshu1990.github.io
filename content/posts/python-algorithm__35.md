@@ -1,5 +1,5 @@
 ---
-title: "第 35 课：递归"
+title: "第35课｜递归"
 url: "/python-algorithm/35/"
 slug: "35"
 date: 2026-12-21
