@@ -25,7 +25,7 @@ lesson: 45
 ## 一、本课学习目标
 
 1. 用 `sys.getsizeof` 说清「对象开销」：为什么一个整数占 28 字节、空集合占 216 字节。
-2. 用 `tracemalloc` 实测同样 10 万个整数放进 list / tuple / set / dict / 生成器各占多少内存。
+2. 用 `tracemalloc` 实测同样 10 万个整数放进 list / tuple / set / dict / <mark class="term-hl">生成器</mark>各占多少<mark class="term-hl">内存</mark>。
 3. 理解「引用计数」：`del` 撕的是名字（取件单），不是对象本身；有别名时内存不降。
 4. 理解「生成器」：不一次造全部，而是「要一个产一个」，把 O(n) 内存压到 O(1)。
 5. 能在真实大日志场景用流式读代替全读，并说清省内存约 228 倍的实测依据。

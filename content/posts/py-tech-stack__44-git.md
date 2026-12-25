@@ -26,11 +26,11 @@ lesson: 44
 
 ## 一句话说清本课的「最小可验证闭环」
 
-在 `code/` 目录运行 `python day44_mini.py`：看到「直接推 main 被钩子拒绝（`remote: 分支保护拒绝：main 只接受 PR 合并提交…`）」→「提 PR 把 `feature/导出` 推到 `refs/pull/1/head`」→「0 票合并被拒」→「老李评审通过 + CI `Ran 2 tests … OK`」→「合并提交 `Merge PR #1` 推上 main」→「附注标签 `v1.1.0` 推送成功，`git describe --tags` 输出 `v1.1.0`」。这条链跑通，本课闭环就通了。
+在 `code/` 目录运行 `python day44_mini.py`：看到「直接推 main 被钩子拒绝（`remote: 分支保护拒绝：main 只接受 PR 合并提交…`）」→「提 <mark class="term-hl">PR</mark> 把 `feature/导出` 推到 `refs/pull/1/head`」→「0 票合并被拒」→「老李评审通过 + CI `Ran 2 tests … OK`」→「合并提交 `Merge PR #1` 推上 main」→「附注标签 `v1.1.0` 推送成功，`git describe --tags` 输出 `v1.1.0`」。这条链跑通，本课闭环就通了。
 
 上一课（第 43 课）我们把本地仓库连到了「云端」：`push`、`pull`、`clone`、远程分支、冲突。但那时候 `main` 是**谁都能直接推**的——你本人在 main 上改一行、`git push` 就上去了。现实里的团队不是这样：`main` 是发布线，直接改会把别人的活顶掉，没测试的代码也会跟着上线。
 
-本课给 `main` 装一扇门：**Pull Request（合并请求）**是唯一的进门方式；门上有四道闸门（非作者评审、CI 检查、不落后 main、无冲突）；出门发布要挂**标签（tag）**；出了 bug 要发补丁版，用 **cherry-pick** 把修复摘到维护分支。全部在本机用裸仓库 + 一个 `pre-receive` 钩子真实复现——它和 [Git](/py-tech-stack/42-git/)Hub 的分支保护规则是同一套逻辑。
+本课给 `main` 装一扇门：**Pull Request（合并请求）**是唯一的进门方式；门上有四道闸门（非作者评审、CI 检查、不落后 main、无冲突）；出门发布要挂**标签（tag）**；出了 bug 要发补丁版，用 **cherry-pick** 把修复摘到维护分支。全部在本机用裸仓库 + 一个 `pre-receive` 钩子真实复现——它和 [Git](/py-tech-stack/42-git/)Hub 的<mark class="term-hl">分支保护</mark>规则是同一套逻辑。
 
 ## 生活化引入：公司大门为什么不能谁都能刷
 

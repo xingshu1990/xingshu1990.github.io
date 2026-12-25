@@ -667,7 +667,7 @@ ModuleNotFoundError: No module named 'day30_data'
 
 **结论（已写进 README「交付形态说明」与「已知局限」）：**
 
-1. v2.1.0 的交付形态是**本机开发 / 本机部署的可编辑安装**；
+1. v2.1.0 的<mark class="term-hl">交付</mark>形态是**本机开发 / 本机部署的可编辑安装**；
 2. 要产出真正可分发的 wheel，必须把 10 个老模块（`day18_data / day18_train / day18_predict / day20_data / day20_cluster / day17_data / day17_tfidf / day30_data / day31_agent / day31_data` 及其上游 `day16_clean / day19_data / day29_dialog / day30_tools / day31_planner`）与数据文件（`标注留言.csv`、`留言/`、`停用词.txt` 等）搬进包——那是下一站的工作；
 3. **交付验收的价值就在这**：不离开目录测一遍，你根本不知道自己的包是个"只能在家里用"的包。
 
@@ -1123,7 +1123,7 @@ $ python -m unittest assistant34.tests.test_delivery -v
 | 自动生成接口文档 | 没有 | FastAPI：`/docs` 自带 |
 | 多线程 / 并发 | `ThreadingHTTPServer` | Flask：`threaded=True`；FastAPI：ASGI 事件循环 + 线程池 |
 
-**所以问题不是"框架好不好"，而是"你愿不愿意用 23 个第三方依赖，换掉这几百行杂活"。** 下面把两种框架各写一遍，再用同一批请求实测。
+**所以问题不是"框架好不好"，而是"你愿不愿意用 23 个第三方依赖，换掉这几百行杂活"。** 下面把两种<mark class="term-hl">框架</mark>各写一遍，再用同一批请求实测。
 
 ### 6.2 Flask 门面：`code/day35_flask_app.py`
 

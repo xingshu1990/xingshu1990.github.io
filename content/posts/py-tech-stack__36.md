@@ -826,7 +826,7 @@ print(resources.asset_path("停用词.txt"))
 print(len(day16_clean.STOPWORDS))
 ```
 
-看到 `...\code\assistant34\assets\停用词.txt` 与 `124`（文件里 127 行非空，有 3 个重复词，去重后 124 个）。注意 `留言/` 目录下共 13 个文件：12 条 `.txt` 留言 + `说明.md`；`day17_data.load_notes` 只认 `*.txt`，`说明.md` 是第 16 课用来演示「扩展名过滤」的，一起打包没坏处（`assets/留言/*` 两行 glob 都配了）。
+看到 `...\code\assistant34\assets\停用词.txt` 与 `124`（文件里 127 行非空，有 3 个重复词，去重后 124 个）。注意 `留言/` 目录下共 13 个文件：12 条 `.txt` 留言 + `说明.md`；`day17_data.load_notes` 只认 `*.txt`，`说明.md` 是第 16 课用来演示「扩展名过滤」的，一起<mark class="term-hl">打包</mark>没坏处（`assets/留言/*` 两行 glob 都配了）。
 
 ---
 
@@ -3520,7 +3520,7 @@ bash 才是 `export SHOP_PORT=9000`。
 | 第 35 课 | 项目交付与轻量 Web 框架对照 | `pyproject.toml` / `requirements*.txt` / `README.md` / `__main__.py` / `test_delivery.py` / 三框架对照 / wheel 2.1.0（49,196 字节） | 69 个 | 可 `pip install -e .`（只支持 `-e`） |
 | **第 36 课** | **打成可独立分发的包（收官）** | `legacy/` 27 模块 / `assets/` 17 文件 / `resources.py` / `package-data` / `test_packaging.py` / wheel 2.2.0（156,203 字节） | **75 个** | **`pip install .` 与 `-e` 都可用；全新 venv 75 测试全绿** |
 
-把四课串成一句话：**第 33 课让代码「能对外服务」，第 34 课让代码「能被测试守护」，第 35 课让代码「能被安装交付」，第 36 课让代码「离开你家也能活」。** 这就是「工程化」四个字的全部内容：不是写更多功能，而是让已有的功能可复现、可验证、可搬运。
+把四课串成一句话：**第 33 课让代码「能对外服务」，第 34 课让代码「能被测试守护」，第 35 课让代码「能被安装交付」，第 36 课让代码「离开你家也能活」。** 这就是「<mark class="term-hl">工程化</mark>」四个字的全部内容：不是写更多功能，而是让已有的功能可复现、可验证、可搬运。
 
 
 ---
