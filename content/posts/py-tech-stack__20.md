@@ -12,8 +12,8 @@ tags:
 lesson: 20
 ---
 
-> 线路：Python · NLP 入门④
-> 上一课：第 19 课 关键词提取 TextRank（70 节点 / 236 边共现图 / 总分恒 70）
+> 线路：Python · [NLP](/py-tech-stack/32-nlp/) 入门④
+> 上一课：第 19 课 [关键词提取](/py-tech-stack/19-textrank/) TextRank（70 节点 / 236 边共现图 / 总分恒 70）
 > 本课：不用人工给标签，把 40 条留言**自动分成 6 堆**，并说清「为什么是 6 堆」
 > 全部代码在 `code/` 下，本机 Python 3.13.14 实跑，文中输出与真实输出逐字一致
 
@@ -25,8 +25,8 @@ lesson: 20
 
 | 课次 | 方法 | 它回答的问题 | 前提 |
 |---|---|---|---|
-| 第 17 课 | TF-IDF | 「这个词在这条留言里有多特别」 | 无 |
-| 第 18 课 | 朴素贝叶斯 | 「这条留言是好评还是差评」 | **必须有人先标好 40 条** |
+| 第 17 课 | [TF-IDF](/py-tech-stack/17-tf-idf/) | 「这个词在这条留言里有多特别」 | 无 |
+| 第 18 课 | [朴素贝叶斯](/py-tech-stack/18/) | 「这条留言是好评还是差评」 | **必须有人先标好 40 条** |
 | 第 19 课 | TextRank | 「群里本周在聊什么词」 | 无 |
 | **第 20 课** | **聚类** | **「这 40 条留言能分成几类话题」** | **不需要任何标签** |
 
@@ -454,7 +454,7 @@ day20_handcalc.py —— 第 20 课：手算一个 4 条留言的小例子，全
 
 运行：python day20_handcalc.py
 """
-from fractions import Fraction
+from fractions [import](/py-tech-stack/12-import/) Fraction
 import math
 
 # ---------- 1. 迷你语料：4 条留言，4 个词的词典 ----------
@@ -474,7 +474,7 @@ def to_vec(tokens):
 
 
 def show_vec(name, vec):
-    print("  %s = (%s)   ← %s" % (name, ", ".join(str(x) for x in vec),
+    [print](/py-tech-stack/01/)("  %s = (%s)   ← %s" % (name, ", ".join(str(x) for x in vec),
                                  "、".join("%s×%d" % (w, c) for w, c in zip(VOCAB, vec) if c)))
 
 

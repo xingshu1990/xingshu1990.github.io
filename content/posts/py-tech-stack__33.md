@@ -20,7 +20,7 @@ lesson: 33
 
 ---
 
-> 本课定位：Python 工程化① —— 第 32 课的 `handle()` 只能在自己电脑上「摆摊」，这一课给它租门面、请前台、装监控、配独立工具箱。NLP 入门 16 课已收官，从这里开始进入「工程化 + 服务化」。
+> 本课定位：Python 工程化① —— 第 32 课的 `handle()` 只能在自己电脑上「摆摊」，这一课给它租门面、请前台、装监控、配独立工具箱。[NLP](/py-tech-stack/32-nlp/) 入门 16 课已收官，从这里开始进入「工程化 + 服务化」。
 
 ---
 
@@ -77,7 +77,7 @@ AttributeError: 'int' object has no attribute 'strip'
 
 为什么？`handle()` 里有一句 `if not (text or "").strip():`——`123` 是数字，数字没有 `strip`（去空格）这个方法，于是当场抛异常。在你的命令行里，这只意味着「打了一行红字」；可要是挂到网上，**任何一个路人发一个数字过来，服务就挂一次**。
 
-> 本课的最小可验证闭环（先记住这个终点）：**浏览器或程序访问 `http://127.0.0.1:8765/` → 发一句话 → 收到 JSON 回复；发一条坏请求 → 收到 400/413/500 的 JSON，服务不死；打开 `服务日志.log` 查得到这一单。**
+> 本课的最小可验证闭环（先记住这个终点）：**浏览器或程序访问 `http://127.0.0.1:8765/` → 发一句话 → 收到 [JSON](/py-tech-stack/10-json/) 回复；发一条坏请求 → 收到 400/413/500 的 JSON，服务不死；打开 `服务日志.log` 查得到这一单。**
 
 ---
 
@@ -375,7 +375,7 @@ if __name__ == "__main__":
 |---|---|---|---|
 | `ValueError` | value 值 + error 错 | 值不对 | `int("abc")` |
 | `TypeError` | type 类型 | 类型不对（拿文字当数字用） | `"a" + 1` |
-| `KeyError` | key 钥匙（字典的键） | 字典里没这把钥匙 | `{"a":1}["b"]` |
+| `KeyError` | key 钥匙（[字典](/py-tech-stack/05-dict/)的键） | 字典里没这把钥匙 | `{"a":1}["b"]` |
 | `ZeroDivisionError` | zero 零 + division 除法 | 除以零 | `1 / 0` |
 | `FileNotFoundError` | file 文件 + not found 没找到 | 文件不存在 | `open("不存在的文件.txt")` |
 | `JSONDecodeError` | JSON + decode 解码 | 这串文字不是合法 JSON | `json.loads("{bad")` |
@@ -457,7 +457,7 @@ except:            # 什么都抓
     return "出错了"
 ```
 
-实测：`swallow_all(add_one, "a")` 返回「出错了」，调用方以为没事；更狠的是函数里把 `total` 拼成 `totle`，裸 `except` 也会把 `UnboundLocalError` 吞掉，函数「正常」返回 0——**不报错，但结果是错的**。
+实测：`swallow_all(add_one, "a")` 返回「出错了」，调用方以为没事；更狠的是[函数](/py-tech-stack/08-def/)里把 `total` 拼成 `totle`，裸 `except` 也会把 `UnboundLocalError` 吞掉，函数「正常」返回 0——**不报错，但结果是错的**。
 
 > 记住三条铁律：① 只抓你认识的异常；② 抓到了要么记日志、要么给用户一句人话；③ 完整堆栈只进日志，不进给用户的响应。
 

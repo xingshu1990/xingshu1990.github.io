@@ -39,6 +39,25 @@ copyright = "2026 行书"
   lightgallery = true
   summary_plainify = true
   collection_navigation = true
+  follow = "github"
+
+  [params.share]
+    enable = false
+    Twitter = false
+    Facebook = false
+    Weibo = false
+
+  [params.social]
+    [params.social.github]
+      url = "https://github.com/xingshu1990"
+      title = "GitHub"
+      weight = 1
+    [params.social.xiaohongshu]
+      url = "https://www.xiaohongshu.com/"
+      title = "小红书"
+      weight = 2
+      [params.social.xiaohongshu.icon]
+        src = "lib/simple-icons/icons/xiaohongshu.svg"
 
   [params.author]
     name = "行书"
@@ -54,6 +73,9 @@ copyright = "2026 行书"
   [params.custom_partials]
     head = ["seo-head.html"]
     post_content_after = ["seo-internal-links.html"]
+
+  [params.footer]
+    social = true
 
   [params.home]
     [params.home.posts]

@@ -12,7 +12,7 @@ tags:
 lesson: 18
 ---
 
-> 线路：Python 线 ｜ 阶段：NLP 入门② ｜ 承接第 17 课「词袋向量与 TF-IDF」
+> 线路：Python 线 ｜ 阶段：[NLP](/py-tech-stack/32-nlp/) 入门② ｜ 承接第 17 课「[词袋向量](/py-tech-stack/17-tf-idf/)与 TF-IDF」
 > 本课全部代码在本机 Python 3.10.0 实跑通过，文中输出与真实输出逐字一致。
 
 ---
@@ -580,7 +580,7 @@ if __name__ == "__main__":
 with open(OUT, "w", encoding="utf-8-sig", newline="") as f:
 ```
 
-- `utf-8-sig`：给 Excel 看的 CSV 必须带 BOM，否则中文乱码（第 16 课踩过这个坑）
+- `utf-8-sig`：给 [Excel](/py-tech-stack/14-excel/) 看的 CSV 必须带 BOM，否则中文乱码（第 16 课踩过这个坑）
 - `newline=""`：不加它，Windows 下每行会多出一个空行
 
 **② 前 12 条就是第 17 课那 12 条**
@@ -597,7 +597,7 @@ with open(OUT, "w", encoding="utf-8-sig", newline="") as f:
 
 ### 8.1 为什么要扩词典
 
-第 16 课那张词典是给「词频统计」用的，36 个词，偏**业务名词**：团长、苹果、自提点、缺货、配送……
+第 16 课那张词典是给「[词频统计](/py-tech-stack/16/)」用的，36 个词，偏**业务名词**：团长、苹果、自提点、缺货、配送……
 
 但情感分类真正需要的是**带情绪的词**：满意、失望、太差、不值、点赞、生气……
 
@@ -1003,7 +1003,7 @@ P(差评) = 14 / 30 = 0.4667     log = -0.7621
 word_count[label].update(tokens)
 ```
 
-这是第 5 课字典知识的复用，但有个坑：`dict.update()` 是**覆盖**，`Counter.update()` 是**累加**。
+这是第 5 课[字典](/py-tech-stack/05-dict/)知识的复用，但有个坑：`dict.update()` 是**覆盖**，`Counter.update()` 是**累加**。
 
 ```python
 d = {"a": 1}

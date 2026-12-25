@@ -13,7 +13,7 @@ tags:
 lesson: 29
 ---
 
-> 本课定位：NLP 入门⑬。第 28 课的问答模型只会单轮：问一句、答一句，答完就忘。这一课**不改模型结构**（Transformer block 3152 个参数一字未动），只补三样东西：把历史拼进模板、给历史设预算、用三把尺子评多轮。
+> 本课定位：[NLP](/py-tech-stack/32-nlp/) 入门⑬。第 28 课的问答模型只会单轮：问一句、答一句，答完就忘。这一课**不改模型结构**（[Transformer](/py-tech-stack/25-transformer/) block 3152 个参数一字未动），只补三样东西：把历史拼进模板、给历史设预算、用三把尺子评多轮。
 > 一句话记住：**模型本身没有记忆，所谓「记得上一句」，是每一轮都把前几轮按模板重新喂一遍；上下文管理的全部工作就是「存好、拼对、砍准」。**
 
 ---
@@ -80,7 +80,7 @@ lesson: 29
 |---|---|---|
 | ① 词表缺字 | 132 个词里没有「那」「呢」 | 追问句一进来就被静默丢掉两个字 |
 | ② 没见过多轮模板 | 训练时只见过「一段前缀接一个 `<A>`」 | 前面挂着几轮历史的长模板它没见过 |
-| ③ 没有存历史的地方 | 代码里根本没有 `history` 这个变量 | 上一句说完就忘 |
+| ③ 没有存历史的地方 | 代码里根本没有 `history` 这个[变量](/py-tech-stack/01/) | 上一句说完就忘 |
 
 **最小可验证闭环是什么？**
 
@@ -873,7 +873,7 @@ words = list(w28) + sorted(NEW_WORDS)      # 老 132 个在前，新词 ['呢', 
 
 `sorted(["那", "呢"])` 按 Unicode 编码排出来是 `['呢', '那']`，所以 呢=132、那=133。**老词编号不变，是热启动能成立的前提**：第 28 课存档里 `Wg` 的第 i 行就是第 i 个词的打分模板，编号一乱，学过的全废。
 
-**④ 新词向量 = 老邻居的平均。**
+**④ 新[词向量](/py-tech-stack/22/) = 老邻居的平均。**
 
 ```python
 vecs = [space28[n] for n, _c in neighbors[w].items() if n in space28]
@@ -901,7 +901,7 @@ space[w] = [sum(v[k] for v in vecs) / len(vecs) for k in range(DIM)]
 **新增或改动了什么：** 新增 `day29_context.py`：
 
 1. `Turn = namedtuple("Turn", ["q", "a"])`：一轮就是一个「问题词列表 + 答案词列表」的小盒子。
-2. 三个计数函数：`count_turn_tokens` / `count_history_tokens` / `count_context_tokens`。
+2. 三个计数[函数](/py-tech-stack/08-def/)：`count_turn_tokens` / `count_history_tokens` / `count_context_tokens`。
 3. `manage_history(history, policy, n, budget)`：六种策略——`full`（全留）、`last`（最近 n 轮）、`no_history`（不带）、`questions_only`（只留问题、答案清空）、`budget`（按 token 预算从最旧丢整轮）；策略名写错抛 `ValueError`。
 4. `make_long_history()`：造一段 8 轮、80 token 的长对话，专门用来看「越聊越长」。
 5. `cut_mid_turn()`：**错误示范**——把拼好的 token 串从左边硬切，会把某一轮拦腰砍断。

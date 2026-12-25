@@ -23,7 +23,7 @@ lesson: 46
 
 > 一句话定位：前两课解决了「怎么和别人一起改」（分支、PR、Fork），这节课解决「一个人也能用的四件后悔药和分身术」——**出错了能定位、能同时开几条线、能引用别人的库、能捞回删掉的东西**。
 
-把 Git 想象成一家**账本店**：
+把 [Git](/py-tech-stack/42-git/) 想象成一家**账本店**：
 
 | 生活场景 | Git 工具 | 解决的问题 |
 |---|---|---|
@@ -62,7 +62,7 @@ lesson: 46
 
 ### 2.1 问题驱动：为什么不用 `git log` 一个个翻？
 
-假设上线后客户投诉「打九折算错了」，你翻日志发现最近改了 12 次提交，肉眼逐个 `git checkout` + 跑测试，最坏要试 12 次。bisect 把「线性找」变成「二分找」：**只要能写自动化测试（能判断好/坏），就能让 Git 自动二分**。
+假设上线后客户投诉「打九折算错了」，你翻[日志](/py-tech-stack/33/)发现最近改了 12 次提交，肉眼逐个 `git checkout` + 跑测试，最坏要试 12 次。bisect 把「线性找」变成「二分找」：**只要能写自动化测试（能判断好/坏），就能让 Git 自动二分**。
 
 ### 2.2 三个术语先翻译成人话
 
@@ -157,7 +157,7 @@ git bisect reset        # 回到 main，一定要做！
   2) 自动 bisect：git bisect run python 测试.py，让 Git 自己跑二分。
   3) git bisect reset 回到 main。
 """
-import json
+[import](/py-tech-stack/12-import/) json
 import os
 import subprocess
 import sys

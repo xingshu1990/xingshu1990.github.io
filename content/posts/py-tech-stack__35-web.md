@@ -18,7 +18,7 @@ lesson: 35
 
 ---
 
-> 本课定位：Python 工程化③（NLP 入门 16 课与工程化①② 已完成）。上一课（第 34 课）把散装脚本收进 `assistant34` 包（v2.0.0，62 个测试）；本课把它升到 **v2.1.0**：补齐交付三件套（`README.md` / `requirements.txt` / `pyproject.toml`）、加命令行入口、本地 `pip install -e .` 实测、测试扩到 **69 个**，再把同一份 `ChatService` 分别挂到 **标准库 / Flask / FastAPI** 三种 HTTP 门面上逐条对照。
+> 本课定位：Python 工程化③（[NLP](/py-tech-stack/32-nlp/) 入门 16 课与工程化①② 已完成）。上一课（第 34 课）把散装脚本收进 `assistant34` 包（v2.0.0，62 个测试）；本课把它升到 **v2.1.0**：补齐交付三件套（`README.md` / `requirements.txt` / `pyproject.toml`）、加命令行入口、本地 `pip install -e .` 实测、测试扩到 **69 个**，再把同一份 `ChatService` 分别挂到 **标准库 / Flask / FastAPI** 三种 HTTP 门面上逐条对照。
 >
 > 一句话：**代码能跑只算完成一半；别人能装上、看得懂、测得过、契约对得上，才算交付。**
 
@@ -47,12 +47,12 @@ lesson: 35
 |---|---|---|---|
 | "你这菜里都放了什么？有没有花生、香菜？" | **配料表**，写清每样原料和克数 | 依赖清单：跑起来要装哪些第三方包、什么版本 | `requirements.txt` |
 | "怎么加热？保质期多久？出了问题找谁？" | **说明书** | 安装步骤、启动命令、接口怎么调、已知缺点 | `README.md` |
-| "叫什么名字、哪一版、怎么扫码上架？" | **包装标签 + 条码 + 货架安装方式** | 包名、版本号、打包配置、安装入口 | `pyproject.toml` |
+| "叫什么名字、哪一版、怎么扫码上架？" | **包装标签 + 条码 + 货架安装方式** | 包名、版本号、[打包](/py-tech-stack/08-def/)配置、安装入口 | `pyproject.toml` |
 
 还有两样东西是隐形的：
 
 - **试吃台**：客人不用进后厨，在门口舀一勺就能尝——对应**命令行入口** `python -m assistant34 --ask "番茄还有货吗？"`；
-- **质检报告**：每批货出厂前抽检，坏一箱就亮红灯——对应 **69 个 unittest 测试**，其中 7 个专门检查"标签、说明书、配料表有没有写错"。
+- **质检报告**：每批货出厂前抽检，坏一箱就亮红灯——对应 **69 个 [unittest](/py-tech-stack/34-unittest/) 测试**，其中 7 个专门检查"标签、说明书、配料表有没有写错"。
 
 上一课我们的 `assistant34` 就像"微信上喊一声能送"的私房菜：在 `code/` 目录里跑得挺好，但一离开这个目录就迷路（后文会实测到真实的报错）。本课就是把它送进便利店。
 
@@ -63,14 +63,14 @@ lesson: 35
 | 英文 | 直译 / 读音 | 大白话（它解决什么问题） | 本课哪里出现 |
 |---|---|---|---|
 | distribution | 发行物（dis-tri-bu-tion） | **pip 用的名字**，可带连字符：`shop-assistant` | `pip show shop-assistant` |
-| package | 包（pak-ij） | **import 用的名字**：`assistant34`；两者可以完全不同 | `import assistant34` |
+| package | 包（pak-ij） | **[import](/py-tech-stack/12-import/) 用的名字**：`assistant34`；两者可以完全不同 | `import assistant34` |
 | metadata | 元数据（meta-data） | 描述"这个包是什么"的数据：名字、版本、作者 | wheel 里的 `METADATA` |
 | build backend | 构建后端 | 打包的"施工队"，真正动手把源码装盒 | `setuptools.build_meta` |
 | build isolation | 隔离构建 | pip 临时搭个干净棚子装施工队，不污染你的环境 | `Installing build dependencies` |
 | editable install | 可编辑安装 | 只放一个"指针"指向源码，改代码立刻生效（`-e`） | `pip install -e .` |
 | wheel | 车轮 / `.whl` 包 | 已经装好盒的"盒饭"，解压即用 | `shop_assistant-2.1.0-py3-none-any.whl` |
 | sdist | 源码包 | 只装源码的"食材包"，装的时候还要现场做 | `.tar.gz`（本课未用） |
-| entry point | 入口点 | "从命令名找到 Python 函数"的那张对照表 | `[project.scripts]` |
+| entry point | 入口点 | "从命令名找到 Python [函数](/py-tech-stack/40-http-api/)"的那张对照表 | `[project.scripts]` |
 | console script | 命令行脚本 | 装完后多出来的那个命令：`shop-assistant` | `assistant34.__main__:main` |
 | semver | 语义化版本 | `主.次.修` 三位数字，各管一类改动 | `2.0.0 → 2.1.0` |
 | dependency | 依赖 | 你的代码要用到的别人的包 | `dependencies = []` |
@@ -80,7 +80,7 @@ lesson: 35
 | WSGI / ASGI | 两个"插座标准" | 框架和服务器之间的统一接口；Flask 用 WSGI，FastAPI 用 ASGI | 第六节 |
 | route | 路由 | "哪个网址交给哪个函数处理" | `@app.post("/api/chat")` |
 | validation | 校验 | 进门先检查格式对不对（是不是字符串、缺没缺字段） | Pydantic `ChatIn` |
-| exception handler | 异常处理器 | 框架出错时先经过它，好把错误格式改成我们的契约 | `@app.exception_handler` |
+| exception handler | [异常](/py-tech-stack/33/)处理器 | 框架出错时先经过它，好把错误格式改成我们的契约 | `@app.exception_handler` |
 | framework | 框架 | 替你干杂活（解析请求、生成文档）的成套工具 | Flask / FastAPI |
 | boilerplate | 样板代码 | 每个项目都要重复写的固定套路 | 标准库门面里解析 JSON 的那 40 行 |
 

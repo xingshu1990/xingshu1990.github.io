@@ -90,7 +90,7 @@ from day18_data import tokenize18
 | 概念 | 英语 | 大白话 | 解决什么问题 |
 |---|---|---|---|
 | 依赖闭包 | dependency closure | 你直接用的 11 个是「直接朋友」，朋友还有朋友……全部加起来 27 个 | 搬家不能只搬直接朋友，否则朋友的朋友找不到就 `ImportError` |
-| 相对导入 | relative import | `from . import day30_data`：点号 = 「就在我这个文件夹里找」 | 包被装到任何地方，都能在包内部找到同伴 |
+| 相对导入 | relative [import](/py-tech-stack/12-import/) | `from . import day30_data`：点号 = 「就在我这个文件夹里找」 | 包被装到任何地方，都能在包内部找到同伴 |
 | 子包 | subpackage | 包里的文件夹再带一个 `__init__.py`，就是「包中包」 | 把 27 个老模块收进 `assistant34/legacy/`，不污染顶层命名空间 |
 | 包数据 | package data | 代码之外的 `.txt` / `.csv` / `.html`，也是包的一部分 | 数据文件跟着 wheel 一起走，装到哪都在 |
 | 包内定位 | `importlib.resources.files()` | 不问「我在哪个盘」，只问「我自己这个包里有什么」 | 替代 `os.path.join(HERE, ...)` 和「往上两级找项目根」 |
@@ -100,7 +100,7 @@ from day18_data import tokenize18
 
 另外两个必须会的词：
 
-- **`package-data`**：`pyproject.toml` 里的一段配置，告诉打包工人「除了 `.py`，这些数据文件也要塞进 wheel」。不写它，setuptools 默认只收 `.py`。
+- **`package-data`**：`pyproject.toml` 里的一段配置，告诉[打包](/py-tech-stack/08-def/)工人「除了 `.py`，这些数据文件也要塞进 wheel」。不写它，setuptools 默认只收 `.py`。
 - **`SemVer`（语义化版本）**：`主.次.修`。本课 `2.1.0 → 2.2.0` 只动「次」，因为只是新增了「可独立安装」的能力，旧接口一个没破坏。
 
 ---
@@ -114,7 +114,7 @@ from day18_data import tokenize18
 | 3 | 把 27 个老模块搬进包并改相对导入 | 新写 `day36_migrate.py` → 生成 `assistant34/legacy/` | 27 个文件、54 行导入改写、5 处数据路径改写 | 20 |
 | 4 | 把数据搬进包并统一入口 | 复制到 `assistant34/assets/`；新写 `resources.py` | `asset_path("停用词.txt")` 指向包内；`STOPWORDS` 124 个 | 15 |
 | 5 | 改 3 个门面 + 删桥接 + 升版本 | `router.py` / `task.py` / `feedback.py` / `__init__.py` | `__init__.py` 里 0 行 `sys.path`；版本 2.2.0 | 10 |
-| 6 | 拔掉藏在代码里的「项目根」假设 | `config.py` 默认路径、`assistant.py` 输出目录 | 默认首页指向 `assets/day33_page.html` 且存在；日志写运行目录 | 15 |
+| 6 | 拔掉藏在代码里的「项目根」假设 | `config.py` 默认路径、`assistant.py` 输出目录 | 默认首页指向 `assets/day33_page.html` 且存在；[日志](/py-tech-stack/33/)写运行目录 | 15 |
 | 7 | 让打包工人把数据带上；升级/新增测试 | `pyproject.toml` 加 `packages` 与 `package-data`；改 `test_delivery.py` / `test_regression.py`；新增 `test_packaging.py` | 源码树 75 个测试全绿；`test_packaging` 6 个全绿 | 20 |
 | 8 | 在源码树验收 | 跑全量测试 | `Ran 75 tests in 2.817s` / `OK` | 5 |
 | 9 | 在全新隔离 venv 验收「能独立安装」 | 新写 `day36_venv_check.py` | `Successfully installed shop-assistant-2.2.0`；无关目录 `-I` 跑通 75 测试；`shop-assistant.exe --version` → `assistant34 2.2.0` | 20 |
@@ -133,7 +133,7 @@ from day18_data import tokenize18
 
 为什么强调「隔离」：主环境 `code/` 里装的是可编辑版，而且当前目录就是 `code/`——老模块、数据文件、`pyproject.toml` 全在旁边，在主环境测「能不能独立运行」等于在自家厨房里问「外卖能不能送到」：自欺欺人。
 
-执行三步（Windows，Git Bash 写法）：
+执行三步（Windows，[Git](/py-tech-stack/42-git/) Bash 写法）：
 
 ```bash
 # ① 新建空 venv（里面只有 pip，没有 code/ 在 sys.path 里）
@@ -758,7 +758,7 @@ if __name__ == "__main__":
 
 ## 八、第 4 步：数据进 `assets/` 与 `resources.py`——为什么不叫 `data/`（约 15 分钟）
 
-**这一步解决什么问题**：老模块用 `os.path.join(HERE, "停用词.txt")` 读数据，前提是「数据跟 `.py` 在同一层」。搬进 `legacy/` 后，数据在 `assistant34/assets/`，跟 `legacy/*.py` 不在同一层；而且装进 `site-packages` 后 `__file__` 的位置也变了。需要一个统一、跟包走的定位函数。
+**这一步解决什么问题**：老模块用 `os.path.join(HERE, "停用词.txt")` 读数据，前提是「数据跟 `.py` 在同一层」。搬进 `legacy/` 后，数据在 `assistant34/assets/`，跟 `legacy/*.py` 不在同一层；而且装进 `site-packages` 后 `__file__` 的位置也变了。需要一个统一、跟包走的定位[函数](/py-tech-stack/40-http-api/)。
 
 **新增或改动什么**：新增 `assistant34/resources.py`，用标准库 `importlib.resources.files("assistant34")` 拿到包根目录，再拼 `assets/...`。
 
@@ -1605,7 +1605,7 @@ if __name__ == "__main__":
 
 第 35 课的 `test_delivery.py` 只有一条路：打开 `code/pyproject.toml` 读 version。在源码树里没问题；可 `pip install .` 之后，测试文件住在 `site-packages/assistant34/tests/`，往上两级是 `site-packages/`，那里**没有 `pyproject.toml`、没有 `README.md`、没有 `requirements.txt`**——7 个交付测试会挂一片。
 
-`test_delivery.py` 的解法：用 `SOURCE_TREE = os.path.isfile(PYPROJECT)` 判断环境，写一个 `project_meta()` 把两种数据源归一成同一本字典：
+`test_delivery.py` 的解法：用 `SOURCE_TREE = os.path.isfile(PYPROJECT)` 判断环境，写一个 `project_meta()` 把两种数据源归一成同一本[字典](/py-tech-stack/05-dict/)：
 
 | 断言项 | 源码树模式（读文件） | 安装态模式（读 `importlib.metadata`） |
 |---|---|---|

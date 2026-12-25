@@ -44,7 +44,7 @@ lesson: 34
 
 | 步 | 解决什么问题 | 新增内容 | 验证点 | 预计耗时 |
 |---|---|---|---|---|
-| 1 | 「类」到底是什么，和函数差在哪 | `class` / `__init__` / `self` / 类属性 vs 实例属性 / 继承 / `@classmethod` | `day34_class_basics.py` 5 段输出 | 15 分钟 |
+| 1 | 「类」到底是什么，和[函数](/py-tech-stack/08-def/)差在哪 | `class` / `__init__` / `self` / 类属性 vs 实例属性 / 继承 / `@classmethod` | `day34_class_basics.py` 5 段输出 | 15 分钟 |
 | 2 | 把写死的数字请出代码 | `assistant34/config.py`：默认值 < `SHOP_*` 环境变量 < 命令行 | `day34_config_demo.py` 配置表 | 20 分钟 |
 | 3 | 把散文件收成一个包 | `assistant34/` 包、`__init__.py`、相对导入 `from . import data` | `day34_inspect.py` 打印 `__name__` / `__package__` | 20 分钟 |
 | 4 | 用类收拢服务层 | `ChatService(config, handler)`，上限/日志路径从配置读 | `day34_service_demo.py` 4 条输入 | 15 分钟 |
@@ -72,7 +72,7 @@ lesson: 34
 |---|---|---|---|
 | class | 克拉斯 | 类 / 图纸 | 扳手的模具图纸 |
 | instance | 因斯腾斯 | 实例 / 对象 | 按图纸造出来的那一把扳手 |
-| attribute | 阿特里比尤特 | 属性（对象身上的变量） | 扳手上的刻度、这把扳手的编号 |
+| attribute | 阿特里比尤特 | 属性（对象身上的[变量](/py-tech-stack/01/)） | 扳手上的刻度、这把扳手的编号 |
 | method | 麦瑟德 | 方法（写在类里的函数） | 扳手能做的动作（拧、松） |
 | `__init__` | 因尼特 | 初始化方法：造对象时自动跑一次 | 出厂时贴标签、装电池 |
 | `self` | 塞欧夫 | 「这个对象自己」 | 我手里这一把 |
@@ -288,7 +288,7 @@ issubclass(ServiceError, Exception) = True
    - `b.service_name = b-专用`
    - `a.service_name = assistant34`（没被影响）
    - `ChatServiceLite.service_name = assistant34`（类属性也没被影响）
-3. 这个「遮住」在 Python 里叫 **属性遮蔽（shadowing）**。读属性时先找实例自己的字典，找不到再找类的字典。
+3. 这个「遮住」在 Python 里叫 **属性遮蔽（shadowing）**。读属性时先找实例自己的[字典](/py-tech-stack/05-dict/)，找不到再找类的字典。
 
 用一张表总结：
 
@@ -298,7 +298,7 @@ issubclass(ServiceError, Exception) = True
 | 属于谁 | 类本身，所有实例共用 | 每个实例各自一份 |
 | 典型用途 | 出厂默认值、常量表（`Config.DEFAULTS`） | 运行时会变的状态（`requests`、`max_text`） |
 | 改了会怎样 | 所有没被实例遮蔽的对象都看到新值 | 只影响这一个对象 |
-| 危险点 | 如果值是可变的（list / dict），所有实例会串数据（见下一节） | 忘了在 `__init__` 里初始化就直接用 → `AttributeError` |
+| 危险点 | 如果值是可变的（[list](/py-tech-stack/02-for/) / dict），所有实例会串数据（见下一节） | 忘了在 `__init__` 里初始化就直接用 → `AttributeError` |
 
 #### ③ `a.requests = 1 ｜ b.requests = 1` 为什么不是 2？
 

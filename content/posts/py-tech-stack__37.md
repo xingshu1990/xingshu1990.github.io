@@ -31,7 +31,7 @@ lesson: 37
 |---|---|---|---|
 | 服务员 | 客人点完菜要等后厨 20 分钟，服务员不会站在灶台前干等，转身去招呼下一桌 | 线程 / 协程（`ThreadPoolExecutor` / `asyncio`） | 把「等」的时间叠起来 |
 | 一口锅 | 后厨只有一口锅，一次只能炒一个菜；多叫 3 个厨师挤在一口锅前也没用 | GIL（全局解释器锁） | 解释「为什么多线程救不了纯计算」 |
-| 另一间厨房 | 真要多口锅同时炒，就得再开一间厨房：要重新搬设备（启动开销），食材要打包送过去（pickle） | 进程（`ProcessPoolExecutor`） | 让 CPU 任务真正多核并行 |
+| 另一间厨房 | 真要多口锅同时炒，就得再开一间厨房：要重新搬设备（启动开销），食材要[打包](/py-tech-stack/08-def/)送过去（pickle） | 进程（`ProcessPoolExecutor`） | 让 CPU 任务真正多核并行 |
 
 一句话记住：**「等」的时候多开窗口；「算」的时候多开厨房；窗口和厨房用错，钱花了活没干快。**
 
@@ -43,8 +43,8 @@ lesson: 37
 | 2 | 「等」能不能叠起来？ | `ThreadPoolExecutor` 三种写法：`submit` / `map` / `as_completed` | 8 个等待任务 1.603 秒 → 0.203 秒（7.91 倍） | 12 分钟 |
 | 3 | 为什么线程救不了「算」？ | GIL 概念 + 共享计数器竞态 + `Lock` | 4 线程加速比 0.89 倍；无锁丢 4,695 次、加锁恒 10,000 | 12 分钟 |
 | 4 | 怎么真正多核并行？ | `ProcessPoolExecutor`、pickle 限制、`__main__` 保护 | 4 进程 2.061 秒 → 0.870 秒（2.37 倍） | 12 分钟 |
-| 5 | 能不能一个线程同时等很多事？ | `async def` / `await` / `asyncio.gather` / 事件循环 | 1.634 秒 → 0.218 秒（7.51 倍）；误用 `time.sleep` 退化回 1.605 秒 | 12 分钟 |
-| 6 | 手上只有同步函数怎么办？ | `asyncio.to_thread` | 1.615 秒 → 0.206 秒（7.86 倍）；ChatService 并发不加速 | 8 分钟 |
+| 5 | 能不能一个线程同时等很多事？ | `async def` / `await` / `asyncio.gather` / 事件[循环](/py-tech-stack/02-for/) | 1.634 秒 → 0.218 秒（7.51 倍）；误用 `time.sleep` 退化回 1.605 秒 | 12 分钟 |
+| 6 | 手上只有同步[函数](/py-tech-stack/40-http-api/)怎么办？ | `asyncio.to_thread` | 1.615 秒 → 0.206 秒（7.86 倍）；ChatService 并发不加速 | 8 分钟 |
 | 7 | 真实业务里选哪个？ | 第 36 课 `ChatService` × 5700 次压测 | 串行 1.819 / 线程 2.330 / 进程 0.944 / asyncio 2.146 秒 | 10 分钟 |
 | 8 | 这些倍数怎么算出来的？ | `Fraction` 精确分数、Amdahl 定律、启动开销模型 | 4 核上限 3.08 倍；启动模型 2.75 倍 | 8 分钟 |
 | 9 | 写错了会怎样？ | 11 个高频坑现场复现 | 每个坑都有真实报错或真实耗时 | 10 分钟 |
@@ -438,7 +438,7 @@ if __name__ == "__main__":
 | `results = [f.result() for f in futures]` | 按提交顺序逐个提货 | `result()` 会阻塞到那个任务完成；提货顺序由你决定 |
 | `list(ex.map(io_task, range(count)))` | 像内置 `map`，但每个元素分给线程池并发做 | 返回迭代器，`list()` 才真正等齐；结果顺序与输入一致 |
 | `for fut in as_completed(futures):` | 谁先完成谁先出来 | 顺序不保证；适合「先到先处理」或给每个任务加超时 |
-| `futures = {ex.submit(io_task, i): i for i in range(count)}` | 用字典把提货单映射回任务编号 | `as_completed` 只给你 Future，要自己找回它是第几个 |
+| `futures = {ex.submit(io_task, i): i for i in range(count)}` | 用[字典](/py-tech-stack/05-dict/)把提货单映射回任务编号 | `as_completed` 只给你 Future，要自己找回它是第几个 |
 | `threading.current_thread().name / .ident` | 打印当前线程名和线程编号 | 这是「真的多线程」的直接证据，不是猜的 |
 | `thread_name_prefix="窗口"` | 线程名变成 `窗口_0`、`窗口_1`… | 默认名是 `ThreadPoolExecutor-0_0`，难认 |
 
@@ -643,7 +643,7 @@ GIL 相关事实：sys.getswitchinterval() = 0.0050 秒（5 毫秒）
 | 代码 | 作用 | 为什么这么写 |
 |---|---|---|
 | `sys.getswitchinterval()` | 读出「解释器多久考虑换一次线程」 | 本机 0.005 秒；这是「考虑换」不是「必须换」 |
-| `threads_cpu(workers, count)` | 和上一站一模一样的线程池，只把任务换成 `cpu_task` | 控制变量：只换任务类型，才能说明问题出在任务上 |
+| `threads_cpu(workers, count)` | 和上一站一模一样的线程池，只把任务换成 `cpu_task` | 控制[变量](/py-tech-stack/01/)：只换任务类型，才能说明问题出在任务上 |
 | `serial_cpu()` | 串行基线，用来算加速比 | 每次跑都会有一点波动，所以加速比只看量级 |
 | `value = counter[0]` / `time.sleep(0)` / `counter[0] = value + 1` | 把 `+=` 拆成读、改、写三步，中间故意让出一次 | 见下方「为什么不用 `counter[0] += 1` 直接跑」 |
 | `with lock:` | 抢到锁才执行三步，执行完自动放锁 | 同一时刻只允许一个线程进来，保证原子性 |
