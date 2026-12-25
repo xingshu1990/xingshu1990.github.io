@@ -41,9 +41,10 @@
   border: 1px solid #c3d3e6;
   border-radius: 8px;
   box-shadow: none;
-  overflow: hidden;
+  overflow: visible;
 }
 .single .content .code-block .code-header {
+  position: static;
   background-color: #dce7f4;
   color: #34495e;
   border-bottom: 1px solid #c3d3e6;
@@ -69,7 +70,7 @@
   padding: 1px 5px;
   font-weight: 600;
   font-size: 0.9em;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 /* 5. 引用块：深蓝左边框提示卡片 */
@@ -127,4 +128,17 @@ html[data-theme-mode="dark"] .single .content table thead th {
 html[data-theme-mode="dark"] .single .content p a:not(.heading-mark),
 html[data-theme-mode="dark"] .single .content li a:not(.heading-mark) {
   text-decoration-color: rgba(255, 255, 255, 0.45);
+}
+
+/* 8. 窄中屏顶部菜单防溢出：收起小图标、收紧间距，保证「日期计算器」与搜索按钮完整可见 */
+@media screen and (max-width: 1280px) {
+  #header-desktop nav.nav-main {
+    overflow: visible;
+  }
+  #header-desktop nav.nav-main .menu-link i {
+    display: none;
+  }
+  #header-desktop nav.nav-main > .menu > .menu-item > .menu-link {
+    padding-inline: 0.6rem;
+  }
 }
