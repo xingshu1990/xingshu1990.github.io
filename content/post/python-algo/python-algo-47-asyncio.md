@@ -1,7 +1,7 @@
 ---
 title: "第47课｜异步编程：asyncio 单线程事件循环与限流实战"
-url: "/p/python-algo-47-asyncio/"
-slug: "python-algo-47-asyncio"
+url: "/python-algorithm/47-asyncio/"
+slug: "47-asyncio"
 date: 2026-12-25
 description: "本课定位：第四阶段第 6 课。上一课（第 46 课）我们用 threading 开多个线程重叠 I/O 等待，讲清了 GIL 与锁；这一课换一套更轻的发动机——异步编程（asyncio）：只开 1 个线程，靠「遇到等待就…"
 tags:
@@ -11,6 +11,11 @@ tags:
 categories:
   - Python算法
 draft: false
+---
+> **本课图解**（点击可放大）
+
+![第47课 异步编程 全流程图解](/images/lessons/python-algorithm/47-asyncio.png)
+
 ---
 > **本课定位**：第四阶段第 6 课。上一课（第 46 课）我们用 `threading` 开多个线程重叠 I/O 等待，讲清了 GIL 与锁；这一课换一套更轻的发动机——**异步编程（`asyncio`）**：只开 **1 个线程**，靠「遇到等待就切去做别的」同时照看成千上万个任务。课程代码本机 `python`（Python 3.13.14）实跑通过，退出码 0，文中输出均逐字核对真实运行结果。
 

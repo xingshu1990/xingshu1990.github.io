@@ -1,7 +1,7 @@
 ---
 title: "第46课｜Git 协作进阶③：bisect、worktree、submodule 与 reflog 救援"
-url: "/p/python-tech-46-git-advanced/"
-slug: "python-tech-46-git-advanced"
+url: "/py-tech-stack/46-git-advanced/"
+slug: "46-git-advanced"
 date: 2026-12-24
 description: "0. 先说这节课解决什么（生活化引入） 一句话定位：前两课解决了「怎么和别人一起改」（分支、PR、Fork），这节课解决「一个人也能用的四件后悔药和分身术」——出错了能定位、能同时开几条线、能引用别人的库、能捞回删掉的东…"
 tags:
@@ -11,6 +11,11 @@ tags:
 categories:
   - Python技术栈
 draft: false
+---
+> **本课图解**（点击可放大）
+
+![第46课 Git 协作进阶 全图解](/images/lessons/py-tech-stack/46-git-advanced.png)
+
 ---
 ## 0. 先说这节课解决什么（生活化引入）
 
