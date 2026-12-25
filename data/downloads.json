@@ -1,0 +1,1262 @@
+{
+  "/py-tech-stack/01/": {
+    "lesson": 1,
+    "zip": "/downloads/py-tech-stack/lesson-1/py-tech-stack-lesson-1-source.zip",
+    "zip_size_kb": 1.1,
+    "file_count": 1,
+    "singles": [
+      {
+        "name": "day01.py",
+        "url": "/downloads/py-tech-stack/lesson-1/day01.py"
+      }
+    ]
+  },
+  "/py-tech-stack/02-for/": {
+    "lesson": 2,
+    "zip": "/downloads/py-tech-stack/lesson-2/py-tech-stack-lesson-2-source.zip",
+    "zip_size_kb": 1.9,
+    "file_count": 1,
+    "singles": [
+      {
+        "name": "day02.py",
+        "url": "/downloads/py-tech-stack/lesson-2/day02.py"
+      }
+    ]
+  },
+  "/py-tech-stack/03-if/": {
+    "lesson": 3,
+    "zip": "/downloads/py-tech-stack/lesson-3/py-tech-stack-lesson-3-source.zip",
+    "zip_size_kb": 2.0,
+    "file_count": 1,
+    "singles": [
+      {
+        "name": "day03.py",
+        "url": "/downloads/py-tech-stack/lesson-3/day03.py"
+      }
+    ]
+  },
+  "/py-tech-stack/04-while/": {
+    "lesson": 4,
+    "zip": "/downloads/py-tech-stack/lesson-4/py-tech-stack-lesson-4-source.zip",
+    "zip_size_kb": 2.6,
+    "file_count": 1,
+    "singles": [
+      {
+        "name": "day04.py",
+        "url": "/downloads/py-tech-stack/lesson-4/day04.py"
+      }
+    ]
+  },
+  "/py-tech-stack/05-dict/": {
+    "lesson": 5,
+    "zip": "/downloads/py-tech-stack/lesson-5/py-tech-stack-lesson-5-source.zip",
+    "zip_size_kb": 1.8,
+    "file_count": 1,
+    "singles": [
+      {
+        "name": "day05.py",
+        "url": "/downloads/py-tech-stack/lesson-5/day05.py"
+      }
+    ]
+  },
+  "/py-tech-stack/06/": {
+    "lesson": 6,
+    "zip": "/downloads/py-tech-stack/lesson-6/py-tech-stack-lesson-6-source.zip",
+    "zip_size_kb": 2.3,
+    "file_count": 1,
+    "singles": [
+      {
+        "name": "day06.py",
+        "url": "/downloads/py-tech-stack/lesson-6/day06.py"
+      }
+    ]
+  },
+  "/py-tech-stack/07/": {
+    "lesson": 7,
+    "zip": "/downloads/py-tech-stack/lesson-7/py-tech-stack-lesson-7-source.zip",
+    "zip_size_kb": 1.9,
+    "file_count": 1,
+    "singles": [
+      {
+        "name": "day07.py",
+        "url": "/downloads/py-tech-stack/lesson-7/day07.py"
+      }
+    ]
+  },
+  "/py-tech-stack/08-def/": {
+    "lesson": 8,
+    "zip": "/downloads/py-tech-stack/lesson-8/py-tech-stack-lesson-8-source.zip",
+    "zip_size_kb": 6.1,
+    "file_count": 2,
+    "singles": [
+      {
+        "name": "day08_contacts.py",
+        "url": "/downloads/py-tech-stack/lesson-8/day08_contacts.py"
+      },
+      {
+        "name": "day08.py",
+        "url": "/downloads/py-tech-stack/lesson-8/day08.py"
+      }
+    ]
+  },
+  "/py-tech-stack/09/": {
+    "lesson": 9,
+    "zip": "/downloads/py-tech-stack/lesson-9/py-tech-stack-lesson-9-source.zip",
+    "zip_size_kb": 7.4,
+    "file_count": 3,
+    "singles": [
+      {
+        "name": "day09.py",
+        "url": "/downloads/py-tech-stack/lesson-9/day09.py"
+      },
+      {
+        "name": "day09_contacts.py",
+        "url": "/downloads/py-tech-stack/lesson-9/day09_contacts.py"
+      },
+      {
+        "name": "day09_encoding.py",
+        "url": "/downloads/py-tech-stack/lesson-9/day09_encoding.py"
+      }
+    ]
+  },
+  "/py-tech-stack/10-json/": {
+    "lesson": 10,
+    "zip": "/downloads/py-tech-stack/lesson-10/py-tech-stack-lesson-10-source.zip",
+    "zip_size_kb": 6.8,
+    "file_count": 2,
+    "singles": [
+      {
+        "name": "day10.py",
+        "url": "/downloads/py-tech-stack/lesson-10/day10.py"
+      },
+      {
+        "name": "day10_contacts.py",
+        "url": "/downloads/py-tech-stack/lesson-10/day10_contacts.py"
+      }
+    ]
+  },
+  "/py-tech-stack/11/": {
+    "lesson": 11,
+    "zip": "/downloads/py-tech-stack/lesson-11/py-tech-stack-lesson-11-source.zip",
+    "zip_size_kb": 8.8,
+    "file_count": 2,
+    "singles": [
+      {
+        "name": "day11_orders.py",
+        "url": "/downloads/py-tech-stack/lesson-11/day11_orders.py"
+      },
+      {
+        "name": "day11.py",
+        "url": "/downloads/py-tech-stack/lesson-11/day11.py"
+      }
+    ]
+  },
+  "/py-tech-stack/12-import/": {
+    "lesson": 12,
+    "zip": "/downloads/py-tech-stack/lesson-12/py-tech-stack-lesson-12-source.zip",
+    "zip_size_kb": 8.9,
+    "file_count": 5,
+    "singles": [
+      {
+        "name": "day12_tools.py",
+        "url": "/downloads/py-tech-stack/lesson-12/day12_tools.py"
+      },
+      {
+        "name": "day12.py",
+        "url": "/downloads/py-tech-stack/lesson-12/day12.py"
+      },
+      {
+        "name": "day12_rename.py",
+        "url": "/downloads/py-tech-stack/lesson-12/day12_rename.py"
+      },
+      {
+        "name": "day12_make_photos.py",
+        "url": "/downloads/py-tech-stack/lesson-12/day12_make_photos.py"
+      },
+      {
+        "name": "day12_undo.py",
+        "url": "/downloads/py-tech-stack/lesson-12/day12_undo.py"
+      }
+    ]
+  },
+  "/py-tech-stack/13/": {
+    "lesson": 13,
+    "zip": "/downloads/py-tech-stack/lesson-13/py-tech-stack-lesson-13-source.zip",
+    "zip_size_kb": 15.2,
+    "file_count": 5,
+    "singles": [
+      {
+        "name": "day13.py",
+        "url": "/downloads/py-tech-stack/lesson-13/day13.py"
+      },
+      {
+        "name": "day13_undo_pro.py",
+        "url": "/downloads/py-tech-stack/lesson-13/day13_undo_pro.py"
+      },
+      {
+        "name": "day13_make_album.py",
+        "url": "/downloads/py-tech-stack/lesson-13/day13_make_album.py"
+      },
+      {
+        "name": "day13_rename_pro.py",
+        "url": "/downloads/py-tech-stack/lesson-13/day13_rename_pro.py"
+      },
+      {
+        "name": "day13_conflict.py",
+        "url": "/downloads/py-tech-stack/lesson-13/day13_conflict.py"
+      }
+    ]
+  },
+  "/py-tech-stack/14-excel/": {
+    "lesson": 14,
+    "zip": "/downloads/py-tech-stack/lesson-14/py-tech-stack-lesson-14-source.zip",
+    "zip_size_kb": 7.7,
+    "file_count": 5,
+    "singles": [
+      {
+        "name": "day14_make_sales.py",
+        "url": "/downloads/py-tech-stack/lesson-14/day14_make_sales.py"
+      },
+      {
+        "name": "day14_read.py",
+        "url": "/downloads/py-tech-stack/lesson-14/day14_read.py"
+      },
+      {
+        "name": "day14_write.py",
+        "url": "/downloads/py-tech-stack/lesson-14/day14_write.py"
+      },
+      {
+        "name": "day14_report.py",
+        "url": "/downloads/py-tech-stack/lesson-14/day14_report.py"
+      },
+      {
+        "name": "day14_check.py",
+        "url": "/downloads/py-tech-stack/lesson-14/day14_check.py"
+      }
+    ]
+  },
+  "/py-tech-stack/15-word/": {
+    "lesson": 15,
+    "zip": "/downloads/py-tech-stack/lesson-15/py-tech-stack-lesson-15-source.zip",
+    "zip_size_kb": 21.4,
+    "file_count": 8,
+    "singles": [
+      {
+        "name": "day15_make_roster.py",
+        "url": "/downloads/py-tech-stack/lesson-15/day15_make_roster.py"
+      },
+      {
+        "name": "day15_docx_basic.py",
+        "url": "/downloads/py-tech-stack/lesson-15/day15_docx_basic.py"
+      },
+      {
+        "name": "day15_make_template.py",
+        "url": "/downloads/py-tech-stack/lesson-15/day15_make_template.py"
+      },
+      {
+        "name": "day15_fill_docx.py",
+        "url": "/downloads/py-tech-stack/lesson-15/day15_fill_docx.py"
+      },
+      {
+        "name": "day15_mail_demo.py",
+        "url": "/downloads/py-tech-stack/lesson-15/day15_mail_demo.py"
+      },
+      {
+        "name": "day15_notice_all.py",
+        "url": "/downloads/py-tech-stack/lesson-15/day15_notice_all.py"
+      }
+    ]
+  },
+  "/py-tech-stack/16/": {
+    "lesson": 16,
+    "zip": "/downloads/py-tech-stack/lesson-16/py-tech-stack-lesson-16-source.zip",
+    "zip_size_kb": 13.6,
+    "file_count": 7,
+    "singles": [
+      {
+        "name": "day16_basics.py",
+        "url": "/downloads/py-tech-stack/lesson-16/day16_basics.py"
+      },
+      {
+        "name": "day16_clean.py",
+        "url": "/downloads/py-tech-stack/lesson-16/day16_clean.py"
+      },
+      {
+        "name": "day16_make_notes.py",
+        "url": "/downloads/py-tech-stack/lesson-16/day16_make_notes.py"
+      },
+      {
+        "name": "day16_report.py",
+        "url": "/downloads/py-tech-stack/lesson-16/day16_report.py"
+      },
+      {
+        "name": "day16_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-16/day16_errors.py"
+      },
+      {
+        "name": "day16_check.py",
+        "url": "/downloads/py-tech-stack/lesson-16/day16_check.py"
+      }
+    ]
+  },
+  "/py-tech-stack/17-tf-idf/": {
+    "lesson": 17,
+    "zip": "/downloads/py-tech-stack/lesson-17/py-tech-stack-lesson-17-source.zip",
+    "zip_size_kb": 16.0,
+    "file_count": 8,
+    "singles": [
+      {
+        "name": "day17_bow.py",
+        "url": "/downloads/py-tech-stack/lesson-17/day17_bow.py"
+      },
+      {
+        "name": "day17_data.py",
+        "url": "/downloads/py-tech-stack/lesson-17/day17_data.py"
+      },
+      {
+        "name": "day17_idf.py",
+        "url": "/downloads/py-tech-stack/lesson-17/day17_idf.py"
+      },
+      {
+        "name": "day17_tfidf.py",
+        "url": "/downloads/py-tech-stack/lesson-17/day17_tfidf.py"
+      },
+      {
+        "name": "day17_similar.py",
+        "url": "/downloads/py-tech-stack/lesson-17/day17_similar.py"
+      },
+      {
+        "name": "day17_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-17/day17_errors.py"
+      }
+    ]
+  },
+  "/py-tech-stack/18/": {
+    "lesson": 18,
+    "zip": "/downloads/py-tech-stack/lesson-18/py-tech-stack-lesson-18-source.zip",
+    "zip_size_kb": 22.5,
+    "file_count": 9,
+    "singles": [
+      {
+        "name": "day18_make_corpus.py",
+        "url": "/downloads/py-tech-stack/lesson-18/day18_make_corpus.py"
+      },
+      {
+        "name": "day18_data.py",
+        "url": "/downloads/py-tech-stack/lesson-18/day18_data.py"
+      },
+      {
+        "name": "day18_train.py",
+        "url": "/downloads/py-tech-stack/lesson-18/day18_train.py"
+      },
+      {
+        "name": "day18_predict.py",
+        "url": "/downloads/py-tech-stack/lesson-18/day18_predict.py"
+      },
+      {
+        "name": "day18_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-18/day18_handcalc.py"
+      },
+      {
+        "name": "day18_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-18/day18_errors.py"
+      }
+    ]
+  },
+  "/py-tech-stack/19-textrank/": {
+    "lesson": 19,
+    "zip": "/downloads/py-tech-stack/lesson-19/py-tech-stack-lesson-19-source.zip",
+    "zip_size_kb": 27.5,
+    "file_count": 13,
+    "singles": [
+      {
+        "name": "day19_graph.py",
+        "url": "/downloads/py-tech-stack/lesson-19/day19_graph.py"
+      },
+      {
+        "name": "day19_textrank.py",
+        "url": "/downloads/py-tech-stack/lesson-19/day19_textrank.py"
+      },
+      {
+        "name": "day19_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-19/day19_handcalc.py"
+      },
+      {
+        "name": "day19_tune.py",
+        "url": "/downloads/py-tech-stack/lesson-19/day19_tune.py"
+      },
+      {
+        "name": "day19_compare.py",
+        "url": "/downloads/py-tech-stack/lesson-19/day19_compare.py"
+      },
+      {
+        "name": "day19_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-19/day19_errors.py"
+      }
+    ]
+  },
+  "/py-tech-stack/20/": {
+    "lesson": 20,
+    "zip": "/downloads/py-tech-stack/lesson-20/py-tech-stack-lesson-20-source.zip",
+    "zip_size_kb": 40.9,
+    "file_count": 15,
+    "singles": [
+      {
+        "name": "day20_distance.py",
+        "url": "/downloads/py-tech-stack/lesson-20/day20_distance.py"
+      },
+      {
+        "name": "day20_tune.py",
+        "url": "/downloads/py-tech-stack/lesson-20/day20_tune.py"
+      },
+      {
+        "name": "day20_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-20/day20_errors.py"
+      },
+      {
+        "name": "day20_data.py",
+        "url": "/downloads/py-tech-stack/lesson-20/day20_data.py"
+      },
+      {
+        "name": "day20_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-20/day20_handcalc.py"
+      },
+      {
+        "name": "day20_cluster.py",
+        "url": "/downloads/py-tech-stack/lesson-20/day20_cluster.py"
+      }
+    ]
+  },
+  "/py-tech-stack/21-rag/": {
+    "lesson": 21,
+    "zip": "/downloads/py-tech-stack/lesson-21/py-tech-stack-lesson-21-source.zip",
+    "zip_size_kb": 34.8,
+    "file_count": 13,
+    "singles": [
+      {
+        "name": "day21_make_corpus.py",
+        "url": "/downloads/py-tech-stack/lesson-21/day21_make_corpus.py"
+      },
+      {
+        "name": "day21_data.py",
+        "url": "/downloads/py-tech-stack/lesson-21/day21_data.py"
+      },
+      {
+        "name": "day21_literal.py",
+        "url": "/downloads/py-tech-stack/lesson-21/day21_literal.py"
+      },
+      {
+        "name": "day21_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-21/day21_handcalc.py"
+      },
+      {
+        "name": "day21_cooccur.py",
+        "url": "/downloads/py-tech-stack/lesson-21/day21_cooccur.py"
+      },
+      {
+        "name": "day21_sentence_vec.py",
+        "url": "/downloads/py-tech-stack/lesson-21/day21_sentence_vec.py"
+      }
+    ]
+  },
+  "/py-tech-stack/22/": {
+    "lesson": 22,
+    "zip": "/downloads/py-tech-stack/lesson-22/py-tech-stack-lesson-22-source.zip",
+    "zip_size_kb": 37.4,
+    "file_count": 13,
+    "singles": [
+      {
+        "name": "day22_storage.py",
+        "url": "/downloads/py-tech-stack/lesson-22/day22_storage.py"
+      },
+      {
+        "name": "day22_data.py",
+        "url": "/downloads/py-tech-stack/lesson-22/day22_data.py"
+      },
+      {
+        "name": "day22_axis.py",
+        "url": "/downloads/py-tech-stack/lesson-22/day22_axis.py"
+      },
+      {
+        "name": "day22_report.py",
+        "url": "/downloads/py-tech-stack/lesson-22/day22_report.py"
+      },
+      {
+        "name": "day22_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-22/day22_handcalc.py"
+      },
+      {
+        "name": "day22_proj.py",
+        "url": "/downloads/py-tech-stack/lesson-22/day22_proj.py"
+      }
+    ]
+  },
+  "/py-tech-stack/23-word2vec/": {
+    "lesson": 23,
+    "zip": "/downloads/py-tech-stack/lesson-23/py-tech-stack-lesson-23-source.zip",
+    "zip_size_kb": 65.2,
+    "file_count": 19,
+    "singles": [
+      {
+        "name": "day23_cbow.py",
+        "url": "/downloads/py-tech-stack/lesson-23/day23_cbow.py"
+      },
+      {
+        "name": "day23_negsample.py",
+        "url": "/downloads/py-tech-stack/lesson-23/day23_negsample.py"
+      },
+      {
+        "name": "day23_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-23/day23_handcalc.py"
+      },
+      {
+        "name": "day23_train.py",
+        "url": "/downloads/py-tech-stack/lesson-23/day23_train.py"
+      },
+      {
+        "name": "day23_arith.py",
+        "url": "/downloads/py-tech-stack/lesson-23/day23_arith.py"
+      },
+      {
+        "name": "day23_cbow_vs_sg.py",
+        "url": "/downloads/py-tech-stack/lesson-23/day23_cbow_vs_sg.py"
+      }
+    ]
+  },
+  "/py-tech-stack/24/": {
+    "lesson": 24,
+    "zip": "/downloads/py-tech-stack/lesson-24/py-tech-stack-lesson-24-source.zip",
+    "zip_size_kb": 58.1,
+    "file_count": 19,
+    "singles": [
+      {
+        "name": "day24_avg.py",
+        "url": "/downloads/py-tech-stack/lesson-24/day24_avg.py"
+      },
+      {
+        "name": "day24_score.py",
+        "url": "/downloads/py-tech-stack/lesson-24/day24_score.py"
+      },
+      {
+        "name": "day24_softmax.py",
+        "url": "/downloads/py-tech-stack/lesson-24/day24_softmax.py"
+      },
+      {
+        "name": "day24_multihead.py",
+        "url": "/downloads/py-tech-stack/lesson-24/day24_multihead.py"
+      },
+      {
+        "name": "day24_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-24/day24_handcalc.py"
+      },
+      {
+        "name": "day24_attention.py",
+        "url": "/downloads/py-tech-stack/lesson-24/day24_attention.py"
+      }
+    ]
+  },
+  "/py-tech-stack/25-transformer/": {
+    "lesson": 25,
+    "zip": "/downloads/py-tech-stack/lesson-25/py-tech-stack-lesson-25-source.zip",
+    "zip_size_kb": 74.1,
+    "file_count": 19,
+    "singles": [
+      {
+        "name": "day25_posenc.py",
+        "url": "/downloads/py-tech-stack/lesson-25/day25_posenc.py"
+      },
+      {
+        "name": "day25_order.py",
+        "url": "/downloads/py-tech-stack/lesson-25/day25_order.py"
+      },
+      {
+        "name": "day25_residual.py",
+        "url": "/downloads/py-tech-stack/lesson-25/day25_residual.py"
+      },
+      {
+        "name": "day25_layernorm.py",
+        "url": "/downloads/py-tech-stack/lesson-25/day25_layernorm.py"
+      },
+      {
+        "name": "day25_ffn.py",
+        "url": "/downloads/py-tech-stack/lesson-25/day25_ffn.py"
+      },
+      {
+        "name": "day25_block.py",
+        "url": "/downloads/py-tech-stack/lesson-25/day25_block.py"
+      }
+    ]
+  },
+  "/py-tech-stack/26-transformer/": {
+    "lesson": 26,
+    "zip": "/downloads/py-tech-stack/lesson-26/py-tech-stack-lesson-26-source.zip",
+    "zip_size_kb": 90.1,
+    "file_count": 23,
+    "singles": [
+      {
+        "name": "day26_data.py",
+        "url": "/downloads/py-tech-stack/lesson-26/day26_data.py"
+      },
+      {
+        "name": "day26_softmax_grad.py",
+        "url": "/downloads/py-tech-stack/lesson-26/day26_softmax_grad.py"
+      },
+      {
+        "name": "day26_lin_grad.py",
+        "url": "/downloads/py-tech-stack/lesson-26/day26_lin_grad.py"
+      },
+      {
+        "name": "day26_ln_grad.py",
+        "url": "/downloads/py-tech-stack/lesson-26/day26_ln_grad.py"
+      },
+      {
+        "name": "day26_attn_grad.py",
+        "url": "/downloads/py-tech-stack/lesson-26/day26_attn_grad.py"
+      },
+      {
+        "name": "day26_backward.py",
+        "url": "/downloads/py-tech-stack/lesson-26/day26_backward.py"
+      }
+    ]
+  },
+  "/py-tech-stack/27/": {
+    "lesson": 27,
+    "zip": "/downloads/py-tech-stack/lesson-27/py-tech-stack-lesson-27-source.zip",
+    "zip_size_kb": 130.9,
+    "file_count": 23,
+    "singles": [
+      {
+        "name": "day27_data.py",
+        "url": "/downloads/py-tech-stack/lesson-27/day27_data.py"
+      },
+      {
+        "name": "day27_lm.py",
+        "url": "/downloads/py-tech-stack/lesson-27/day27_lm.py"
+      },
+      {
+        "name": "day27_grad.py",
+        "url": "/downloads/py-tech-stack/lesson-27/day27_grad.py"
+      },
+      {
+        "name": "day27_train.py",
+        "url": "/downloads/py-tech-stack/lesson-27/day27_train.py"
+      },
+      {
+        "name": "day27_sample.py",
+        "url": "/downloads/py-tech-stack/lesson-27/day27_sample.py"
+      },
+      {
+        "name": "day27_ppl.py",
+        "url": "/downloads/py-tech-stack/lesson-27/day27_ppl.py"
+      }
+    ]
+  },
+  "/py-tech-stack/28/": {
+    "lesson": 28,
+    "zip": "/downloads/py-tech-stack/lesson-28/py-tech-stack-lesson-28-source.zip",
+    "zip_size_kb": 142.9,
+    "file_count": 26,
+    "singles": [
+      {
+        "name": "day28_qa.py",
+        "url": "/downloads/py-tech-stack/lesson-28/day28_qa.py"
+      },
+      {
+        "name": "day28_baseline.py",
+        "url": "/downloads/py-tech-stack/lesson-28/day28_baseline.py"
+      },
+      {
+        "name": "day28_lm.py",
+        "url": "/downloads/py-tech-stack/lesson-28/day28_lm.py"
+      },
+      {
+        "name": "day28_grad.py",
+        "url": "/downloads/py-tech-stack/lesson-28/day28_grad.py"
+      },
+      {
+        "name": "day28_train.py",
+        "url": "/downloads/py-tech-stack/lesson-28/day28_train.py"
+      },
+      {
+        "name": "day28_eval.py",
+        "url": "/downloads/py-tech-stack/lesson-28/day28_eval.py"
+      }
+    ]
+  },
+  "/py-tech-stack/29/": {
+    "lesson": 29,
+    "zip": "/downloads/py-tech-stack/lesson-29/py-tech-stack-lesson-29-source.zip",
+    "zip_size_kb": 154.8,
+    "file_count": 27,
+    "singles": [
+      {
+        "name": "day29_baseline.py",
+        "url": "/downloads/py-tech-stack/lesson-29/day29_baseline.py"
+      },
+      {
+        "name": "day29_dialog.py",
+        "url": "/downloads/py-tech-stack/lesson-29/day29_dialog.py"
+      },
+      {
+        "name": "day29_context.py",
+        "url": "/downloads/py-tech-stack/lesson-29/day29_context.py"
+      },
+      {
+        "name": "day29_lm.py",
+        "url": "/downloads/py-tech-stack/lesson-29/day29_lm.py"
+      },
+      {
+        "name": "day29_train.py",
+        "url": "/downloads/py-tech-stack/lesson-29/day29_train.py"
+      },
+      {
+        "name": "day29_eval.py",
+        "url": "/downloads/py-tech-stack/lesson-29/day29_eval.py"
+      }
+    ]
+  },
+  "/py-tech-stack/30/": {
+    "lesson": 30,
+    "zip": "/downloads/py-tech-stack/lesson-30/py-tech-stack-lesson-30-source.zip",
+    "zip_size_kb": 174.8,
+    "file_count": 31,
+    "singles": [
+      {
+        "name": "day30_tools.py",
+        "url": "/downloads/py-tech-stack/lesson-30/day30_tools.py"
+      },
+      {
+        "name": "day30_lm.py",
+        "url": "/downloads/py-tech-stack/lesson-30/day30_lm.py"
+      },
+      {
+        "name": "day30_constrained.py",
+        "url": "/downloads/py-tech-stack/lesson-30/day30_constrained.py"
+      },
+      {
+        "name": "day30_baseline.py",
+        "url": "/downloads/py-tech-stack/lesson-30/day30_baseline.py"
+      },
+      {
+        "name": "day30_json.py",
+        "url": "/downloads/py-tech-stack/lesson-30/day30_json.py"
+      },
+      {
+        "name": "day30_data.py",
+        "url": "/downloads/py-tech-stack/lesson-30/day30_data.py"
+      }
+    ]
+  },
+  "/py-tech-stack/31-agent/": {
+    "lesson": 31,
+    "zip": "/downloads/py-tech-stack/lesson-31/py-tech-stack-lesson-31-source.zip",
+    "zip_size_kb": 109.2,
+    "file_count": 28,
+    "singles": [
+      {
+        "name": "day31_data.py",
+        "url": "/downloads/py-tech-stack/lesson-31/day31_data.py"
+      },
+      {
+        "name": "day31_planner.py",
+        "url": "/downloads/py-tech-stack/lesson-31/day31_planner.py"
+      },
+      {
+        "name": "day31_agent.py",
+        "url": "/downloads/py-tech-stack/lesson-31/day31_agent.py"
+      },
+      {
+        "name": "day31_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-31/day31_handcalc.py"
+      },
+      {
+        "name": "day31_compare.py",
+        "url": "/downloads/py-tech-stack/lesson-31/day31_compare.py"
+      },
+      {
+        "name": "day31_baseline.py",
+        "url": "/downloads/py-tech-stack/lesson-31/day31_baseline.py"
+      }
+    ]
+  },
+  "/py-tech-stack/32-nlp/": {
+    "lesson": 32,
+    "zip": "/downloads/py-tech-stack/lesson-32/py-tech-stack-lesson-32-source.zip",
+    "zip_size_kb": 95.7,
+    "file_count": 30,
+    "singles": [
+      {
+        "name": "day32_data.py",
+        "url": "/downloads/py-tech-stack/lesson-32/day32_data.py"
+      },
+      {
+        "name": "day32_router.py",
+        "url": "/downloads/py-tech-stack/lesson-32/day32_router.py"
+      },
+      {
+        "name": "day32_feedback.py",
+        "url": "/downloads/py-tech-stack/lesson-32/day32_feedback.py"
+      },
+      {
+        "name": "day32_task.py",
+        "url": "/downloads/py-tech-stack/lesson-32/day32_task.py"
+      },
+      {
+        "name": "day32_assistant.py",
+        "url": "/downloads/py-tech-stack/lesson-32/day32_assistant.py"
+      },
+      {
+        "name": "day32_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-32/day32_handcalc.py"
+      }
+    ]
+  },
+  "/py-tech-stack/33/": {
+    "lesson": 33,
+    "zip": "/downloads/py-tech-stack/lesson-33/py-tech-stack-lesson-33-source.zip",
+    "zip_size_kb": 82.4,
+    "file_count": 28,
+    "singles": [
+      {
+        "name": "day33_server.py",
+        "url": "/downloads/py-tech-stack/lesson-33/day33_server.py"
+      },
+      {
+        "name": "day33_client.py",
+        "url": "/downloads/py-tech-stack/lesson-33/day33_client.py"
+      },
+      {
+        "name": "day33_errors_basics.py",
+        "url": "/downloads/py-tech-stack/lesson-33/day33_errors_basics.py"
+      },
+      {
+        "name": "day33_service.py",
+        "url": "/downloads/py-tech-stack/lesson-33/day33_service.py"
+      },
+      {
+        "name": "day33_logging_basics.py",
+        "url": "/downloads/py-tech-stack/lesson-33/day33_logging_basics.py"
+      },
+      {
+        "name": "day33_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-33/day33_errors.py"
+      }
+    ]
+  },
+  "/py-tech-stack/34-unittest/": {
+    "lesson": 34,
+    "zip": "/downloads/py-tech-stack/lesson-34/py-tech-stack-lesson-34-source.zip",
+    "zip_size_kb": 48.2,
+    "file_count": 21,
+    "singles": [
+      {
+        "name": "day34_class_basics.py",
+        "url": "/downloads/py-tech-stack/lesson-34/day34_class_basics.py"
+      },
+      {
+        "name": "day34_config_demo.py",
+        "url": "/downloads/py-tech-stack/lesson-34/day34_config_demo.py"
+      },
+      {
+        "name": "day34_inspect.py",
+        "url": "/downloads/py-tech-stack/lesson-34/day34_inspect.py"
+      },
+      {
+        "name": "day34_service_demo.py",
+        "url": "/downloads/py-tech-stack/lesson-34/day34_service_demo.py"
+      },
+      {
+        "name": "day34_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-34/day34_errors.py"
+      },
+      {
+        "name": "day34_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-34/day34_handcalc.py"
+      }
+    ]
+  },
+  "/py-tech-stack/35-web/": {
+    "lesson": 35,
+    "zip": "/downloads/py-tech-stack/lesson-35/py-tech-stack-lesson-35-source.zip",
+    "zip_size_kb": 71.6,
+    "file_count": 26,
+    "singles": [
+      {
+        "name": "day35_flask_app.py",
+        "url": "/downloads/py-tech-stack/lesson-35/day35_flask_app.py"
+      },
+      {
+        "name": "day35_fastapi_app.py",
+        "url": "/downloads/py-tech-stack/lesson-35/day35_fastapi_app.py"
+      },
+      {
+        "name": "day35_compare.py",
+        "url": "/downloads/py-tech-stack/lesson-35/day35_compare.py"
+      },
+      {
+        "name": "day35_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-35/day35_handcalc.py"
+      },
+      {
+        "name": "day35_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-35/day35_errors.py"
+      },
+      {
+        "name": "day35_read_pyproject.py",
+        "url": "/downloads/py-tech-stack/lesson-35/day35_read_pyproject.py"
+      }
+    ]
+  },
+  "/py-tech-stack/36/": {
+    "lesson": 36,
+    "zip": "/downloads/py-tech-stack/lesson-36/py-tech-stack-lesson-36-source.zip",
+    "zip_size_kb": 79.4,
+    "file_count": 30,
+    "singles": [
+      {
+        "name": "day36_wheel_inspect.py",
+        "url": "/downloads/py-tech-stack/lesson-36/day36_wheel_inspect.py"
+      },
+      {
+        "name": "day36_scan_closure.py",
+        "url": "/downloads/py-tech-stack/lesson-36/day36_scan_closure.py"
+      },
+      {
+        "name": "day36_migrate.py",
+        "url": "/downloads/py-tech-stack/lesson-36/day36_migrate.py"
+      },
+      {
+        "name": "day36_compare.py",
+        "url": "/downloads/py-tech-stack/lesson-36/day36_compare.py"
+      },
+      {
+        "name": "day36_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-36/day36_handcalc.py"
+      },
+      {
+        "name": "day36_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-36/day36_errors.py"
+      }
+    ]
+  },
+  "/py-tech-stack/37/": {
+    "lesson": 37,
+    "zip": "/downloads/py-tech-stack/lesson-37/py-tech-stack-lesson-37-source.zip",
+    "zip_size_kb": 34.2,
+    "file_count": 13,
+    "singles": [
+      {
+        "name": "day37_report.py",
+        "url": "/downloads/py-tech-stack/lesson-37/day37_report.py"
+      },
+      {
+        "name": "day37_baseline.py",
+        "url": "/downloads/py-tech-stack/lesson-37/day37_baseline.py"
+      },
+      {
+        "name": "day37_io_threads.py",
+        "url": "/downloads/py-tech-stack/lesson-37/day37_io_threads.py"
+      },
+      {
+        "name": "day37_gil.py",
+        "url": "/downloads/py-tech-stack/lesson-37/day37_gil.py"
+      },
+      {
+        "name": "day37_process.py",
+        "url": "/downloads/py-tech-stack/lesson-37/day37_process.py"
+      },
+      {
+        "name": "day37_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-37/day37_errors.py"
+      }
+    ]
+  },
+  "/py-tech-stack/38-sqlite-sqlite3/": {
+    "lesson": 38,
+    "zip": "/downloads/py-tech-stack/lesson-38/py-tech-stack-lesson-38-source.zip",
+    "zip_size_kb": 37.7,
+    "file_count": 15,
+    "singles": [
+      {
+        "name": "day38_baseline.py",
+        "url": "/downloads/py-tech-stack/lesson-38/day38_baseline.py"
+      },
+      {
+        "name": "day38_create.py",
+        "url": "/downloads/py-tech-stack/lesson-38/day38_create.py"
+      },
+      {
+        "name": "day38_crud.py",
+        "url": "/downloads/py-tech-stack/lesson-38/day38_crud.py"
+      },
+      {
+        "name": "day38_agg.py",
+        "url": "/downloads/py-tech-stack/lesson-38/day38_agg.py"
+      },
+      {
+        "name": "day38_join.py",
+        "url": "/downloads/py-tech-stack/lesson-38/day38_join.py"
+      },
+      {
+        "name": "day38_tx.py",
+        "url": "/downloads/py-tech-stack/lesson-38/day38_tx.py"
+      }
+    ]
+  },
+  "/py-tech-stack/39-sql/": {
+    "lesson": 39,
+    "zip": "/downloads/py-tech-stack/lesson-39/py-tech-stack-lesson-39-source.zip",
+    "zip_size_kb": 97.2,
+    "file_count": 35,
+    "singles": [
+      {
+        "name": "day39_build.py",
+        "url": "/downloads/py-tech-stack/lesson-39/day39_build.py"
+      },
+      {
+        "name": "day39_multigroup.py",
+        "url": "/downloads/py-tech-stack/lesson-39/day39_multigroup.py"
+      },
+      {
+        "name": "day39_baseline.py",
+        "url": "/downloads/py-tech-stack/lesson-39/day39_baseline.py"
+      },
+      {
+        "name": "day39_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-39/day39_errors.py"
+      },
+      {
+        "name": "day39_window.py",
+        "url": "/downloads/py-tech-stack/lesson-39/day39_window.py"
+      },
+      {
+        "name": "day39_subquery.py",
+        "url": "/downloads/py-tech-stack/lesson-39/day39_subquery.py"
+      }
+    ]
+  },
+  "/py-tech-stack/40-http-api/": {
+    "lesson": 40,
+    "zip": "/downloads/py-tech-stack/lesson-40/py-tech-stack-lesson-40-source.zip",
+    "zip_size_kb": 94.2,
+    "file_count": 34,
+    "singles": [
+      {
+        "name": "day40_build.py",
+        "url": "/downloads/py-tech-stack/lesson-40/day40_build.py"
+      },
+      {
+        "name": "day40_client.py",
+        "url": "/downloads/py-tech-stack/lesson-40/day40_client.py"
+      },
+      {
+        "name": "day40_api.py",
+        "url": "/downloads/py-tech-stack/lesson-40/day40_api.py"
+      },
+      {
+        "name": "day40_service.py",
+        "url": "/downloads/py-tech-stack/lesson-40/day40_service.py"
+      },
+      {
+        "name": "day40_concurrency.py",
+        "url": "/downloads/py-tech-stack/lesson-40/day40_concurrency.py"
+      },
+      {
+        "name": "day40_verify.py",
+        "url": "/downloads/py-tech-stack/lesson-40/day40_verify.py"
+      }
+    ]
+  },
+  "/py-tech-stack/41/": {
+    "lesson": 41,
+    "zip": "/downloads/py-tech-stack/lesson-41/py-tech-stack-lesson-41-source.zip",
+    "zip_size_kb": 72.3,
+    "file_count": 34,
+    "singles": [
+      {
+        "name": "day41_showcase.py",
+        "url": "/downloads/py-tech-stack/lesson-41/day41_showcase.py"
+      },
+      {
+        "name": "day41_manifest.py",
+        "url": "/downloads/py-tech-stack/lesson-41/day41_manifest.py"
+      },
+      {
+        "name": "day41_smoke.py",
+        "url": "/downloads/py-tech-stack/lesson-41/day41_smoke.py"
+      },
+      {
+        "name": "day41_gates.py",
+        "url": "/downloads/py-tech-stack/lesson-41/day41_gates.py"
+      },
+      {
+        "name": "day41_handcalc.py",
+        "url": "/downloads/py-tech-stack/lesson-41/day41_handcalc.py"
+      },
+      {
+        "name": "day41_errors.py",
+        "url": "/downloads/py-tech-stack/lesson-41/day41_errors.py"
+      }
+    ]
+  },
+  "/py-tech-stack/42-git/": {
+    "lesson": 42,
+    "zip": "/downloads/py-tech-stack/lesson-42/py-tech-stack-lesson-42-source.zip",
+    "zip_size_kb": 29.3,
+    "file_count": 16,
+    "singles": [
+      {
+        "name": "day42_loop.py",
+        "url": "/downloads/py-tech-stack/lesson-42/day42_loop.py"
+      },
+      {
+        "name": "day42_common.py",
+        "url": "/downloads/py-tech-stack/lesson-42/day42_common.py"
+      },
+      {
+        "name": "day42_diff_restore.py",
+        "url": "/downloads/py-tech-stack/lesson-42/day42_diff_restore.py"
+      },
+      {
+        "name": "day42_revert_reflog.py",
+        "url": "/downloads/py-tech-stack/lesson-42/day42_revert_reflog.py"
+      },
+      {
+        "name": "day42_history_branch.py",
+        "url": "/downloads/py-tech-stack/lesson-42/day42_history_branch.py"
+      },
+      {
+        "name": "day42_ignore.py",
+        "url": "/downloads/py-tech-stack/lesson-42/day42_ignore.py"
+      }
+    ]
+  },
+  "/py-tech-stack/43-git/": {
+    "lesson": 43,
+    "zip": "/downloads/py-tech-stack/lesson-43/py-tech-stack-lesson-43-source.zip",
+    "zip_size_kb": 38.2,
+    "file_count": 18,
+    "singles": [
+      {
+        "name": "day43_common.py",
+        "url": "/downloads/py-tech-stack/lesson-43/day43_common.py"
+      },
+      {
+        "name": "day43_remote.py",
+        "url": "/downloads/py-tech-stack/lesson-43/day43_remote.py"
+      },
+      {
+        "name": "day43_clone.py",
+        "url": "/downloads/py-tech-stack/lesson-43/day43_clone.py"
+      },
+      {
+        "name": "day43_fetch.py",
+        "url": "/downloads/py-tech-stack/lesson-43/day43_fetch.py"
+      },
+      {
+        "name": "day43_conflict.py",
+        "url": "/downloads/py-tech-stack/lesson-43/day43_conflict.py"
+      },
+      {
+        "name": "day43_branch.py",
+        "url": "/downloads/py-tech-stack/lesson-43/day43_branch.py"
+      }
+    ]
+  },
+  "/py-tech-stack/44-git/": {
+    "lesson": 44,
+    "zip": "/downloads/py-tech-stack/lesson-44/py-tech-stack-lesson-44-source.zip",
+    "zip_size_kb": 54.5,
+    "file_count": 25,
+    "singles": [
+      {
+        "name": "day44_mini.py",
+        "url": "/downloads/py-tech-stack/lesson-44/day44_mini.py"
+      },
+      {
+        "name": "day44_common.py",
+        "url": "/downloads/py-tech-stack/lesson-44/day44_common.py"
+      },
+      {
+        "name": "day44_protect.py",
+        "url": "/downloads/py-tech-stack/lesson-44/day44_protect.py"
+      },
+      {
+        "name": "day44_tool.py",
+        "url": "/downloads/py-tech-stack/lesson-44/day44_tool.py"
+      },
+      {
+        "name": "day44_pr.py",
+        "url": "/downloads/py-tech-stack/lesson-44/day44_pr.py"
+      },
+      {
+        "name": "day44_tag.py",
+        "url": "/downloads/py-tech-stack/lesson-44/day44_tag.py"
+      }
+    ]
+  },
+  "/py-tech-stack/45-git/": {
+    "lesson": 45,
+    "zip": "/downloads/py-tech-stack/lesson-45/py-tech-stack-lesson-45-source.zip",
+    "zip_size_kb": 61.5,
+    "file_count": 22,
+    "singles": [
+      {
+        "name": "day45_mini.py",
+        "url": "/downloads/py-tech-stack/lesson-45/day45_mini.py"
+      },
+      {
+        "name": "day45_common.py",
+        "url": "/downloads/py-tech-stack/lesson-45/day45_common.py"
+      },
+      {
+        "name": "day45_fork.py",
+        "url": "/downloads/py-tech-stack/lesson-45/day45_fork.py"
+      },
+      {
+        "name": "day45_rebase_i.py",
+        "url": "/downloads/py-tech-stack/lesson-45/day45_rebase_i.py"
+      },
+      {
+        "name": "day45_hooks.py",
+        "url": "/downloads/py-tech-stack/lesson-45/day45_hooks.py"
+      },
+      {
+        "name": "day45_tool.py",
+        "url": "/downloads/py-tech-stack/lesson-45/day45_tool.py"
+      }
+    ]
+  },
+  "/py-tech-stack/46-git-advanced/": {
+    "lesson": 46,
+    "zip": "/downloads/py-tech-stack/lesson-46/py-tech-stack-lesson-46-source.zip",
+    "zip_size_kb": 40.1,
+    "file_count": 23,
+    "singles": [
+      {
+        "name": "day46_mini.py",
+        "url": "/downloads/py-tech-stack/lesson-46/day46_mini.py"
+      },
+      {
+        "name": "day46_bisect.py",
+        "url": "/downloads/py-tech-stack/lesson-46/day46_bisect.py"
+      },
+      {
+        "name": "day46_worktree.py",
+        "url": "/downloads/py-tech-stack/lesson-46/day46_worktree.py"
+      },
+      {
+        "name": "day46_submodule.py",
+        "url": "/downloads/py-tech-stack/lesson-46/day46_submodule.py"
+      },
+      {
+        "name": "day46_common.py",
+        "url": "/downloads/py-tech-stack/lesson-46/day46_common.py"
+      },
+      {
+        "name": "day46_reflog.py",
+        "url": "/downloads/py-tech-stack/lesson-46/day46_reflog.py"
+      }
+    ]
+  }
+}

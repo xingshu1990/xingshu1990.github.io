@@ -142,3 +142,87 @@ html[data-theme-mode="dark"] .single .content li a:not(.heading-mark) {
     padding-inline: 0.6rem;
   }
 }
+
+/* 9. 配套源码下载卡片 */
+.single .content .code-download-box {
+  margin: 2rem 0 1.5rem;
+  padding: 1.1rem 1.3rem;
+  background: #f3f7fc;
+  border: 1px solid #c3d3e6;
+  border-left: 4px solid #2b5c8f;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.single .content .code-download-box .cd-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f3a5f;
+  margin-bottom: 0.35rem;
+}
+.single .content .code-download-box .cd-desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4a5568;
+}
+.single .content .code-download-box .cd-actions {
+  margin-bottom: 0.75rem;
+}
+.single .content .code-download-box .cd-zip-btn {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  background: #2b5c8f;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.single .content .code-download-box .cd-zip-btn:hover {
+  background: #1f4670;
+  color: #fff;
+  text-decoration: none;
+}
+.single .content .code-download-box .cd-singles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+}
+.single .content .code-download-box .cd-singles-label {
+  color: #4a5568;
+}
+.single .content .code-download-box .cd-single-link {
+  padding: 0.15rem 0.55rem;
+  background: #e4edf8;
+  color: #234f80;
+  border-radius: 4px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+.single .content .code-download-box .cd-single-link:hover {
+  background: #d2e1f5;
+  text-decoration: underline;
+}
+html[data-theme-mode="dark"] .single .content .code-download-box {
+  background: #1b2430;
+  border-color: #33465e;
+  border-left-color: #6ea8fe;
+}
+html[data-theme-mode="dark"] .single .content .code-download-box .cd-title {
+  color: #dbe8f7;
+}
+html[data-theme-mode="dark"] .single .content .code-download-box .cd-desc,
+html[data-theme-mode="dark"] .single .content .code-download-box .cd-singles-label {
+  color: #a9b7c8;
+}
+html[data-theme-mode="dark"] .single .content .code-download-box .cd-zip-btn {
+  background: #3b6ea8;
+  color: #fff;
+}
+html[data-theme-mode="dark"] .single .content .code-download-box .cd-single-link {
+  background: #26364a;
+  color: #9ec5ff;
+}

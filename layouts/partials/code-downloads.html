@@ -1,0 +1,23 @@
+{{- $d := index site.Data.downloads .RelPermalink -}}
+{{- if not $d -}}
+  {{- with .Params.url }}{{- $d = index site.Data.downloads . -}}{{- end -}}
+{{- end -}}
+{{- with $d }}
+<div class="code-download-box" role="region" aria-label="本课配套源码下载">
+  <div class="cd-title">本课配套源码下载</div>
+  <p class="cd-desc">已脱敏本机路径并通过语法校验，解压后即可按课程步骤运行。下载前建议先核对本机 Python 版本与依赖。</p>
+  <div class="cd-actions">
+    <a class="cd-zip-btn" href="{{ .zip }}" download>
+      下载整课源码包（.zip，{{ .file_count }} 个文件，约 {{ .zip_size_kb }} KB）
+    </a>
+  </div>
+  {{- with .singles }}
+  <div class="cd-singles">
+    <span class="cd-singles-label">单文件直接下载：</span>
+    {{- range . }}
+    <a class="cd-single-link" href="{{ .url }}" download>{{ .name }}</a>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{- end }}
