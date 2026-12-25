@@ -37,11 +37,16 @@ copyright = "2026 行书"
   version = "1.0.X"
   description = "行书的个人博客：Python 算法、Python 技术栈、心理学与生活应用"
   lightgallery = true
+  summary_plainify = true
+
+  [params.author]
+    name = "行书"
 
   [params.home]
     [params.home.posts]
       enable = true
       pageSize = 10
+      image_preview = false
 
   [params.comment]
     enable = true
@@ -53,7 +58,11 @@ copyright = "2026 行书"
       lightTheme = "github-light"
       darkTheme = "github-dark"
 
-[[menu.main]]
+[[menus.main]]
+  identifier = "date-calculator"
+  name = "日期计算器"
+  url = "date-calculation.html"
   title = "日期计算器"
-  url = "/date-calculation.html"
-  weight = 10
+  weight = 4
+  [menus.main.params]
+    icon = "fa-solid fa-calendar-days"
