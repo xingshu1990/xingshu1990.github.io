@@ -90,7 +90,7 @@ Freedman 和 Fraser 一共做了多个变体实验（比如换成"保持加州�
 
 登门槛是"先小后大"，两个请求不一样。那如果**是同一件事，只是答应之后才告诉你真实代价**呢？
 
-1978 年，Robert Cialdini、John Cacioppo、Richard Bassett 和 James Miller 在《人格与社会心理学杂志》发了一组三个实验，题目就叫**"低球程序：先承诺，后成本"**（Low-ball procedure for producing compliance: Commitment then cost）。
+1978 年，Robert Cialdini、John Cacioppo、Richard Bassett 和 James Miller 在《人格与社会心理学杂志》发了一组三个实验，题目就叫<strong>"低球程序：先承诺，后成本"</strong>（Low-ball procedure for producing compliance: Commitment then cost）。
 
 最经典的那个场景是**早上 7 点做实验**：
 

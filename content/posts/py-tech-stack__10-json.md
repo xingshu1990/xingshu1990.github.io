@@ -59,12 +59,12 @@ lesson: 10
 **JSON = JavaScript Object Notation**
 
 - **JavaScript**（读 /ˈdʒɑːvəskrɪpt/，"扎瓦-斯克瑞普特"）：一种编程语言的名字。**你不用学它，一个字都不用。**
-- **Object**：对象，就是"一个东西"。在 Python 里对应的就是**[字典](/py-tech-stack/05-dict/)**。
+- **Object**：对象，就是"一个东西"。在 Python 里对应的就是[**字典**](/py-tech-stack/05-dict/)。
 - **Notation**（读 /noʊˈteɪʃn/，"诺-贴-申"）：**记法、写法**。
 
 所以 JSON 的中文直译是：**"JavaScript 那种写对象的记法"**。
 
-注意这句话里的关键词是**"记法"**。JSON 不是一门编程语言，它**不是拿来运行的**，它只是一种**"写数据的格式约定"**。
+注意这句话里的关键词是<strong>"记法"**。JSON 不是一门编程语言，它**不是拿来运行的</strong>，它只是一种<strong>"写数据的格式约定"</strong>。
 
 ### 用生活场景理解"格式约定"
 
