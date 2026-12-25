@@ -1,6 +1,0 @@
-{{- $IsList := .IsList -}}
-{{- $Page := .Page -}}
-<header class="article-header">
-    {{/* 不在标题上方显示特色图：图解已在正文顶部，避免重复；image 仍保留供 og:image / JSON-LD 使用 */}}
-    {{ partial "article/components/details" (dict "Page" $Page "IsList" $IsList) }}
-</header>

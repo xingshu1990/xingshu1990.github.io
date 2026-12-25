@@ -1,7 +1,0 @@
-[zh]
-    label  = "简体中文"
-    title  = "行书的个人博客"
-    weight = 2
-
-    [zh.params.sidebar]
-        subtitle = "此为xingshu 行书的个人博客"

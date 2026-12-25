@@ -1,85 +1,60 @@
-baseURL                = "https://xingshu1990.github.io/"
-locale                 = "zh"
-title                  = "Hugo Theme Stack"
-# Robots
+baseURL = "https://xingshu1990.github.io/"
+title = "行书的个人博客"
+theme = "fixit"
+defaultContentLanguage = "zh-cn"
+locale = "zh-CN"
+hasCJKLanguage = true
 enableRobotsTXT = true
-# Theme i18n support
-# See i18n folder for available languages
-defaultContentLanguage = "zh"
-# Set hasCJKLanguage to true if DefaultContentLanguage is a CJK language
-# This will make .Summary and .WordCount behave correctly
-hasCJKLanguage         = true
+enableGitInfo = false
+copyright = "2026 行书"
 
-theme = 'hugo-theme-stack'
-
-[pagination]
-    pagerSize = 10
-
-[permalinks]
-    post = "/p/:slug/"
-    page = "/:slug/"
+[markup]
+  _merge = "shallow"
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      linkify = true
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
 
 [outputs]
-  home = ["html", "rss", "json"]
+  _merge = "shallow"
+  home = ["HTML", "RSS", "JSON"]
 
-# https://huuuuuuo.github.io/post/hugo%E5%9B%BE%E7%89%87%E7%82%B9%E5%87%BB%E6%94%BE%E5%A4%A7/
-# 图片放大效果
+[taxonomies]
+  _merge = "shallow"
 
-# Fancybox 图片点击放大
-[params]
-  fancybox = false
-
-# Hugo 图片处理
-[imaging]
-  # 高质量缩放算法
-  resampleFilter = "lanczos"
-
-  # WebP 压缩
-  [imaging.webp]
-    compression = "lossy"
-    quality = 75
-    method = 5
-    hint = "photo"
-
-  # AVIF 压缩
-  [imaging.avif]
-    compression = "lossy"
-    quality = 60
-    encoderSpeed = 8
-    hint = "photo"
-
-# 图片处理缓存
-[caches]
-  [caches.images]
-    dir = ":cacheDir/images"
-    maxAge = -1
-	
-# 谷歌统计
 [services]
   [services.googleAnalytics]
-    ID = 'G-M3QJJ7KG7M'
-	
-# 网站地图 sitemap
-[sitemap]
-  changeFreq = ''
-  filename = 'sitemap.xml'
-  priority = -1
- 
- 
-[[menu.main]]
-  name = "日期计算器"
-  url = "/date-calculation.html"  # 注意拼写必须和文件名一模一样
-  weight = 10
-  [menu.main.params]
-    icon = "date"
-	
-[params.comments]
-  enabled = true
-  provider = "utterances"
+    ID = "G-M3QJJ7KG7M"
 
-  [params.comments.utterances]
-    repo = "xingshu1990/xingshu1990.github.io"
-    issueTerm = "pathname"
-    label = "comment"
-    lightTheme = "github-light"
-    darkTheme = "github-dark"
+[sitemap]
+  changeFreq = "weekly"
+  filename = "sitemap.xml"
+  priority = 0.5
+
+[params]
+  version = "1.0.X"
+  description = "行书的个人博客：Python 算法、Python 技术栈、心理学与生活应用"
+  lightgallery = true
+
+  [params.home]
+    [params.home.posts]
+      enable = true
+      pageSize = 10
+
+  [params.comment]
+    enable = true
+    [params.comment.utterances]
+      enable = true
+      repo = "xingshu1990/xingshu1990.github.io"
+      issueTerm = "pathname"
+      label = "comment"
+      lightTheme = "github-light"
+      darkTheme = "github-dark"
+
+[[menu.main]]
+  title = "日期计算器"
+  url = "/date-calculation.html"
+  weight = 10
