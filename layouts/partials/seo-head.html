@@ -2,7 +2,7 @@
 {{- with resources.Get "css/seo-nav.css" -}}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{- end -}}
-{{- with resources.Get "css/article-style.css" -}}
+{{- with resources.Get "css/article-style.css" | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{- end -}}
 {{- if .IsPage -}}
