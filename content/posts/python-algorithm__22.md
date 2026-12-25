@@ -9,6 +9,7 @@ categories:
 tags:
   - 树与二叉树
   - Python算法
+lesson: 22
 ---
 
 > 第二阶段 · 数据结构与算法基础

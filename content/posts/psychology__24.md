@@ -9,6 +9,7 @@ categories:
 tags:
   - 过度自信
   - 心理学
+lesson: 24
 ---
 
 > 模块六 · 预测与幸福 · 第 3 课

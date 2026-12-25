@@ -9,6 +9,7 @@ categories:
 tags:
   - 算法的基本概念
   - Python算法
+lesson: 14
 ---
 
 > 第二阶段 · 数据结构与算法基础开篇

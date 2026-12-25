@@ -9,6 +9,7 @@ categories:
 tags:
   - 文件读写
   - Python技术栈
+lesson: 9
 ---
 
 > 上节课（第 8 课）你把通讯录拆成了 8 个函数，`main` 从 200 行瘦到 10 行。

@@ -9,6 +9,7 @@ categories:
 tags:
   - 选择排序
   - Python算法
+lesson: 29
 ---
 
 > **本课图解**（点击可放大）

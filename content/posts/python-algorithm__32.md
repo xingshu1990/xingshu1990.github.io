@@ -9,6 +9,7 @@ categories:
 tags:
   - 归并排序
   - Python算法
+lesson: 32
 ---
 
 > **本课图解**（点击可放大）

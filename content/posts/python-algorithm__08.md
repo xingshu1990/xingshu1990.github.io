@@ -9,6 +9,7 @@ categories:
 tags:
   - 字符串处理
   - Python算法
+lesson: 8
 ---
 
 > Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 8 课

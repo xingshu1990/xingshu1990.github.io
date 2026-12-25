@@ -9,6 +9,7 @@ categories:
 tags:
   - Transformer
   - Python技术栈
+lesson: 25
 ---
 
 > 学习路线：Python 基础 ✅ → Python 实战 ✅ → **NLP 入门 ⑨（本课）**

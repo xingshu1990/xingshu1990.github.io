@@ -10,6 +10,7 @@ tags:
   - 词袋向量
   - TF-IDF
   - Python技术栈
+lesson: 17
 ---
 
 > **NLP 入门第 1 课**（NLP = Natural Language Processing，自然语言处理）

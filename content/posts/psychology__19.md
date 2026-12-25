@@ -9,6 +9,7 @@ categories:
 tags:
   - 延迟满足
   - 心理学
+lesson: 19
 ---
 
 > 模块五 · 情绪与自控 · 第 2 课

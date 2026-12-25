@@ -9,6 +9,7 @@ categories:
 tags:
   - 条件判断
   - Python算法
+lesson: 4
 ---
 
 > 双语言体系「Python 与 Rust 编程及算法」· 第一阶段 Python 基础路线第 4 课

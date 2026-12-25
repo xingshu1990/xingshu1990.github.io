@@ -9,6 +9,7 @@ categories:
 tags:
   - 回溯
   - Python算法
+lesson: 36
 ---
 
 > **本课图解**（点击可放大）

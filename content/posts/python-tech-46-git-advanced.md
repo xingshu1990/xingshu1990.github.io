@@ -12,6 +12,7 @@ categories:
   - Python技术栈
 image: "/images/lessons/py-tech-stack/46-git-advanced.png"
 draft: false
+lesson: 46
 ---
 > **本课图解**（点击可放大）
 

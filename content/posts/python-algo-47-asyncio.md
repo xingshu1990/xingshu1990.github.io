@@ -12,6 +12,7 @@ categories:
   - Python算法
 image: "/images/lessons/python-algorithm/47-asyncio.png"
 draft: false
+lesson: 47
 ---
 > **本课图解**（点击可放大）
 

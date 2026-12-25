@@ -9,6 +9,7 @@ categories:
 tags:
   - 变量与数据类型
   - Python算法
+lesson: 2
 ---
 
 > 双语言体系第 2 课 · Python 部分

@@ -10,6 +10,7 @@ tags:
   - print
   - 变量
   - Python技术栈
+lesson: 1
 ---
 
 > 学习路线：**Python 基础 → Python 实战 → NLP 入门**

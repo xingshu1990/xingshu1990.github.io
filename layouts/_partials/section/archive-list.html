@@ -5,7 +5,8 @@
 {{- $pages := .Pages -}}
 {{- $dateFormat := .DateFormat | default "01-02" -}}
 {{- if $pages -}}
-  {{- $pages = sort $pages "Date" "asc" -}}
+  {{- $pages = sort $pages "Date" "desc" -}}
+  {{- $pages = sort $pages "Params.lesson" "desc" -}}
   {{- with .Paginate -}}
     {{- $pages = $page.Paginate $pages . -}}
   {{- else -}}

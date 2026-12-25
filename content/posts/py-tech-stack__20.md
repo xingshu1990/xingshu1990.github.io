@@ -9,6 +9,7 @@ categories:
 tags:
   - 文本聚类
   - Python技术栈
+lesson: 20
 ---
 
 > 线路：Python · NLP 入门④

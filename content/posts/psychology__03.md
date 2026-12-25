@@ -9,6 +9,7 @@ categories:
 tags:
   - 沉没成本
   - 心理学
+lesson: 3
 ---
 
 > 日期：2026-12-07

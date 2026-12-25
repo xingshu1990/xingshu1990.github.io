@@ -9,6 +9,7 @@ categories:
 tags:
   - 动态规划
   - Python算法
+lesson: 39
 ---
 
 > **本课图解**（点击可放大）

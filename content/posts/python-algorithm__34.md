@@ -9,6 +9,7 @@ categories:
 tags:
   - 滑动窗口
   - Python算法
+lesson: 34
 ---
 
 > **本课图解**（点击可放大）

@@ -9,6 +9,7 @@ categories:
 tags:
   - 损失厌恶
   - 心理学
+lesson: 2
 ---
 
 **主题：损失厌恶（Loss Aversion）——为什么"取消优惠"比"涨价"更让你难受**

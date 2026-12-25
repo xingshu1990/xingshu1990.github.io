@@ -9,6 +9,7 @@ categories:
 tags:
   - 双指针
   - Python算法
+lesson: 33
 ---
 
 > **本课图解**（点击可放大）

@@ -9,6 +9,7 @@ categories:
 tags:
   - 列表、元组、字典与集合
   - Python算法
+lesson: 7
 ---
 
 > Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 7 课

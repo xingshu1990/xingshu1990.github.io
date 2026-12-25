@@ -9,6 +9,7 @@ categories:
 tags:
   - 二叉搜索树
   - Python算法
+lesson: 23
 ---
 
 > **本课图解**（点击可放大）

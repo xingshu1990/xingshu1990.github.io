@@ -9,6 +9,7 @@ categories:
 tags:
   - 文件操作
   - Python算法
+lesson: 9
 ---
 
 > Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 9 课

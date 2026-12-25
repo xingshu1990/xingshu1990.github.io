@@ -10,6 +10,7 @@ tags:
   - 语义向量
   - RAG
   - Python技术栈
+lesson: 21
 ---
 
 > 线路：Python · NLP 入门⑤

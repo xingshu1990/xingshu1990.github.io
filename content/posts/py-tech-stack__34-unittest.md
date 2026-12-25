@@ -10,6 +10,7 @@ tags:
   - unittest
   - 模块化重构
   - Python技术栈
+lesson: 34
 ---
 
 > **本课图解**（点击可放大）

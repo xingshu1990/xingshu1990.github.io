@@ -9,6 +9,7 @@ categories:
 tags:
   - 模块与包
   - Python算法
+lesson: 11
 ---
 
 > 本课主题：模块（module）与包（package）——用 `import` 借别人写好的代码，把自己写的代码拆成多个文件复用。

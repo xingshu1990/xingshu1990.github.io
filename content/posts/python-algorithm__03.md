@@ -10,6 +10,7 @@ tags:
   - 运算符与表达式
   - 变量
   - Python算法
+lesson: 3
 ---
 
 > 双语言体系 `算法/Python/`｜第一阶段 · Python 基础路线第 3 课

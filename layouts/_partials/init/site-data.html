@@ -16,10 +16,11 @@
   {{- end -}}
 {{- end -}}
 
-{{- /* Set pages of main sections, ordered by publish time ascending (第1课→第N课) */ -}}
+{{- /* Set pages of main sections, ordered by lesson number descending */ -}}
 {{- $pages = where $pages "Section" "in" .Site.MainSections -}}
 {{- $pages = $pages | union (where .Site.RegularPages "Type" "in" .Site.MainSections) -}}
-{{- $pages = sort $pages "Date" "asc" -}}
+{{- $pages = sort $pages "Date" "desc" -}}
+{{- $pages = sort $pages "Params.lesson" "desc" -}}
 
 {{- /* Select the scope named `public_repo` to generate personal access token */ -}}
 {{- $header := dict "Authorization" "" -}}

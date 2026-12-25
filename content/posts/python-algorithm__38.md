@@ -9,6 +9,7 @@ categories:
 tags:
   - 贪心算法
   - Python算法
+lesson: 38
 ---
 
 > **本课图解**（点击可放大）

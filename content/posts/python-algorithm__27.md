@@ -9,6 +9,7 @@ categories:
 tags:
   - 二分查找
   - Python算法
+lesson: 27
 ---
 
 > **本课图解**（点击可放大）

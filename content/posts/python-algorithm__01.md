@@ -11,6 +11,7 @@ tags:
   - 函数
   - Rust
   - Python算法
+lesson: 1
 ---
 
 > 双语言入门第一课 · Python 部分

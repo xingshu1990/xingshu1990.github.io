@@ -9,6 +9,7 @@ categories:
 tags:
   - 字符串匹配算法
   - Python算法
+lesson: 41
 ---
 
 > **本课图解**（点击可放大）

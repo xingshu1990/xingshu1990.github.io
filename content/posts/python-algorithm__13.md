@@ -9,6 +9,7 @@ categories:
 tags:
   - 常用标准库
   - Python算法
+lesson: 13
 ---
 
 > 本课主题：标准库（Python 装好就自带、不用另外安装的工具模块）——日期时间 `datetime`、随机数 `random`、数学 `math`、文件路径 `os`。用「每日营业报表生成器」把前 12 课能力串成真实小工具，给第一阶段收官。

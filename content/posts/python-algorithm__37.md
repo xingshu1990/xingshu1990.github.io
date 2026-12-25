@@ -9,6 +9,7 @@ categories:
 tags:
   - 分治算法
   - Python算法
+lesson: 37
 ---
 
 > **本课图解**（点击可放大）

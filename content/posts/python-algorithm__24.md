@@ -9,6 +9,7 @@ categories:
 tags:
   - 堆与优先队列
   - Python算法
+lesson: 24
 ---
 
 > **本课图解**（点击可放大）

@@ -9,6 +9,7 @@ categories:
 tags:
   - JSON
   - Python技术栈
+lesson: 10
 ---
 
 > 上节课你让程序"有记忆"了——数据能写进硬盘，关掉再开还在。

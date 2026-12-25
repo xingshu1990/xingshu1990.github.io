@@ -9,6 +9,7 @@ categories:
 tags:
   - 承诺一致
   - 心理学
+lesson: 16
 ---
 
 > 模块四 · 人际影响 · 第 3 课

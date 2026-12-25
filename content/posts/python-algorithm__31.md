@@ -9,6 +9,7 @@ categories:
 tags:
   - 快速排序
   - Python算法
+lesson: 31
 ---
 
 > **本课图解**（点击可放大）

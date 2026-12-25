@@ -9,6 +9,7 @@ categories:
 tags:
   - 自我损耗
   - 心理学
+lesson: 20
 ---
 
 > 模块五 · 情绪与自控 · 第 3 课

@@ -9,6 +9,7 @@ categories:
 tags:
   - 规划谬误
   - 心理学
+lesson: 23
 ---
 
 > 模块六 · 预测与幸福 · 第 2 课

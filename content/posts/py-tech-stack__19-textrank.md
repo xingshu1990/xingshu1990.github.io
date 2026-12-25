@@ -10,6 +10,7 @@ tags:
   - 关键词提取
   - TextRank
   - Python技术栈
+lesson: 19
 ---
 
 > 线路：Python · NLP 入门③

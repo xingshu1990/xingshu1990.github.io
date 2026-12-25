@@ -9,6 +9,7 @@ categories:
 tags:
   - 线性查找
   - Python算法
+lesson: 26
 ---
 
 > **本课图解**（点击可放大）

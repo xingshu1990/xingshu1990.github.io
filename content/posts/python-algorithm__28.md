@@ -9,6 +9,7 @@ categories:
 tags:
   - 冒泡排序
   - Python算法
+lesson: 28
 ---
 
 > **本课图解**（点击可放大）

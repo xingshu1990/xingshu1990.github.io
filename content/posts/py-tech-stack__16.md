@@ -10,6 +10,7 @@ tags:
   - 词频统计
   - 文本清洗
   - Python技术栈
+lesson: 16
 ---
 
 > 学习路线位置：Python 基础 ✅ → **Python 实战（第 4 个项目）** → NLP 入门

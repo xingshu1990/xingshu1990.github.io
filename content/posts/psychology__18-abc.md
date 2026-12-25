@@ -9,6 +9,7 @@ categories:
 tags:
   - 情绪 ABC
   - 心理学
+lesson: 18
 ---
 
 > 模块五 · 情绪与自控 · 第 1 课（模块五开篇）

@@ -9,6 +9,7 @@ categories:
 tags:
   - 贝叶斯
   - 心理学
+lesson: 39
 ---
 
 > **本课图解**（点击可放大）

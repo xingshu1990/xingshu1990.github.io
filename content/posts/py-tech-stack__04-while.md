@@ -9,6 +9,7 @@ categories:
 tags:
   - 循环
   - Python技术栈
+lesson: 4
 ---
 
 > 学习路线：Python 基础 → Python 实战 → Rust 基础 → NLP 入门

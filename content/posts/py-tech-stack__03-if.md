@@ -9,6 +9,7 @@ categories:
 tags:
   - 条件判断
   - Python技术栈
+lesson: 3
 ---
 
 > 学习路线：Python 基础 → Python 实战 → Rust 基础 → NLP 入门

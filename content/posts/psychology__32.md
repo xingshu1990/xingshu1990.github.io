@@ -9,6 +9,7 @@ categories:
 tags:
   - 议价
   - 心理学
+lesson: 32
 ---
 
 > **本课图解**（点击可放大）

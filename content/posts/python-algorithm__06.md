@@ -9,6 +9,7 @@ categories:
 tags:
   - 函数
   - Python算法
+lesson: 6
 ---
 
 > Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 6 课

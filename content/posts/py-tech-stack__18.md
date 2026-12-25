@@ -9,6 +9,7 @@ categories:
 tags:
   - 朴素贝叶斯
   - Python技术栈
+lesson: 18
 ---
 
 > 线路：Python 线 ｜ 阶段：NLP 入门② ｜ 承接第 17 课「词袋向量与 TF-IDF」

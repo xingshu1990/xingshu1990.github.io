@@ -9,6 +9,7 @@ categories:
 tags:
   - 社会认同
   - 心理学
+lesson: 15
 ---
 
 > 模块四 · 人际影响 · 第 2 课

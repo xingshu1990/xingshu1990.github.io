@@ -9,6 +9,7 @@ categories:
 tags:
   - 注意力机制
   - Python技术栈
+lesson: 24
 ---
 
 > 线路：Python 技术线 · NLP 入门⑧

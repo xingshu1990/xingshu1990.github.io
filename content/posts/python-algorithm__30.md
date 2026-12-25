@@ -9,6 +9,7 @@ categories:
 tags:
   - 插入排序
   - Python算法
+lesson: 30
 ---
 
 > **本课图解**（点击可放大）
