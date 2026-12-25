@@ -42,8 +42,9 @@
     --article-line-height: 1.9;
     --code-background-color: #eef2f7;
     --code-text-color: #c2185b;
-    --blockquote-background-color: #eef4fb;
+    --blockquote-background-color: #e3ecf7;
     --blockquote-border-size: 5px;
+    --pre-background-color: #e8eef6;
     --card-separator-color: #c9d6e5;
   }
   :root[data-scheme="dark"] {
@@ -51,8 +52,23 @@
     --code-background-color: #2b3440;
     --code-text-color: #ff8fb1;
     --blockquote-background-color: #26313d;
+    --pre-background-color: #1e242b;
     --card-separator-color: #4a5a6a;
   }
+
+  /* 代码块：加深背景 + 边框，解决「背景太淡看不清」 */
+  .article-content .highlight {
+    background-color: #e8eef6;
+    border: 1px solid #c3d3e6;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  :root[data-scheme="dark"] .article-content .highlight {
+    background-color: #1e242b;
+    border-color: #3a4654;
+  }
+  .article-content .chroma { background-color: transparent; }
+  .article-content pre { background-color: transparent; }
 
   /* 行内代码：清晰可读，带细边框 */
   .article-content :not(pre) > code {

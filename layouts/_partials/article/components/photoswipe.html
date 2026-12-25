@@ -1,10 +1,6 @@
 {{- $opts := dict "minify" hugo.IsProduction "format" "esm" -}}
 {{- $galleryScript := resources.Get "ts/gallery.ts" | js.Build $opts -}}
 
-{{ $style := hugo.Data.external.PhotoSwipe.Style }}
-{{ $core := hugo.Data.external.PhotoSwipe.Core }}
-{{ $lightbox := hugo.Data.external.PhotoSwipe.Lightbox }}
-
 <script type="module">
     import gallery from '{{ $galleryScript.RelPermalink }}';
 
@@ -14,26 +10,24 @@
     if (shouldLoad) {
         gallery(articleContent);
 
-        const PhotoSwipeLightbox = (await import("{{ $lightbox | safeJS }}")).default;
-        const styleHref = "{{ $style | safeJS }}";
-
         const styleTag = document.createElement('link');
         styleTag.rel = 'stylesheet';
-        styleTag.href = styleHref;
+        styleTag.href = '/vendor/photoswipe/photoswipe.css';
         document.head.appendChild(styleTag);
 
+        const PhotoSwipeLightbox = (await import('/vendor/photoswipe/photoswipe-lightbox.esm.min.js')).default;
+
         const lightbox = new PhotoSwipeLightbox({
-            gallerySelector: '.article-content',
-            childSelector: 'figure a.image-link',
-            pswpModule: () => import("{{ $core | safeJS }}"),
+            gallery: '.article-content',
+            children: 'figure a.image-link',
+            pswpModule: () => import('/vendor/photoswipe/photoswipe.esm.min.js'),
             wheelToZoom: true,
             maxZoomLevel: 10,
-            paddingFn: (viewportSize) => ({
-                top: 24, bottom: 24, left: 24, right: 24
-            }),
             bgOpacity: 0.92,
+            paddingFn: () => ({ top: 24, bottom: 24, left: 24, right: 24 }),
             showHideAnimationType: 'zoom'
         });
+
         lightbox.on('uiRegister', function () {
             lightbox.pswp.ui.registerElement({
                 name: 'zoom-level',
@@ -44,7 +38,7 @@
                 onInit: (el, pswp) => {
                     const update = () => {
                         const s = pswp.currSlide;
-                        if (s && s.currZoomLevel) {
+                        if (s && s.currZoomLevel && s.fitZoomLevel) {
                             el.textContent = Math.round((s.currZoomLevel / s.fitZoomLevel) * 100) + '%';
                         }
                     };
@@ -53,6 +47,7 @@
                 }
             });
         });
+
         lightbox.init();
     }
 </script>
