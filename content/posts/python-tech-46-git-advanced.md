@@ -14,6 +14,11 @@ image: "/images/lessons/py-tech-stack/46-git-advanced.png"
 draft: false
 lesson: 46
 ---
+<!-- evidence-json-note -->
+> **关于文中的 JSON 文件名说明**：文中出现的 `二分46.json`、`作业复核46.json` 这类「中文实验名 + 课号 + `.json`」文件（如「二分46.json」即本课第 46 课二分查找实验的记录文件），是课程配套脚本在作者电脑上实跑时自动保存的**运行结果记录快照**，正文里的实测输出数字就摘录自这些记录，用来保证结果可核对。
+>
+> 这些 `.json` 是本地运行产物，**博客里不提供单独下载，阅读时也不需要去找它**。你直接看正文里的实测输出，并运行文中贴出的 Python 代码，就会在自己电脑上自动生成同名 JSON 文件。
+
 > **本课图解**（点击可放大）
 
 ![第46课 Git 协作进阶 全图解](/images/lessons/py-tech-stack/46-git-advanced.png)
@@ -108,6 +113,8 @@ assert 折后价(200, 0.8) == 160.0   # 八折应为 160.0
   第2步 候选=3ae751d 测试退出码=0 标记=good | Bisecting: 0 revisions left to test after this (roughly 1 step)
 
   第3步 候选=6cd9351 测试退出码=0 标记=good | 94f042510ab22349a30af1d65e34dfe0d7ff5f3e is the first 'bad' commit
+```
+
 
 
 `git bisect log`（定位后、`reset` 前导出，完整记录每一步怎么判断）：
@@ -986,6 +993,8 @@ if __name__ == "__main__":
 ⑨ reflog 还原率：2÷2×100% = 100.0%（HEAD@{1} 一键还原全部被丢提交） → 100.0
 
 ⑩ 证据条目合计：提交 12 + 二分步 3 + 其余站 25 = 40 → 40
+```
+
 
 
 **怎么自己算**：

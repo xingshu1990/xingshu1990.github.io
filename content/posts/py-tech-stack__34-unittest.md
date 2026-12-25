@@ -13,6 +13,11 @@ tags:
 lesson: 34
 ---
 
+<!-- evidence-json-note -->
+> **关于文中的 JSON 文件名说明**：文中出现的 `词向量23.json` 这类「中文实验名 + 课号 + `.json`」文件（如「二分46.json」即本课第 46 课二分查找实验的记录文件），是课程配套脚本在作者电脑上实跑时自动保存的**运行结果记录快照**，正文里的实测输出数字就摘录自这些记录，用来保证结果可核对。
+>
+> 这些 `.json` 是本地运行产物，**博客里不提供单独下载，阅读时也不需要去找它**。你直接看正文里的实测输出，并运行文中贴出的 Python 代码，就会在自己电脑上自动生成同名 JSON 文件。
+
 > **本课图解**（点击可放大）
 
 ![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测](/images/lessons/py-tech-stack/34-unittest.png)
@@ -468,7 +473,9 @@ print("- cfg.port 是实例属性（每个 Config 对象自己一份）")
 print("- Config.from_env / from_cli 是 classmethod（另一种造对象的方式）")
 print("- Config._coerce 是 classmethod（所有入口共用的校验关）")
 print("- ConfigError 继承 ValueError（所以 except ValueError 能接住它）")
-``` 的第 ② 段演示了：
+```
+
+上面代码的第 ② 段演示了：
 
 ```text
 BadBox：b1 加了苹果后，b2.items = ['苹果'] （串数据了！）

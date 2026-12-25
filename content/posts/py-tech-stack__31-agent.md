@@ -100,7 +100,9 @@ lesson: 31
 2. **失败重试 max_retry**：上一步炸了，换条路再试，而不是直接崩。
 3. **结果入账 memory**：每步结果记进账本，收尾时才汇总得出来。
 
-先看一眼原料长什么样，跑 ````python
+先看一眼原料长什么样，跑
+
+```python
 # -*- coding: utf-8 -*-
 """
 day31_data.py —— 第 31 课的「任务清单」：复合任务（一个提问要跑好几步）
@@ -222,7 +224,7 @@ if __name__ == "__main__":
         print("     问：%s" % t["q"])
     print()
     print("价格表复查：土豆=%s / 苹果=%s" % (" ".join(D30.PRICE["土豆"]), " ".join(D30.PRICE["苹果"])))
-````：
+```
 
 输出：
 
@@ -253,7 +255,9 @@ if __name__ == "__main__":
 - 还有步骤没做 → 吐下一张办事单；
 - 都做完了 → 说 finish 收尾。
 
-完整代码 ````python
+完整代码
+
+```python
 # -*- coding: utf-8 -*-
 """
 day31_planner.py —— 第 31 课的「大脑」：决定下一步干什么
@@ -386,7 +390,9 @@ if __name__ == "__main__":
         print("  [调用] %s" % payload)
         # 演示用：直接假定成功并推进（真实执行在 day31_agent.py 里）
         p.mark_success()
-````，逐行拆解在下面。
+```
+
+逐行拆解在下面。
 
 ### 逐行拆解（大脑的三段决策）
 
@@ -447,7 +453,9 @@ def observe(self, result):
 
 > **max_steps 数的是「调用了几次工具」，收尾不算。** 所以一个需要 3 步的任务，给 `max_steps=3` 刚好够：3 次调用完成后，第 4 次大脑说 finish，正常收尾，不占额度。
 
-完整代码 ````python
+完整代码
+
+```python
 # -*- coding: utf-8 -*-
 """
 day31_agent.py —— 第 31 课的核心：多步 Agent 循环（规划→调用→观察→再调用→收尾）
@@ -608,7 +616,7 @@ if __name__ == "__main__":
     print("=" * 64)
     r = run_task(D.get_task("T1"), max_steps=1, verbose=False)
     print(fmt_result(r, D.get_task("T1")))
-````。
+```
 
 ### 逐行拆解（主循环三件事）
 
