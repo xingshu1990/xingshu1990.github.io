@@ -3,13 +3,19 @@
   {{- with .Params.url }}{{- $d = index site.Data.downloads . -}}{{- end -}}
 {{- end -}}
 {{- with $d }}
+{{- $pairs := slice -}}
+{{- range .singles -}}
+  {{- $u := .url -}}
+  {{- $pairs = $pairs | append (dict "n" .name "u" $u) -}}
+  {{- range .alias -}}
+    {{- $pairs = $pairs | append (dict "n" . "u" $u) -}}
+  {{- end -}}
+{{- end }}
 <div class="code-download-box" role="region" aria-label="本课配套源码下载">
   <div class="cd-title">本课配套源码下载</div>
   <p class="cd-desc">已脱敏本机路径并通过语法校验，解压后即可按课程步骤运行。下载前建议先核对本机 Python 版本与依赖。</p>
   <div class="cd-actions">
-    <a class="cd-zip-btn" href="{{ .zip }}" download>
-      下载整课源码包（.zip，{{ .file_count }} 个文件，约 {{ .zip_size_kb }} KB）
-    </a>
+    <a class="cd-zip-btn" href="{{ .zip }}" download>下载整课源码包（.zip，{{ .file_count }} 个文件，约 {{ .zip_size_kb }} KB）</a>
   </div>
   {{- with .singles }}
   <div class="cd-singles">
@@ -20,4 +26,33 @@
   </div>
   {{- end }}
 </div>
+<script type="application/json" id="code-dl-map">{{ $pairs | jsonify }}</script>
+<script>
+(function () {
+  var el = document.getElementById("code-dl-map");
+  var content = document.getElementById("content");
+  if (!el || !content) return;
+  var pairs = [];
+  try { pairs = JSON.parse(el.textContent || "[]"); } catch (e) { return; }
+  var map = {};
+  for (var k = 0; k < pairs.length; k++) { map[pairs[k].n] = pairs[k].u; }
+  var codes = content.querySelectorAll("code");
+  for (var i = 0; i < codes.length; i++) {
+    var code = codes[i];
+    if (code.closest("pre") || code.closest("a")) continue;
+    var txt = (code.textContent || "").trim();
+    if (!txt || txt.length > 120) continue;
+    var key = txt.indexOf("code/") === 0 ? txt.slice(5) : txt;
+    var url = map[key] || map[txt];
+    if (!url) continue;
+    var a = document.createElement("a");
+    a.className = "inline-code-dl";
+    a.href = url;
+    a.setAttribute("download", "");
+    a.title = "点击下载 " + key;
+    code.parentNode.insertBefore(a, code);
+    a.appendChild(code);
+  }
+})();
+</script>
 {{- end }}

@@ -161,88 +161,157 @@ html[data-theme-mode="dark"] .single .content li a:not(.heading-mark) {
   }
 }
 
-/* 9. 配套源码下载卡片 */
-.single .content .code-download-box {
+/* 9. 配套源码下载卡片（渲染在 .content 容器之外，选择器不能带 .content） */
+.code-download-box {
   margin: 2rem 0 1.5rem;
-  padding: 1.1rem 1.3rem;
-  background: #f3f7fc;
-  border: 1px solid #c3d3e6;
-  border-left: 4px solid #2b5c8f;
-  border-radius: 8px;
-  box-shadow: none;
+  padding: 1.2rem 1.4rem;
+  background: linear-gradient(135deg, #eaf3ff 0%, #f6faff 100%);
+  border: 1px solid #b6cdea;
+  border-left: 5px solid #1f5fa8;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(31, 95, 168, 0.08);
 }
-.single .content .code-download-box .cd-title {
-  font-size: 1.05rem;
+.code-download-box .cd-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.12rem;
   font-weight: 700;
-  color: #1f3a5f;
-  margin-bottom: 0.35rem;
+  color: #123a66;
+  margin-bottom: 0.4rem;
 }
-.single .content .code-download-box .cd-desc {
-  margin: 0 0 0.85rem;
+.code-download-box .cd-title::before {
+  content: "⬇";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: #1f5fa8;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.code-download-box .cd-desc {
+  margin: 0 0 0.9rem;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #4a5568;
+  color: #46586e;
 }
-.single .content .code-download-box .cd-actions {
-  margin-bottom: 0.75rem;
+.code-download-box .cd-actions {
+  margin-bottom: 0.85rem;
 }
-.single .content .code-download-box .cd-zip-btn {
-  display: inline-block;
-  padding: 0.5rem 1.1rem;
-  background: #2b5c8f;
-  color: #fff;
+.code-download-box .cd-zip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.35rem;
+  background: linear-gradient(180deg, #2f72bd 0%, #1f5fa8 100%);
+  color: #fff !important;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(31, 95, 168, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.code-download-box .cd-zip-btn::before {
+  content: "⬇";
   font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 6px;
 }
-.single .content .code-download-box .cd-zip-btn:hover {
-  background: #1f4670;
-  color: #fff;
-  text-decoration: none;
+.code-download-box .cd-zip-btn:hover {
+  color: #fff !important;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(31, 95, 168, 0.35);
+  text-decoration: none !important;
 }
-.single .content .code-download-box .cd-singles {
+.code-download-box .cd-singles {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.55rem;
+  gap: 0.42rem 0.5rem;
+  max-height: 10.5rem;
+  overflow-y: auto;
+  padding: 0.55rem 0.65rem;
+  background: #ffffff;
+  border: 1px dashed #b9cfe8;
+  border-radius: 8px;
   font-size: 0.85rem;
 }
-.single .content .code-download-box .cd-singles-label {
-  color: #4a5568;
+.code-download-box .cd-singles-label {
+  color: #46586e;
+  font-size: 0.85rem;
+  margin-right: 0.15rem;
 }
-.single .content .code-download-box .cd-single-link {
-  padding: 0.15rem 0.55rem;
-  background: #e4edf8;
-  color: #234f80;
-  border-radius: 4px;
+.code-download-box .cd-single-link {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  background: #e6f0fc;
+  color: #1b4d85 !important;
+  border: 1px solid #c3d9f2;
+  border-radius: 999px;
   font-family: Consolas, Monaco, monospace;
   font-size: 0.82rem;
-  text-decoration: none;
+  text-decoration: none !important;
+  transition: background 0.12s ease, color 0.12s ease;
 }
-.single .content .code-download-box .cd-single-link:hover {
-  background: #d2e1f5;
-  text-decoration: underline;
+.code-download-box .cd-single-link:hover {
+  background: #1f5fa8;
+  color: #fff !important;
+  text-decoration: none !important;
 }
-html[data-theme-mode="dark"] .single .content .code-download-box {
-  background: #1b2430;
-  border-color: #33465e;
-  border-left-color: #6ea8fe;
+/* 正文行内代码中的文件名 → 可点击下载 */
+.single .content a.inline-code-dl {
+  color: inherit !important;
+  text-decoration: none !important;
+  border-bottom: 1px dashed #1a5fb4;
+  cursor: pointer;
 }
-html[data-theme-mode="dark"] .single .content .code-download-box .cd-title {
+.single .content a.inline-code-dl::after {
+  content: " ↓";
+  font-size: 0.78em;
+  color: #1a5fb4;
+  font-weight: 700;
+}
+.single .content a.inline-code-dl:hover {
+  border-bottom-style: solid;
+  background-color: rgba(26, 95, 180, 0.12);
+  border-radius: 3px;
+}
+html[data-theme-mode="dark"] .code-download-box {
+  background: linear-gradient(135deg, #172230 0%, #1b2838 100%);
+  border-color: #2f4560;
+  border-left-color: #5ea0ee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+html[data-theme-mode="dark"] .code-download-box .cd-title {
   color: #dbe8f7;
 }
-html[data-theme-mode="dark"] .single .content .code-download-box .cd-desc,
-html[data-theme-mode="dark"] .single .content .code-download-box .cd-singles-label {
+html[data-theme-mode="dark"] .code-download-box .cd-title::before {
+  background: #3b7bd0;
+}
+html[data-theme-mode="dark"] .code-download-box .cd-desc,
+html[data-theme-mode="dark"] .code-download-box .cd-singles-label {
   color: #a9b7c8;
 }
-html[data-theme-mode="dark"] .single .content .code-download-box .cd-zip-btn {
-  background: #3b6ea8;
-  color: #fff;
+html[data-theme-mode="dark"] .code-download-box .cd-zip-btn {
+  background: linear-gradient(180deg, #3b7bd0 0%, #2b63ab 100%);
 }
-html[data-theme-mode="dark"] .single .content .code-download-box .cd-single-link {
-  background: #26364a;
-  color: #9ec5ff;
+html[data-theme-mode="dark"] .code-download-box .cd-singles {
+  background: #141e2b;
+  border-color: #33465e;
+}
+html[data-theme-mode="dark"] .code-download-box .cd-single-link {
+  background: #22344a;
+  color: #9ec5ff !important;
+  border-color: #33465e;
+}
+html[data-theme-mode="dark"] .code-download-box .cd-single-link:hover {
+  background: #3b7bd0;
+  color: #fff !important;
 }
 html[data-theme-mode="dark"] .single .content p a:not(.heading-mark):not(.lightgallery),
 html[data-theme-mode="dark"] .single .content li a:not(.heading-mark):not(.lightgallery),
