@@ -1,0 +1,39 @@
+{{- /*
+  Date-grouped archive list, ascending by publish time (matching home order) + paginator.
+*/ -}}
+{{- $page := .Page -}}
+{{- $pages := .Pages -}}
+{{- $dateFormat := .DateFormat | default "01-02" -}}
+{{- if $pages -}}
+  {{- $pages = sort $pages "Date" "asc" -}}
+  {{- with .Paginate -}}
+    {{- $pages = $page.Paginate $pages . -}}
+  {{- else -}}
+    {{- $pages = $page.Paginate $pages -}}
+  {{- end -}}
+  {{- partial "section/recently-updated.html" $page -}}
+  {{- $scratch := newScratch -}}
+  {{- range $pages.Pages -}}
+    {{- $year := .Date.Format "2006" -}}
+    {{- if ne $year ($scratch.Get "lastYear") -}}
+      <h2 class="group-title">
+        {{- dict "Class" "fa-regular fa-calendar me-1" | partial "plugin/icon.html" -}}
+        {{- $year -}}
+      </h2>
+      {{- $scratch.Set "lastYear" $year -}}
+    {{- end -}}
+    <article class="archive-item">
+      <a href="{{ .RelPermalink }}" class="archive-item-link" title="{{ .Title }}">
+        {{- $repost := .Params.repost | default dict -}}
+        {{- if eq $repost.enable true -}}
+          {{- dict "Class" "fa-solid fa-retweet text-success me-1" | partial "plugin/icon.html" -}}
+        {{- end -}}
+        {{- cond (.Param "capitalize_titles") (title .LinkTitle) .LinkTitle -}}
+      </a>
+      <span class="archive-item-date" title='{{ "2006-01-02 15:04:05" | .Date.Format }}'>
+        {{- .Date | dateFormat $dateFormat -}}
+      </span>
+    </article>
+  {{- end -}}
+  {{- partial "base/paginator.html" $page -}}
+{{- end -}}
