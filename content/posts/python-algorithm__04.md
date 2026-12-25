@@ -6,6 +6,9 @@ date: 2026-12-10
 description: "双语言体系「Python 与 Rust 编程及算法」· 第一阶段 Python 基础路线第 4 课 日期：2026-12-10｜本课只讲 Python；Rust 侧对应第 04 课《条件判断与循环》 学员：零基础 / 数…"
 categories:
   - Python算法
+tags:
+  - 条件判断
+  - Python算法
 ---
 
 > 双语言体系「Python 与 Rust 编程及算法」· 第一阶段 Python 基础路线第 4 课

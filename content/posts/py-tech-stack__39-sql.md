@@ -6,6 +6,9 @@ date: 2026-12-21
 description: "本课定位：Python 进阶③（第 38 课「数据库入门：SQLite 与 sqlite3」之后的第三课）。第 38 课把 40 条留言装进了库、会写单句查询；本课解决三个新问题：① 一个问题要同时看两个维度（标签 × …"
 categories:
   - Python技术栈
+tags:
+  - SQL
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

@@ -6,6 +6,10 @@ date: 2026-12-19
 description: "本课定位：Python 进阶①（工程化四课收官后的第一课）。前 36 课你写的程序都是「一件做完再做下一件」；本课解决一个问题：同时有很多事要办时，怎么让它们别互相干等。全程只用标准库（threading / concu…"
 categories:
   - Python技术栈
+tags:
+  - asyncio
+  - 并发编程
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

@@ -6,6 +6,9 @@ date: 2026-12-14
 description: "路线：Python 基础 ✅ → Python 实战 ✅ → NLP 入门（第 10 讲） 上一课：第 25 课 从「加权」到「骨架」—— 把位置编码、残差、归一化、前馈焊成一个 block 本课位置：NLP 入门⑩，整…"
 categories:
   - Python技术栈
+tags:
+  - Transformer
+  - Python技术栈
 ---
 
 > 路线：Python 基础 ✅ → Python 实战 ✅ → **NLP 入门（第 10 讲）**

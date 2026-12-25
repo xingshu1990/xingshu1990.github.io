@@ -1,0 +1,81 @@
+{{- /* 系列导航内链 + 站外权威外链（Google / 百度 SEO） */ -}}
+{{- $cat := "" -}}
+{{- with index .Params.categories 0 }}{{ $cat = . }}{{ end -}}
+{{- if not $cat }}{{ return }}{{ end -}}
+{{- $catURL := "" -}}
+{{- $extLinks := slice -}}
+{{- if eq $cat "Python算法" -}}
+  {{- $catURL = "/categories/python%E7%AE%97%E6%B3%95/" -}}
+  {{- $extLinks = slice
+    (dict "name" "Python 官方文档" "url" "https://docs.python.org/3/")
+    (dict "name" "Python 官方教程" "url" "https://docs.python.org/3/tutorial/")
+    (dict "name" "Real Python 算法专题" "url" "https://realpython.com/tutorials/algorithms/")
+    (dict "name" "VisuAlgo 算法可视化" "url" "https://visualgo.net/")
+  -}}
+{{- else if eq $cat "心理学" -}}
+  {{- $catURL = "/categories/%E5%BF%83%E7%90%86%E5%AD%A6/" -}}
+  {{- $extLinks = slice
+    (dict "name" "APA 美国心理学会" "url" "https://www.apa.org/")
+    (dict "name" "Stanford Encyclopedia of Philosophy" "url" "https://plato.stanford.edu/")
+    (dict "name" "Simply Psychology" "url" "https://www.simplypsychology.org/")
+    (dict "name" "Nobel Prize 经济学奖（行为经济学）" "url" "https://www.nobelprize.org/prizes/economic-sciences/")
+  -}}
+{{- else if eq $cat "Python技术栈" -}}
+  {{- $catURL = "/categories/python%E6%8A%80%E6%9C%AF%E6%A0%88/" -}}
+  {{- $extLinks = slice
+    (dict "name" "Python 官方文档" "url" "https://docs.python.org/3/")
+    (dict "name" "PyPI 包索引" "url" "https://pypi.org/")
+    (dict "name" "GitHub" "url" "https://github.com/")
+    (dict "name" "MDN Web Docs" "url" "https://developer.mozilla.org/")
+  -}}
+{{- end -}}
+{{- $sameCat := where site.RegularPages "Params.categories" "intersect" (slice $cat) -}}
+{{- $sameCat = sort $sameCat "Date" "asc" -}}
+{{- $idx := -1 -}}
+{{- range $i, $p := $sameCat -}}
+  {{- if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end -}}
+{{- end -}}
+{{- $prev := "" -}}
+{{- $next := "" -}}
+{{- if gt $idx 0 -}}
+  {{- $prev = index $sameCat (sub $idx 1) -}}
+{{- end -}}
+{{- if and (ge $idx 0) (lt $idx (sub (len $sameCat) 1)) -}}
+  {{- $next = index $sameCat (add $idx 1) -}}
+{{- end -}}
+{{- $related := slice -}}
+{{- if and (ge $idx 0) (gt (len $sameCat) 0) -}}
+  {{- $lo := sub $idx 2 -}}{{- if lt $lo 0 }}{{ $lo = 0 }}{{ end -}}
+  {{- $hi := add $idx 2 -}}{{- if ge $hi (len $sameCat) }}{{ $hi = sub (len $sameCat) 1 }}{{ end -}}
+  {{- range $i := seq $lo $hi -}}
+    {{- if and (ge $i 0) (ne $i $idx) -}}
+      {{- $related = $related | append (index $sameCat $i) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<section class="seo-series-nav" aria-label="系列导航与延伸阅读">
+  <h2 class="seo-nav-title">{{ $cat }} · 系列导航</h2>
+  <div class="seo-nav-grid">
+    <div class="seo-nav-col">
+      <h3>本课前后</h3>
+      <ul>
+        {{- with $prev }}<li>← 上一课：<a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></li>{{ end -}}
+        {{- with $next }}<li>下一课 →：<a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></li>{{ end -}}
+        {{- with $catURL }}<li><a href="{{ . }}" title="查看「{{ $cat }}」全部课程">查看「{{ $cat }}」全部课程 →</a></li>{{ end -}}
+        <li><a href="/" title="返回首页">返回首页</a></li>
+      </ul>
+    </div>
+    <div class="seo-nav-col">
+      <h3>同系列推荐</h3>
+      <ul>
+        {{- range $related }}<li><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></li>{{ end -}}
+      </ul>
+    </div>
+    <div class="seo-nav-col">
+      <h3>权威延伸阅读</h3>
+      <ul>
+        {{- range $extLinks }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer nofollow" title="{{ .name }}">{{ .name }} ↗</a></li>{{ end -}}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -6,6 +6,9 @@ date: 2026-12-21
 description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day41_showcase.py：看到 5 行 n/5 ... OK 走完，最后两行是 作品线卡片：作品线41.md（3,283 字符） 和 …"
 categories:
   - Python技术栈
+tags:
+  - 作品线
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

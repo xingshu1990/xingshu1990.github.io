@@ -6,6 +6,10 @@ date: 2026-12-07
 description: "学习路线：Python 基础 → Python 实战 → Rust 基础 → NLP 入门 上节课我们让电脑学会了两件事：说话（print） 和 记事（变量）。 今天只解决一个新问题：东西变多了，怎么办？ 这一课是整条路…"
 categories:
   - Python技术栈
+tags:
+  - 循环
+  - list
+  - Python技术栈
 ---
 
 > 学习路线：**Python 基础 → Python 实战 → Rust 基础 → NLP 入门**

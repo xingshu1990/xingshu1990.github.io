@@ -6,6 +6,9 @@ date: 2026-12-17
 description: "本课定位：NLP 入门⑯ 收官项目。前面 16 课学了分词、TF-IDF、朴素贝叶斯、TextRank、聚类、共现向量、word2vec、注意力、Transformer、生成、问答、多轮、工具调用、Agent —— 这一…"
 categories:
   - Python技术栈
+tags:
+  - NLP
+  - Python技术栈
 ---
 
 > 本课定位：**NLP 入门⑯ 收官项目**。前面 16 课学了分词、TF-IDF、朴素贝叶斯、TextRank、聚类、共现向量、word2vec、注意力、Transformer、生成、问答、多轮、工具调用、Agent —— 这一课不学新算法，只干一件事：**把它们组装成一个真能用的「社区团购小助手」**。一个入口、四条出路、19 条混合消息批量验收、报告和 JSON 自动落盘。

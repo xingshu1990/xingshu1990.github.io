@@ -6,6 +6,9 @@ date: 2026-12-13
 description: "线路：Python 技术线 · NLP 入门⑧ 上一课：第 23 课 word2vec 直觉与词向量算术（103 词 × 16 维，同义词 10/12，类比 4/8） 本课解决上一课留下的那个遗憾：句向量「平均」把正负态…"
 categories:
   - Python技术栈
+tags:
+  - 注意力机制
+  - Python技术栈
 ---
 
 > 线路：Python 技术线 · NLP 入门⑧

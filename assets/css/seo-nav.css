@@ -1,0 +1,41 @@
+/* 系列导航内链 + 站外权威外链 */
+.seo-series-nav {
+  margin: 2rem 0 1.5rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--fi-global-border-color-light, #e5e7eb);
+  border-radius: 10px;
+  background: var(--fi-global-background-color-soft, #f8fafc);
+}
+.seo-series-nav .seo-nav-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--fi-global-border-color-light, #e5e7eb);
+  padding-bottom: .6rem;
+}
+.seo-series-nav .seo-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem 1.6rem;
+}
+.seo-series-nav .seo-nav-col h3 {
+  margin: 0 0 .5rem;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--fi-global-font-secondary-color, #64748b);
+}
+.seo-series-nav .seo-nav-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.seo-series-nav .seo-nav-col li {
+  margin: .35rem 0;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.seo-series-nav .seo-nav-col a {
+  text-decoration: none;
+  color: var(--fi-link-color, #2b6cb0);
+}
+.seo-series-nav .seo-nav-col a:hover { text-decoration: underline; }

@@ -6,6 +6,9 @@ date: 2026-12-11
 description: "线路：Python · NLP 入门④ 上一课：第 19 课 关键词提取 TextRank（70 节点 / 236 边共现图 / 总分恒 70） 本课：不用人工给标签，把 40 条留言自动分成 6 堆，并说清「为什么是 …"
 categories:
   - Python技术栈
+tags:
+  - 文本聚类
+  - Python技术栈
 ---
 
 > 线路：Python · NLP 入门④

@@ -1,0 +1,24 @@
+{{- /* Google / 百度 SEO 补充：面包屑结构化数据 + 自定义样式 */ -}}
+{{- with resources.Get "css/seo-nav.css" -}}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end -}}
+{{- if .IsPage -}}
+{{- $cat := "" -}}
+{{- with index .Params.categories 0 }}{{ $cat = . }}{{ end -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首页", "item": "{{ site.BaseURL }}" },
+    {{- with $cat }}
+    { "@type": "ListItem", "position": 2, "name": "{{ . }}", "item": "{{ site.BaseURL }}categories/{{ . | urlquery }}/" },
+    {{- end }}
+    { "@type": "ListItem", "position": {{ if $cat }}3{{ else }}2{{ end }}, "name": {{ .Title | jsonify }}, "item": "{{ .Permalink }}" }
+  ]
+}
+</script>
+{{- end -}}
+{{- with site.Params.baidu_site_verification -}}
+<meta name="baidu-site-verification" content="{{ . }}">
+{{- end -}}

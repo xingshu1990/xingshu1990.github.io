@@ -6,6 +6,10 @@ date: 2026-12-21
 description: "本课定位：Python 进阶④ 综合项目，也是「Python 进阶」阶段的收官课。前面 39 课里，你手里已经有三样东西：第 32 课的 handle(mid, text)（一句话进、一条记录出）、第 33–36 课的服…"
 categories:
   - Python技术栈
+tags:
+  - 函数
+  - HTTP API
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

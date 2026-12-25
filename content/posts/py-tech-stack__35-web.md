@@ -6,6 +6,9 @@ date: 2026-12-18
 description: "本课定位：Python 工程化③（NLP 入门 16 课与工程化①② 已完成）。上一课（第 34 课）把散装脚本收进 assistant34 包（v2.0.0，62 个测试）；本课把它升到 v2.1.0：补齐交付三件套（…"
 categories:
   - Python技术栈
+tags:
+  - NLP
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

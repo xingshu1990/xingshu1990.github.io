@@ -6,6 +6,10 @@ date: 2026-12-22
 description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day43_remote.py：看到 main 986a69a v2：增加提及退款数（推送前没有跟踪标记）、git push -u origin…"
 categories:
   - Python技术栈
+tags:
+  - Git
+  - 远程协作
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

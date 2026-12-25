@@ -6,6 +6,10 @@ date: 2026-12-10
 description: "学习路线位置：Python 基础 ✅ → Python 实战（第 4 个项目） → NLP 入门 上一课：第 15 课 批量生成 Word 通知单 + 自动发邮件 本课定位：把'一堆看不懂的脏文字'变成'一张能拍在老板桌…"
 categories:
   - Python技术栈
+tags:
+  - 词频统计
+  - 文本清洗
+  - Python技术栈
 ---
 
 > 学习路线位置：Python 基础 ✅ → **Python 实战（第 4 个项目）** → NLP 入门

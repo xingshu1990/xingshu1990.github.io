@@ -6,6 +6,10 @@ date: 2026-12-18
 description: "本课定位：Python 工程化②。第 33 课把第 32 课的小助手包成了「能接客」的网页服务，但代码还是 33 课之前的散装样子：常量写死在文件顶部、day32_ 平级堆在 code/ 里、自检是一长串 if + pr…"
 categories:
   - Python技术栈
+tags:
+  - unittest
+  - 模块化重构
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

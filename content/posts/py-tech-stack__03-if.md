@@ -6,6 +6,9 @@ date: 2026-12-07
 description: "学习路线：Python 基础 → Python 实战 → Rust 基础 → NLP 入门 本课位置：Python 基础 · 模块一「数据容器与循环」的第 3 站 上一课：第 2 课《收纳盒与流水线：列表与 for 循环…"
 categories:
   - Python技术栈
+tags:
+  - 条件判断
+  - Python技术栈
 ---
 
 > 学习路线：Python 基础 → Python 实战 → Rust 基础 → NLP 入门

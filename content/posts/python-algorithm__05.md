@@ -6,6 +6,9 @@ date: 2026-12-10
 description: "双语言体系「Python 与 Rust 编程及算法」· 第一阶段 Python 基础路线第 5 课 日期：2026-12-10｜本课只讲 Python；Rust 侧对应第 05 课《所有权机制》 学员：零基础 / 数学英…"
 categories:
   - Python算法
+tags:
+  - 循环
+  - Python算法
 ---
 
 > 双语言体系「Python 与 Rust 编程及算法」· 第一阶段 Python 基础路线第 5 课

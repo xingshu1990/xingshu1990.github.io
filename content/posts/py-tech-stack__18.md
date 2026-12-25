@@ -6,6 +6,9 @@ date: 2026-12-10
 description: "线路：Python 线 ｜ 阶段：NLP 入门② ｜ 承接第 17 课「词袋向量与 TF-IDF」 本课全部代码在本机 Python 3.10.0 实跑通过，文中输出与真实输出逐字一致。 --- 开篇：这节课只解决一个问…"
 categories:
   - Python技术栈
+tags:
+  - 朴素贝叶斯
+  - Python技术栈
 ---
 
 > 线路：Python 线 ｜ 阶段：NLP 入门② ｜ 承接第 17 课「词袋向量与 TF-IDF」

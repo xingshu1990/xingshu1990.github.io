@@ -6,6 +6,9 @@ date: 2026-12-13
 description: "学习路线：Python 基础 ✅ → Python 实战 ✅ → NLP 入门 ⑨（本课） 上一课：第 24 课 从「平均」到「加权」：注意力机制入门 本课：把位置编码、残差、归一化、前馈四样零件焊成一个完整的 Tran…"
 categories:
   - Python技术栈
+tags:
+  - Transformer
+  - Python技术栈
 ---
 
 > 学习路线：Python 基础 ✅ → Python 实战 ✅ → **NLP 入门 ⑨（本课）**

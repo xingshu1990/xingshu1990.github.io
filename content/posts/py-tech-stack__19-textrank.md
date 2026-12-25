@@ -6,6 +6,10 @@ date: 2026-12-11
 description: "线路：Python · NLP 入门③ 上一课：第 18 课 朴素贝叶斯情感分类（40 条语料 → 76 词词典 → 测试集 90%） 本课：把 40 条留言连成一张「词的关系网」，用投票选出「本周最该关注的 5 个词」…"
 categories:
   - Python技术栈
+tags:
+  - 关键词提取
+  - TextRank
+  - Python技术栈
 ---
 
 > 线路：Python · NLP 入门③

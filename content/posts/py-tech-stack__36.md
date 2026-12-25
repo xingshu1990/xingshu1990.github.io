@@ -6,6 +6,9 @@ date: 2026-12-18
 description: "本课定位：Python 工程化④（收官）。上一课我们把散装脚本收进了 assistant34 包，还写了交付三件套、能 pip install -e .——但那只是「在你家厨房里能开火」。这一课把整间厨房装进集装箱：27…"
 categories:
   - Python技术栈
+tags:
+  - 分发
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

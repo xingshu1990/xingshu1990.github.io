@@ -6,6 +6,10 @@ date: 2026-12-23
 description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day45_mini.py：看到「Fork 完成，origin=../fork.git、upstream=../up.git，三处同源 34c4…"
 categories:
   - Python技术栈
+tags:
+  - Git
+  - 协作进阶
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

@@ -6,6 +6,10 @@ date: 2026-12-22
 description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day42_loop.py：看到 main (root-commit) 54a5bf4 v1：作品线基础版——留言数、平均字数、提及退款数 和 …"
 categories:
   - Python技术栈
+tags:
+  - 作品线
+  - Git
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）

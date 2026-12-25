@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /*link/
+Disallow: /*offline/
+Disallow: /*404.html$
+Disallow: /*.md$
+
+Sitemap: {{ "/sitemap.xml" | absURL }}

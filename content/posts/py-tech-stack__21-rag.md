@@ -6,6 +6,10 @@ date: 2026-12-12
 description: "线路：Python · NLP 入门⑤ 上一课：第 20 课 文本聚类（780 对距离 / 619 对零共同词 / 39 次合并 / 6 堆） 本课：先让机器认出同义词 → 再把整句压成向量 → 再做检索 → 最后拼成提…"
 categories:
   - Python技术栈
+tags:
+  - 语义向量
+  - RAG
+  - Python技术栈
 ---
 
 > 线路：Python · NLP 入门⑤

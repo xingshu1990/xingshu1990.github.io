@@ -6,6 +6,10 @@ date: 2026-12-07
 description: "学习路线：Python 基础 → Python 实战 → NLP 入门 今天是整条路线的第 1 天。不着急，我们今天只干两件小事：让电脑说话、给数据贴标签。 这两个动作，是后面所有代码（包括最后做 NLP 分析文章）的地…"
 categories:
   - Python技术栈
+tags:
+  - print
+  - 变量
+  - Python技术栈
 ---
 
 > 学习路线：**Python 基础 → Python 实战 → NLP 入门**

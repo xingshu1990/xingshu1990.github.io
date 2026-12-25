@@ -6,6 +6,9 @@ date: 2026-12-10
 description: "双语言体系第 2 课 · Python 部分 日期：2026-12-10 ｜ 适用：零编程基础 ｜ 本课代码：算法/Python/代码/第02课_变量与数据类型.py 对照阅读：算法/Rust/课程/第02课_变量与可变…"
 categories:
   - Python算法
+tags:
+  - 变量与数据类型
+  - Python算法
 ---
 
 > 双语言体系第 2 课 · Python 部分

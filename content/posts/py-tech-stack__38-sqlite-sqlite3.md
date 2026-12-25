@@ -6,6 +6,9 @@ date: 2026-12-20
 description: "本课定位：Python 进阶②（第 37 课并发编程之后的第二课）。前 37 课的数据都存在 CSV / JSON / txt 文件里，靠 Python 循环一条条处理；本课解决一个问题：数据一多、问题一变，手写循环就撑…"
 categories:
   - Python技术栈
+tags:
+  - SQLite
+  - Python技术栈
 ---
 
 > **本课图解**（点击可放大）
