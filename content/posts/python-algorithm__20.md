@@ -16,7 +16,7 @@ lesson: 20
 
 ## 一、本课学习目标
 
-1. 说出队列「先进先出 FIFO」的含义，并能举出生活里的排队例子。
+1. 说出<mark class="term-hl">队列</mark>「先进先出 FIFO」的含义，并能举出生活里的排队例子。
 2. 分清队头 front、队尾 rear、入队 enqueue、出队 dequeue 四个术语。
 3. 用 Python 列表 `list` 写出最简单的队列，理解 `append` 入队快、`pop(0)` 出队慢。
 4. 用「数挪动次数」看懂 `pop(0)` 为什么慢，不靠掐秒表。

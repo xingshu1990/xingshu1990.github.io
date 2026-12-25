@@ -66,7 +66,7 @@ lesson: 47
 
 ## 三、压舱石案例：Shampanier、Mazar 与 Ariely 的"一美分之差"（2007）
 
-把免费效应钉死在实验台上的，是 **Nina Shampanier、Mazar 和 Dan Ariely（2007）** 发表在《Journal of Marketing Research》的经典研究，标题就叫 **《Zero as a Special Price: The True Value of Free Products》**（"零是一个特殊价格：免费产品的真实价值"）。
+把<mark class="term-hl">免费效应</mark>钉死在实验台上的，是 **Nina Shampanier、Mazar 和 Dan Ariely（2007）** 发表在《Journal of Marketing Research》的经典研究，标题就叫 **《Zero as a Special Price: The True Value of Free Products》**（"零是一个特殊价格：免费产品的真实价值"）。
 
 实验的主角是两颗巧克力：
 

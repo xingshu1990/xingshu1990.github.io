@@ -407,7 +407,7 @@ except json.JSONDecodeError:    # 永远轮不到（死代码）
     print("永远不执行")
 ```
 
-正确顺序是**具体在前、宽泛在后**，最后可以放一个 `except Exception as e:` 兜底（但要在里面记日志，不能吞）。
+正确顺序是**具体在前、宽泛在后**，最后可以放一个 `except Exception as e:` 兜底（但要在里面记<mark class="term-hl">日志</mark>，不能吞）。
 
 ### 1.7 raise：自己主动抛异常
 

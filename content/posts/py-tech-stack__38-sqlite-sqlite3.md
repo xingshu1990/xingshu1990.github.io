@@ -341,7 +341,7 @@ if __name__ == "__main__":
 - `sqlite3.connect(路径)`：打开（或新建）数据库文件，返回连接对象。
 - `conn.cursor()`：拿一个游标，`cur.execute()` 跑 SQL、`fetchall()` / `fetchone()` 拿结果。
 - `conn.commit()`：把改动真正写进磁盘；不提交就关连接 = 白干。
-- `PRAGMA table_info(表名)`：查看表结构（SQLite 特有的说明书）。
+- `PRAGMA table_info(表名)`：查看表结构（<mark class="term-hl">SQLite</mark> 特有的说明书）。
 - `sqlite_master`：SQLite 自带的目录表，记录库里有哪几张表。
 
 ### 验证点（看到这四行就算过）

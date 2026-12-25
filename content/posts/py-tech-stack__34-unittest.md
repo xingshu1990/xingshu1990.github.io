@@ -3743,7 +3743,7 @@ Ran 62 tests in 2.291s
 FAILED (failures=2, errors=1, skipped=1)
 ```
 
-请回答：① 一共有几个测试方法？② 几个没通过？③ `failures` 和 `errors` 的区别？④ 如果有 2 个失败，其余 59 个通过，通过率是多少？unittest 判定为通过吗？
+请回答：① 一共有几个测试方法？② 几个没通过？③ `failures` 和 `errors` 的区别？④ 如果有 2 个失败，其余 59 个通过，通过率是多少？<mark class="term-hl">unittest</mark> 判定为通过吗？
 
 **答案**：① 62 个（`Ran 62 tests`，包含被跳过的）。② 3 个没通过（2 failures + 1 error）。③ `failures` 是断言不成立（`AssertionError`，行为不符预期）；`errors` 是测试代码自己抛了其他异常（测试没跑完）。④ `59/62 ≈ 95.16%`，但 unittest 判定 `FAILED`、退出码 1——它只认全绿，不认通过率。
 

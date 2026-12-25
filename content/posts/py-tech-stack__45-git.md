@@ -779,7 +779,7 @@ git log --oneline main..upstream/main         # 具体落后哪几个
 
 ### 完整可运行代码：`day45_fork.py`
 
-**`day45_fork.py`**（Fork → fetch → merge → 分叉 rebase → 提 PR → 再同步，共 28 步）：
+**`day45_fork.py`**（Fork → fetch → merge → 分叉 <mark class="term-hl">rebase</mark> → 提 PR → 再同步，共 28 步）：
 ```python
 # -*- coding: utf-8 -*-
 """第 45 课第 1 站：Fork 与上游同步（upstream 远程、fetch、merge/rebase、--force-with-lease、提 PR 回上游）。

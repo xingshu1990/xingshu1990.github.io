@@ -39,7 +39,7 @@ lesson: 28
 
 **误会 1：助推 = 操纵？不一样。**
 
-助推的核心主张叫**自由家长制（libertarian paternalism）**，两个词都要看：
+<mark class="term-hl">助推</mark>的核心主张叫**自由家长制（libertarian paternalism）**，两个词都要看：
 
 - **自由（libertarian）**：不禁止任何选项，所有门都开着，你想改回来随时能改，成本很低。
 - **家长制（paternalism）**：承认人会犯错、会犯"可预见的错"，于是把默认方向摆到"大多数人自己想去的那个方向"。

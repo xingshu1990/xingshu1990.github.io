@@ -61,7 +61,7 @@ lesson: 22
 > **把「一个词一个坐标」的 103 维，换成「一个词 50 个坐标」的 50 维，
 > 而且换完之后「谁像谁」基本不变；再讲清楚几百万条这样的向量怎么存、怎么一秒找到最近的 3 条。**
 
-这就是「词向量（word embedding）」和「向量库（vector database）」两件事的入口。
+这就是「<mark class="term-hl">词向量</mark>（word embedding）」和「向量库（vector database）」两件事的入口。
 
 ---
 

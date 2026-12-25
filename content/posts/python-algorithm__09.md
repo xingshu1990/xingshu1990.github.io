@@ -154,7 +154,7 @@ with open("账本.txt", "r", encoding="utf-8") as f:
 print(content)   # 关掉之后再用内容也没问题，因为已经读进 content 了
 ```
 
-- 写法：`with open(...) as f:`，后面跟缩进的文件操作。
+- 写法：`with open(...) as f:`，后面跟缩进的<mark class="term-hl">文件操作</mark>。
 - 好处：不会忘关文件，出错也照样关。**这是读写的推荐写法，全程用它。**
 
 ### 6. 把读进来的行拆成字段（串第 08 课）
