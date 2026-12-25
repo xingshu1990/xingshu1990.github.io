@@ -20,7 +20,6 @@ copyright = "2026 行书"
 
 [outputs]
   _merge = "shallow"
-  home = ["HTML", "RSS", "JSON"]
 
 [taxonomies]
   _merge = "shallow"
