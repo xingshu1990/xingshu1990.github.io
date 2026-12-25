@@ -2,7 +2,7 @@
 title: "第9课｜文件操作"
 url: "/python-algorithm/09/"
 slug: "09"
-date: 2026-12-12
+date: 2026-12-12T00:00:02+08:00
 description: "Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 9 课 日期：2026-12-12｜学员：零基础 / 数学英语偏弱 → 术语先翻译成大白话，多举例 实战：奶茶店「订单存盘 + 读回统计」——…"
 categories:
   - Python算法

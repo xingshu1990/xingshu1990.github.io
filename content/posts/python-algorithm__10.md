@@ -2,7 +2,7 @@
 title: "第10课｜异常处理"
 url: "/python-algorithm/10/"
 slug: "10"
-date: 2026-12-13
+date: 2026-12-13T00:00:01+08:00
 description: "Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 10 课 日期：2026-12-13｜学员：零基础 / 数学英语偏弱 → 术语先翻译成大白话，多举例 实战：奶茶店「更结实的账本」——读账本时…"
 categories:
   - Python算法

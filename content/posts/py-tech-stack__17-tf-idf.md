@@ -2,7 +2,7 @@
 title: "第17课｜把「词」变成「数」：词袋向量与 TF-IDF"
 url: "/py-tech-stack/17-tf-idf/"
 slug: "17-tf-idf"
-date: 2026-12-10
+date: 2026-12-10T00:00:10+08:00
 description: "NLP 入门第 1 课（NLP = Natural Language Processing，自然语言处理） 上课日期：2026-12-10 上一课：第 16 课 文本清洗与词频统计·正式版 —— 我们得到了一个 {词: …"
 categories:
   - Python技术栈

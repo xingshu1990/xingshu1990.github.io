@@ -2,7 +2,7 @@
 title: "第4课｜让电脑'反复问，直到条件不满足'：`while` 循环"
 url: "/py-tech-stack/04-while/"
 slug: "04-while"
-date: 2026-12-07
+date: 2026-12-07T00:00:07+08:00
 description: "学习路线：Python 基础 → Python 实战 → Rust 基础 → NLP 入门 本节课位置：Python 基础 · 模块一「数据容器与循环」第 4 讲（紧接第 3 课 if 判断） 配套代码：code/day…"
 categories:
   - Python技术栈

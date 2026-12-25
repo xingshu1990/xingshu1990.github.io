@@ -2,7 +2,7 @@
 title: "第25课｜图及其基本表示"
 url: "/python-algorithm/25/"
 slug: "25"
-date: 2026-12-17
+date: 2026-12-17T00:00:05+08:00
 description: "第二阶段 · 数据结构与算法基础的最后一课。学完图，数据结构部分就齐了，下一阶段进入「常见算法」。 本课代码：算法/Python/代码/第25课_图及其基本表示.py（本机 python 实跑，退出码 0）。 本课只讲「…"
 categories:
   - Python算法

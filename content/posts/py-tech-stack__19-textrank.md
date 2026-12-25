@@ -2,7 +2,7 @@
 title: "第19课｜关键词提取：TextRank 与「选楼长」"
 url: "/py-tech-stack/19-textrank/"
 slug: "19-textrank"
-date: 2026-12-11
+date: 2026-12-11T00:00:04+08:00
 description: "线路：Python · NLP 入门③ 上一课：第 18 课 朴素贝叶斯情感分类（40 条语料 → 76 词词典 → 测试集 90%） 本课：把 40 条留言连成一张「词的关系网」，用投票选出「本周最该关注的 5 个词」…"
 categories:
   - Python技术栈

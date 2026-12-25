@@ -2,7 +2,7 @@
 title: "第18课｜朴素贝叶斯：让电脑自己学会「哪句话是在骂人」"
 url: "/py-tech-stack/18/"
 slug: "18"
-date: 2026-12-10
+date: 2026-12-10T00:00:11+08:00
 description: "线路：Python 线 ｜ 阶段：NLP 入门② ｜ 承接第 17 课「词袋向量与 TF-IDF」 本课全部代码在本机 Python 3.10.0 实跑通过，文中输出与真实输出逐字一致。 --- 开篇：这节课只解决一个问…"
 categories:
   - Python技术栈

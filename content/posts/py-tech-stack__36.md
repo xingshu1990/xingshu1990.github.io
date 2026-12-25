@@ -2,7 +2,7 @@
 title: "第36课｜把项目打成可独立分发的包：工程化收官"
 url: "/py-tech-stack/36/"
 slug: "36"
-date: 2026-12-18
+date: 2026-12-18T00:00:09+08:00
 description: "本课定位：Python 工程化④（收官）。上一课我们把散装脚本收进了 assistant34 包，还写了交付三件套、能 pip install -e .——但那只是「在你家厨房里能开火」。这一课把整间厨房装进集装箱：27…"
 categories:
   - Python技术栈

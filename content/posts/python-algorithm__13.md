@@ -2,7 +2,7 @@
 title: "第13课｜常用标准库：Python 自带的工具箱"
 url: "/python-algorithm/13/"
 slug: "13"
-date: 2026-12-14
+date: 2026-12-14T00:00:01+08:00
 description: "本课主题：标准库（Python 装好就自带、不用另外安装的工具模块）——日期时间 datetime、随机数 random、数学 math、文件路径 os。用「每日营业报表生成器」把前 12 课能力串成真实小工具，给第一阶…"
 categories:
   - Python算法

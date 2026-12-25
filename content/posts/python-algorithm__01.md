@@ -2,7 +2,7 @@
 title: "第1课｜Python 与 Rust 开发环境及基本运行机制（Python 侧）"
 url: "/python-algorithm/01/"
 slug: "01"
-date: 2026-12-09
+date: 2026-12-09T00:00:01+08:00
 description: "双语言入门第一课 · Python 部分 日期：2026-12-09 ｜ 适用：零编程基础 ｜ 本课代码：算法/Python/代码/第01课_环境与运行机制.py --- 一、本课学习目标 学完本课，你要能做到： 1. …"
 categories:
   - Python算法

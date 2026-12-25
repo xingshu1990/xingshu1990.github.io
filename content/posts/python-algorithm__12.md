@@ -2,7 +2,7 @@
 title: "第12课｜面向对象基础：把数据和操作打包成对象"
 url: "/python-algorithm/12/"
 slug: "12"
-date: 2026-12-13
+date: 2026-12-13T00:00:03+08:00
 description: "本课主题：类（class）与对象（object）——把「一杯饮品的数据」和「操作这些数据的函数」打包成一个整体，用类描述一杯饮品，把第 11 课的模块化代码升级成面向对象版。 学习路线：第一阶段 · Python 编程基…"
 categories:
   - Python算法

@@ -2,7 +2,7 @@
 title: "第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / push / pull / clone 与 13 个坑"
 url: "/py-tech-stack/43-git/"
 slug: "43-git"
-date: 2026-12-22
+date: 2026-12-22T00:00:07+08:00
 description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day43_remote.py：看到 main 986a69a v2：增加提及退款数（推送前没有跟踪标记）、git push -u origin…"
 categories:
   - Python技术栈

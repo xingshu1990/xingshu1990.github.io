@@ -2,7 +2,7 @@
 title: "第1课｜让电脑开口说话：print 和「变量」"
 url: "/py-tech-stack/01/"
 slug: "01"
-date: 2026-12-07
+date: 2026-12-07T00:00:02+08:00
 description: "学习路线：Python 基础 → Python 实战 → NLP 入门 今天是整条路线的第 1 天。不着急，我们今天只干两件小事：让电脑说话、给数据贴标签。 这两个动作，是后面所有代码（包括最后做 NLP 分析文章）的地…"
 categories:
   - Python技术栈

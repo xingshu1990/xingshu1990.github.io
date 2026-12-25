@@ -2,7 +2,7 @@
 title: "第37课｜并发编程入门：线程池、进程池与 asyncio 初体验"
 url: "/py-tech-stack/37/"
 slug: "37"
-date: 2026-12-19
+date: 2026-12-19T00:00:06+08:00
 description: "本课定位：Python 进阶①（工程化四课收官后的第一课）。前 36 课你写的程序都是「一件做完再做下一件」；本课解决一个问题：同时有很多事要办时，怎么让它们别互相干等。全程只用标准库（threading / concu…"
 categories:
   - Python技术栈

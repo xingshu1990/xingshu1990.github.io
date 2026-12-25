@@ -2,7 +2,7 @@
 title: "第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「谁都能推 main」到「评审 + 检查 + 发布」"
 url: "/py-tech-stack/44-git/"
 slug: "44-git"
-date: 2026-12-23
+date: 2026-12-23T00:00:03+08:00
 description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day44_mini.py：看到「直接推 main 被钩子拒绝（remote: 分支保护拒绝：main 只接受 PR 合并提交…）」→「提 PR…"
 categories:
   - Python技术栈

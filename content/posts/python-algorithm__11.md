@@ -2,7 +2,7 @@
 title: "第11课｜模块与包：让代码分工协作"
 url: "/python-algorithm/11/"
 slug: "11"
-date: 2026-12-13
+date: 2026-12-13T00:00:02+08:00
 description: "本课主题：模块（module）与包（package）——用 import 借别人写好的代码，把自己写的代码拆成多个文件复用。 学习路线：第一阶段 · Python 编程基础第 11 课。 学员背景：零基础、数学英语偏弱，…"
 categories:
   - Python算法
