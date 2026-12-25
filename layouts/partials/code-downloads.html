@@ -26,7 +26,7 @@
   </div>
   {{- end }}
 </div>
-<script type="application/json" id="code-dl-map">{{ $pairs | jsonify }}</script>
+<script type="application/json" id="code-dl-map">{{ $pairs | jsonify | safeJS }}</script>
 <script>
 (function () {
   var el = document.getElementById("code-dl-map");
@@ -41,15 +41,27 @@
     var code = codes[i];
     if (code.closest("pre") || code.closest("a")) continue;
     var txt = (code.textContent || "").trim();
-    if (!txt || txt.length > 120) continue;
-    var key = txt.indexOf("code/") === 0 ? txt.slice(5) : txt;
-    var url = map[key] || map[txt];
+    if (!txt || txt.length > 160) continue;
+    var norm = txt.replace(/\\/g, "/");
+    var base = norm.split("/").pop();
+    var key = norm.indexOf("code/") === 0 ? norm.slice(5) : norm;
+    var url = map[norm] || map[key] || map[base];
+    var matchedName = base;
+    if (!url) {
+      var best = "";
+      for (var nm in map) {
+        if (Object.prototype.hasOwnProperty.call(map, nm) && nm.length >= 5 && norm.indexOf(nm) !== -1 && nm.length > best.length) {
+          best = nm;
+        }
+      }
+      if (best) { url = map[best]; matchedName = best; }
+    }
     if (!url) continue;
     var a = document.createElement("a");
     a.className = "inline-code-dl";
     a.href = url;
     a.setAttribute("download", "");
-    a.title = "点击下载 " + key;
+    a.title = "点击下载 " + matchedName;
     code.parentNode.insertBefore(a, code);
     a.appendChild(code);
   }
