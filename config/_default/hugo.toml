@@ -40,6 +40,7 @@ copyright = "2026 行书"
   summary_plainify = true
   collection_navigation = true
   follow = "github"
+  license = '<a rel="license external nofollow noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>'
 
   [params.share]
     enable = false
@@ -53,7 +54,7 @@ copyright = "2026 行书"
       title = "GitHub"
       weight = 1
     [params.social.xiaohongshu]
-      url = "https://www.xiaohongshu.com/"
+      url = "https://www.xiaohongshu.com/user/profile/66036b4e000000000b00e754"
       title = "小红书"
       weight = 2
       [params.social.xiaohongshu.icon]
