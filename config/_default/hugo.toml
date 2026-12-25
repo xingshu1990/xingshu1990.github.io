@@ -27,7 +27,7 @@ theme = 'hugo-theme-stack'
 
 # Fancybox 图片点击放大
 [params]
-  fancybox = true
+  fancybox = false
 
 # Hugo 图片处理
 [imaging]

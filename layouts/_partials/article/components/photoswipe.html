@@ -1,0 +1,58 @@
+{{- $opts := dict "minify" hugo.IsProduction "format" "esm" -}}
+{{- $galleryScript := resources.Get "ts/gallery.ts" | js.Build $opts -}}
+
+{{ $style := hugo.Data.external.PhotoSwipe.Style }}
+{{ $core := hugo.Data.external.PhotoSwipe.Core }}
+{{ $lightbox := hugo.Data.external.PhotoSwipe.Lightbox }}
+
+<script type="module">
+    import gallery from '{{ $galleryScript.RelPermalink }}';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("{{ $lightbox | safeJS }}")).default;
+        const styleHref = "{{ $style | safeJS }}";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("{{ $core | safeJS }}"),
+            wheelToZoom: true,
+            maxZoomLevel: 10,
+            paddingFn: (viewportSize) => ({
+                top: 24, bottom: 24, left: 24, right: 24
+            }),
+            bgOpacity: 0.92,
+            showHideAnimationType: 'zoom'
+        });
+        lightbox.on('uiRegister', function () {
+            lightbox.pswp.ui.registerElement({
+                name: 'zoom-level',
+                order: 9,
+                isButton: false,
+                appendTo: 'root',
+                html: '<div class="pswp-zoom-level" style="position:absolute;top:20px;right:70px;color:#fff;font-size:14px;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:4px;z-index:10;pointer-events:none;">100%</div>',
+                onInit: (el, pswp) => {
+                    const update = () => {
+                        const s = pswp.currSlide;
+                        if (s && s.currZoomLevel) {
+                            el.textContent = Math.round((s.currZoomLevel / s.fitZoomLevel) * 100) + '%';
+                        }
+                    };
+                    pswp.on('zoomLevelChange', update);
+                    pswp.on('change', update);
+                }
+            });
+        });
+        lightbox.init();
+    }
+</script>
