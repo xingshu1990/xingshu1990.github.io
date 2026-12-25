@@ -10,6 +10,7 @@ tags:
   - 协作
 categories:
   - Python技术栈
+image: "/images/lessons/py-tech-stack/46-git-advanced.png"
 draft: false
 ---
 > **本课图解**（点击可放大）

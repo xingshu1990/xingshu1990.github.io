@@ -10,6 +10,7 @@ tags:
   - 支付疼痛
 categories:
   - 心理学
+image: "/images/lessons/psychology/49-pain-of-paying.png"
 draft: false
 ---
 > **本课图解**（点击可放大）

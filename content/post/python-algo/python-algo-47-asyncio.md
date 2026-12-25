@@ -10,6 +10,7 @@ tags:
   - 异步编程
 categories:
   - Python算法
+image: "/images/lessons/python-algorithm/47-asyncio.png"
 draft: false
 ---
 > **本课图解**（点击可放大）
@@ -246,7 +247,7 @@ gather 返回顺序：['甲(0.30s)的数据', '乙(0.10s)的数据', '丙(0.25s)
 3. **聊天机器人 / 消息推送**：同时维持成千上万条长连接，没人发消息时全在 `await` 等待，1 个线程就能照看全场。
 4. **文件批量读写（注意细节）**：普通内置 `open()` 读文件是同步阻塞的，`async def` 包一层 `open()` 并不会变异步；真海量文件 I/O 要么用线程池 `asyncio.to_thread(阻塞函数)` 托管，要么用专门的异步库。
 
-**第三方库发现与评估（只作路线参考，本课未安装、未实测）**：标准库 `asyncio` 负责「调度」，真正发 HTTP 请求时标准库 `urllib` 是同步的，社区常用第三方库如 **httpx**（官方仓库 `https://github.com/encode/httpx`，支持同步/异步双接口）和 **aiohttp**（`https://github.com/aio-libs/aiohttp`）。以后真用到时再按「是否持续维护、最近发布时间、文档与测试、是否支持当前 Python 版本、许可证」逐项核查，别直接照搬宣传。
+**第三方库发现与评估（只作路线参考，本课未安装、未实测）**：标准库 `asyncio` 负责「调度」，真正发 HTTP 请求时标准库 `urllib` 是同步的，社区常用第三方库如 **httpx**（官方仓库 [https://github.com/encode/httpx](https://github.com/encode/httpx)，支持同步/异步双接口）和 **aiohttp**（[https://github.com/aio-libs/aiohttp](https://github.com/aio-libs/aiohttp)）。以后真用到时再按「是否持续维护、最近发布时间、文档与测试、是否支持当前 Python 版本、许可证」逐项核查，别直接照搬宣传。
 
 ## 九、常见错误与解决方法（本机 3 个全部实测复现）
 

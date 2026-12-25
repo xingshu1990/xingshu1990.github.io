@@ -1,0 +1,5 @@
+{{- $isExternal := strings.HasPrefix .Destination "http" -}}
+{{- $isSelf := strings.Contains .Destination site.BaseURL -}}
+<a class="link" href="{{ .Destination | safeURL }}" {{ with .Title }} title="{{ . }}"{{ end }}
+   {{- if and $isExternal (not $isSelf) }} target="_blank" rel="noopener noreferrer nofollow"{{ end -}}
+>{{ .Text | safeHTML }}</a>

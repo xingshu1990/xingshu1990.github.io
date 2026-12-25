@@ -1,0 +1,80 @@
+{{- $siteURL := .Site.BaseURL -}}
+{{- $siteName := .Site.Title -}}
+{{- $logo := "img/avatar.png" | absURL -}}
+
+{{- if .IsPage -}}
+{{- $img := .Params.image -}}
+{{- if not $img -}}
+  {{- range .Resources.ByType "image" -}}
+    {{- $img = .RelPermalink -}}
+    {{- break -}}
+  {{- end -}}
+{{- end -}}
+{{- $imageURL := cond (ne $img nil) (absURL (string $img)) "" -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ .Permalink }}" },
+  "headline": {{ .Title | jsonify }},
+  "description": {{ (partialCached "data/description" . .RelPermalink) | jsonify }},
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05-07:00" }}",
+  "dateModified": "{{ (.Lastmod | default .Date).Format "2006-01-02T15:04:05-07:00" }}",
+  "inLanguage": "{{ .Site.Language.Locale }}",
+  "author": { "@type": "Person", "name": "行书", "url": "{{ $siteURL }}" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ $siteName }}",
+    "url": "{{ $siteURL }}",
+    "logo": { "@type": "ImageObject", "url": "{{ $logo }}" }
+  },
+  {{- if $imageURL }}
+  "image": "{{ $imageURL }}",
+  {{- end }}
+  {{- with .Params.categories }}
+  "articleSection": {{ index . 0 | jsonify }},
+  {{- end }}
+  {{- with .Params.tags }}
+  "keywords": {{ delimit . ", " | jsonify }},
+  {{- end }}
+  "isPartOf": { "@type": "Blog", "name": "{{ $siteName }}", "url": "{{ $siteURL }}" }
+}
+</script>
+{{- else -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ $siteName }}",
+  "url": "{{ $siteURL }}",
+  "inLanguage": "{{ .Site.Language.Locale }}",
+  "publisher": { "@type": "Person", "name": "行书", "url": "{{ $siteURL }}" },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ $siteURL }}search/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+{{- end -}}
+
+{{- if .IsPage -}}
+{{- $crumbs := slice -}}
+{{- $crumbs = $crumbs | append (dict "name" "首页" "url" $siteURL) -}}
+{{- with (index .Params.categories 0) -}}
+  {{- $crumbs = $crumbs | append (dict "name" . "url" (printf "%scategories/%s/" $siteURL (urlquery .))) -}}
+{{- end -}}
+{{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+  {{- range $i, $c := $crumbs }}
+    {{- if $i }},{{ end }}
+    { "@type": "ListItem", "position": {{ add $i 1 }}, "name": {{ $c.name | jsonify }}, "item": "{{ $c.url }}" }
+  {{- end }}
+  ]
+}
+</script>
+{{- end -}}
