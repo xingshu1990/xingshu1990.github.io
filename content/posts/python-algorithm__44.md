@@ -3,13 +3,16 @@ title: "第44课｜数据结构选择：一开始就选对容器"
 url: "/python-algorithm/44/"
 slug: "44"
 date: 2026-12-24T00:00:01+08:00
-description: "第四阶段 · 算法优化与综合应用 · 第 3 课 承接第 43 课（换结构带来阶数级提速）、第 42 课（先估阶数再实测）、第 16—25 课（五种结构）。 第 43 课我们「慢了之后换结构」，本课把这一招上升为一套事前…"
+description: "数据结构选择：一开始就选对容器：查多用哈希（set/dict），两头改用 deque，取极值用堆，全排名用 sorted。说出选结构的三个判断轴：查得多不多、改在哪一端、要不要有序。"
 categories:
   - Python算法
 tags:
   - 数据结构选择
   - Python算法
 lesson: 44
+seo:
+  images:
+    - "/images/lessons/python-algorithm/44-01.webp"
 ---
 
 > 第四阶段 · 算法优化与综合应用 · 第 3 课

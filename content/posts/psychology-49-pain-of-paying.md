@@ -3,7 +3,7 @@ title: "第49课｜支付疼痛：为什么掏现金肉疼、扫码没感觉"
 url: "/psychology/49-pain-of-paying/"
 slug: "49-pain-of-paying"
 date: 2026-12-25
-description: "本课定位：模块八「决策与判断进阶」第 20 课，补上判断家族的支付痛感侧／支付摩擦与解耦。前面第 1 课讲数字怎么拽你，第 30 课讲钱被分进哪本账，第 31 课讲概率怎么被掰弯，第 47 课讲价格落到 0 为什么会跳变…"
+description: "支付疼痛：为什么掏现金肉疼、扫码没感觉：想尽办法把天平右边那端「掏钱的疼」调轻、调远、调模糊，同时把左边那端「现在就拿到的爽」调大、调近、调具体。"
 categories:
   - 心理学
 tags:
@@ -11,6 +11,9 @@ tags:
   - 行为经济学
   - 支付疼痛
 lesson: 49
+seo:
+  images:
+    - "/images/lessons/psychology/49-pain-of-paying-01.webp"
 ---
 
 ![第49课 支付疼痛 概念图解（1/6）](/images/lessons/psychology/49-pain-of-paying-01.webp)

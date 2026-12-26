@@ -3,13 +3,16 @@ title: "第39课｜SQL 进阶与项目接入：多列分组、子查询、视图
 url: "/py-tech-stack/39-sql/"
 slug: "39-sql"
 date: 2026-12-21T00:00:05+08:00
-description: "本课定位：Python 进阶③（第 38 课「数据库入门：SQLite 与 sqlite3」之后的第三课）。第 38 课把 40 条留言装进了库、会写单句查询；本课解决三个新问题：① 一个问题要同时看两个维度（标签 × …"
+description: "SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言小助手接上历史记录：函数是「工具箱」，类是「办事窗口」。 小脚本用工具箱；一旦同一套查询被第 2 个脚本复用，就该收进窗口。"
 categories:
   - Python技术栈
 tags:
   - SQL
   - Python技术栈
 lesson: 39
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/39-sql-01.webp"
 ---
 
 <!-- evidence-json-note -->

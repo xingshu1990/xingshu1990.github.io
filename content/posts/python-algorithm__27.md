@@ -3,13 +3,16 @@ title: "第27课｜二分查找"
 url: "/python-algorithm/27/"
 slug: "27"
 date: 2026-12-18T00:00:02+08:00
-description: "本课定位：第三阶段「常见算法与设计思想」第 2 课。承接第 26 课线性查找——线性从头挨个找，二分专挑中间砍；用同一套 steps 数次数方法，亲眼看到查找次数从 n 降到 log n。核心前提只有一个：数据必须已排序…"
+description: "说出二分查找的核心动作：取中间那个比一比，目标大丢左半、目标小丢右半，一次砍一半。"
 categories:
   - Python算法
 tags:
   - 二分查找
   - Python算法
 lesson: 27
+seo:
+  images:
+    - "/images/lessons/python-algorithm/27-01.webp"
 ---
 
 > 本课定位：第三阶段「常见算法与设计思想」第 2 课。承接[第 26 课](/python-algorithm/26/)[线性查找](/python-algorithm/26/)——线性从头挨个找，二分专挑中间砍；用同一套 `steps` 数次数方法，亲眼看到查找次数从 n 降到 log n。核心前提只有一个：**数据必须已排序**。

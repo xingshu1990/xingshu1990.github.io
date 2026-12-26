@@ -3,13 +3,16 @@ title: "第41课｜常见字符串匹配算法：在一大段文字里快速找�
 url: "/python-algorithm/41/"
 slug: "41"
 date: 2026-12-22T00:00:04+08:00
-description: "本课定位：第三阶段「常见算法与设计思想」收官课（第 18 课）。承接第08课字符串处理、第17课字符串（数据结构视角）、第26课线性查找、第27课二分查找思想、第34课滑动窗口。 一句话：朴素匹配 BF 把短词对齐长文每…"
+description: "常见字符串匹配算法：在一大段文字里快速找一句话：朴素匹配 BF 把短词对齐长文每个位置逐个比（简单但会反复白比）；KMP 靠一张前缀表 lps，失配时让短词多滑几位、主串指针永不回头（稳稳 O(n+m)）。"
 categories:
   - Python算法
 tags:
   - 字符串匹配算法
   - Python算法
 lesson: 41
+seo:
+  images:
+    - "/images/lessons/python-algorithm/41-01.webp"
 ---
 
 > 本课定位：第三阶段「常见算法与设计思想」收官课（[第 18 课](/python-algorithm/18/)）。承接[第08课](/python-algorithm/08/)[字符串处理](/python-algorithm/08/)、[第17课](/python-algorithm/17/)[字符串](/python-algorithm/17/)（数据结构视角）、[第26课](/python-algorithm/26/)[线性查找](/python-algorithm/26/)、[第27课](/python-algorithm/27/)[二分查找](/python-algorithm/27/)思想、[第34课](/python-algorithm/34/)[滑动窗口](/python-algorithm/34/)。

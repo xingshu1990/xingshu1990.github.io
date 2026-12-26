@@ -3,13 +3,16 @@ title: "第41课｜阶段复盘与作品线：把第 33–40 课串成一条可�
 url: "/py-tech-stack/41/"
 slug: "41"
 date: 2026-12-21T00:00:09+08:00
-description: "一句话说清本课的「最小可验证闭环」 运行 python day41_showcase.py：看到 5 行 n/5 ... OK 走完，最后两行是 作品线卡片：作品线41.md（3,283 字符） 和 …"
+description: "阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线：一句中文进去 → 前台分流三条专线（办事 / 反馈 / 反问闲聊）→ 结果写进 SQLite → 三个 HTTP 窗口对外服务。"
 categories:
   - Python技术栈
 tags:
   - 作品线
   - Python技术栈
 lesson: 41
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/41-01.webp"
 ---
 
 <!-- evidence-json-note -->

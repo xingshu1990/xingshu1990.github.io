@@ -3,13 +3,16 @@ title: "第48课｜大规模数据处理"
 url: "/python-algorithm/48/"
 slug: "48"
 date: 2026-12-26T00:00:00+08:00
-description: "当数据大到内存装不下时怎么办？本课用 20 万行订单实测流式生成器省 443.5 倍内存、批量写出减少 flush 次数、checkpoint 断点续跑与幂等去重防重复入账，并实跑 1 崩溃 2 静默三类典型错误。"
+description: "大规模数据处理：用「一卡车单据倒满桌面 vs 一小摞一小摞拆着看」解释为什么大文件不能一次性 read() / readlines()。"
 categories:
   - Python算法
 tags:
   - 大规模数据处理
   - Python算法
 lesson: 48
+seo:
+  images:
+    - "/images/lessons/python-algorithm/48-01.webp"
 ---
 
 > **本课定位**：第四阶段第 7 课。上一课（第 47 课）解决「任务怎么同时跑」（异步重叠等待）；这一课回到数据本身：当文件大几个 GB、内存装不下、跑到一半还可能断电时怎么办？我们把[第 45 课](/python-algorithm/45/)的生成器与 `tracemalloc`、[第 21 课](/python-algorithm/21/)哈希集合去重、[第 9 课](/python-algorithm/09/)文件操作串成一套完整方法：**流式读取 + 部分聚合 + 批量写出 + 断点续跑 + 幂等防重**。课程代码`python`（Python 3.13.14）实跑通过，退出码 0，文中数据均逐字核对真实运行结果。

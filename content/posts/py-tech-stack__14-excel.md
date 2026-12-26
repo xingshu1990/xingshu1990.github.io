@@ -3,7 +3,7 @@ title: "第14课｜批量处理 Excel：45 行台账 → 一张能交差的月�
 url: "/py-tech-stack/14-excel/"
 slug: "14-excel"
 date: 2026-12-09T00:00:07+08:00
-description: "本课定位：Python 实战②。第 12—13 课你处理的是「文件的名字」，今天处理「文件里的数字」。这是职场里需求量最大的一类自动化：把三张别人发来的表，合成一张老板要的表。 上一课回顾：第 13 课你把批量重命名升级…"
+description: "批量处理 Excel：45 行台账 → 一张能交差的月报：装第三方库 | python -m pip install -i 镜像源 库名，会验证、会排查 ModuleNotFoundError"
 categories:
   - Python技术栈
 tags:

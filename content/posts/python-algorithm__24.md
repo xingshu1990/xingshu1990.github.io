@@ -3,13 +3,16 @@ title: "第24课｜堆与优先队列"
 url: "/python-algorithm/24/"
 slug: "24"
 date: 2026-12-17T00:00:04+08:00
-description: "第二阶段 · 数据结构与算法基础 日期：2026-12-17 ｜ 上一课：第23课 二叉搜索树 BST ｜ 下一课：第25课 图及其基本表示 学员背景：零编程基础、数学与英语较弱，术语首次出现均配生活化解释。 本课学习目…"
+description: "堆与优先队列：堆外表是棵树，存起来是个列表；小顶堆保证「最小的在树根」，所以永远能秒拿最小值。想拿最大值，把数取相反数再放进小顶堆即可（本课第 5 段会提）。"
 categories:
   - Python算法
 tags:
   - 堆与优先队列
   - Python算法
 lesson: 24
+seo:
+  images:
+    - "/images/lessons/python-algorithm/24-01.webp"
 ---
 
 ![第24课 堆与优先队列（1/1）](/images/lessons/python-algorithm/24-01.webp)

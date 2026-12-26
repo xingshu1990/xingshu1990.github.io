@@ -3,7 +3,7 @@ title: "第4课｜条件判断（Python 侧）"
 url: "/python-algorithm/04/"
 slug: "04"
 date: 2026-12-10T00:00:03+08:00
-description: "双语言体系「Python 与 Rust 编程及算法」· 第一阶段 Python 基础路线第 4 课 日期：2026-12-10｜本课只讲 Python；Rust 侧对应第 04 课《条件判断与循环》 学员：零基础 / 数…"
+description: "条件判断（Python 侧）：说出条件判断解决什么问题——让程序「看情况办事」。"
 categories:
   - Python算法
 tags:

@@ -3,7 +3,7 @@ title: "第47课｜异步编程：asyncio 单线程事件循环与限流实战"
 url: "/python-algorithm/47-asyncio/"
 slug: "47-asyncio"
 date: 2026-12-25T00:00:01+08:00
-description: "本课定位：第四阶段第 6 课。上一课（第 46 课）我们用 threading 开多个线程重叠 I/O 等待，讲清了 GIL 与锁；这一课换一套更轻的发动机——异步编程（asyncio）：只开 1 个线程，靠「遇到等待就…"
+description: "异步编程：asyncio 单线程事件循环与限流实战：用「一个服务员照看 8 桌客人」说清异步和多线程的区别：多线程是「找 8 个服务员各盯一桌」，异步是「1 个服务员把 8 桌的点菜单都收下，哪桌菜好了先送哪桌」。"
 tags:
   - Python
   - asyncio
@@ -13,6 +13,9 @@ categories:
 image: "/images/lessons/python-algorithm/47-asyncio.png"
 draft: false
 lesson: 47
+seo:
+  images:
+    - "/images/lessons/python-algorithm/47-asyncio-01.webp"
 ---
 
 > **本课定位**：第四阶段第 6 课。上一课（[第 46 课](/python-algorithm/46/)）我们用 `threading` 开多个线程重叠 I/O 等待，讲清了 GIL 与锁；这一课换一套更轻的发动机——**异步编程（`asyncio`）**：只开 **1 个线程**，靠「遇到等待就切去做别的」同时照看成千上万个任务。课程代码`python`（Python 3.13.14）实跑通过，退出码 0，文中输出均逐字核对真实运行结果。

@@ -3,13 +3,16 @@ title: "第36课｜回溯"
 url: "/python-algorithm/36/"
 slug: "36"
 date: 2026-12-21T00:00:03+08:00
-description: "第三阶段 · 常见算法与设计思想 生活引入：走迷宫 / 选套餐 / 奶茶店凑单 核心一句话：回溯就是「递归 + 撤销选择」——试探一步，不行就退回来换条路，把所有可能都走一遍 --- 一、本课学习目标 学完这节课，你应该…"
+description: "回溯就是「递归 + 撤销选择」——试探一步，不行就退回来换条路，把所有可能都走一遍。说出回溯是什么：一种「试探—深入—撤销—换路」的解题方法。"
 categories:
   - Python算法
 tags:
   - 回溯
   - Python算法
 lesson: 36
+seo:
+  images:
+    - "/images/lessons/python-algorithm/36-01.webp"
 ---
 
 > 第三阶段 · 常见算法与设计思想

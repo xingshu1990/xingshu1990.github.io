@@ -3,7 +3,7 @@ title: "第25课｜从「加权」到「骨架」：把 Transformer 一层层搭
 url: "/py-tech-stack/25-transformer/"
 slug: "25-transformer"
 date: 2026-12-13T00:00:09+08:00
-description: "学习路线：Python 基础 ✅ → Python 实战 ✅ → NLP 入门 ⑨（本课） 上一课：第 24 课 从「平均」到「加权」：注意力机制入门 本课：把位置编码、残差、归一化、前馈四样零件焊成一个完整的 Tran…"
+description: "从「加权」到「骨架」：把 Transformer 一层层搭起来：零件 | 一句话 | 实测证据"
 categories:
   - Python技术栈
 tags:

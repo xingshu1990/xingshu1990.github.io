@@ -3,13 +3,16 @@ title: "第39课｜动态规划：记住算过的结果，不重复计算"
 url: "/python-algorithm/39/"
 slug: "39"
 date: 2026-12-22T00:00:02+08:00
-description: "本课定位：第三阶段「常见算法与设计思想」第 16 课。承接第35课递归、第38课贪心。 一句话：动态规划 = 把算过的结果记进一张表，后面直接查表，用空间换时间，换到全局最优。 学员背景：零基础、数学较弱——本课只用列表…"
+description: "动态规划：记住算过的结果，不重复计算：动态规划 = 把算过的结果记进一张表，后面直接查表，用空间换时间，换到全局最优。说出动态规划解决什么问题：递归重复计算、贪心局部最优不等于全局最优。"
 categories:
   - Python算法
 tags:
   - 动态规划
   - Python算法
 lesson: 39
+seo:
+  images:
+    - "/images/lessons/python-algorithm/39-01.webp"
 ---
 
 > 本课定位：第三阶段「常见算法与设计思想」第 16 课。承接[第35课](/python-algorithm/35/)[递归](/python-algorithm/35/)、[第38课](/python-algorithm/38/)贪心。

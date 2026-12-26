@@ -3,7 +3,7 @@ title: "第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个
 url: "/py-tech-stack/40-http-api/"
 slug: "40-http-api"
 date: 2026-12-21T00:00:07+08:00
-description: "本课定位：Python 进阶④ 综合项目，也是「Python 进阶」阶段的收官课。前面 39 课里，你手里已经有三样东西：第 32 课的 handle(mid, text)（一句话进、一条记录出）、第 33–36 课的服…"
+description: "给留言小助手接上 HTTP API：把 handle() 装进三个窗口，从「会跑的函数」变成「能访问的服务」：只要跨进程/跨网络传文字，长度一律用字节数。"
 categories:
   - Python技术栈
 tags:
@@ -11,6 +11,9 @@ tags:
   - HTTP API
   - Python技术栈
 lesson: 40
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/40-http-api-01.webp"
 ---
 
 <!-- evidence-json-note -->

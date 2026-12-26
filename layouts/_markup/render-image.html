@@ -13,15 +13,24 @@ A Markdown image has three components: the image description, the image destinat
   (dict "Process" "resize 1600x webp" "descriptor" "1600w")
 -}}
 {{- $lightgallery := .Page.Param "lightgallery" -}}
+{{- /* Core Web Vitals: only the first lesson slice gets high fetchpriority (LCP candidate); the rest stay low. */ -}}
+{{- $isLesson := strings.Contains .Destination "/images/lessons/" -}}
+{{- $first := false -}}
+{{- if $isLesson -}}
+  {{- $first = not (.Page.Scratch.Get "lessonImgSeen") -}}
+  {{- .Page.Scratch.Set "lessonImgSeen" true -}}
+{{- end -}}
+{{- $loading := cond $isLesson "eager" "lazy" -}}
+{{- $priority := cond $first "high" (cond $isLesson "low" "") -}}
 {{- if .Title -}}
   {{- $linked := ne $lightgallery false -}}
   <figure>
-    {{- dict "Page" .Page "Src" .Destination "Alt" .PlainText "Title" .Title "Caption" .Text "Linked" $linked "Loading" (cond (strings.Contains .Destination "/images/lessons/") "eager" "lazy") "FetchPriority" (cond (strings.Contains .Destination "/images/lessons/") "low" "") "Sizes" "(max-width: 640px) 92vw, 800px" "Decoding" "async" "Resources" .Page.Resources "OptimConfig" $optim | partial "plugin/image.html" -}}
+    {{- dict "Page" .Page "Src" .Destination "Alt" .PlainText "Title" .Title "Caption" .Text "Linked" $linked "Loading" $loading "FetchPriority" $priority "Sizes" "(max-width: 640px) 92vw, 800px" "Decoding" "async" "Resources" .Page.Resources "OptimConfig" $optim | partial "plugin/image.html" -}}
     <figcaption class="image-caption">
       {{- .Title | safeHTML -}}
     </figcaption>
   </figure>
 {{- else -}}
   {{- $linked := (eq $lightgallery "force") | or ($lightgallery | and (ne .Title "")) -}}
-  {{- dict "Page" .Page "Src" .Destination "Alt" .PlainText "Title" .Title "Linked" $linked "Loading" (cond (strings.Contains .Destination "/images/lessons/") "eager" "lazy") "FetchPriority" (cond (strings.Contains .Destination "/images/lessons/") "low" "") "Sizes" "(max-width: 640px) 92vw, 800px" "Decoding" "async" "Resources" .Page.Resources "OptimConfig" $optim | partial "plugin/image.html" -}}
+  {{- dict "Page" .Page "Src" .Destination "Alt" .PlainText "Title" .Title "Linked" $linked "Loading" $loading "FetchPriority" $priority "Sizes" "(max-width: 640px) 92vw, 800px" "Decoding" "async" "Resources" .Page.Resources "OptimConfig" $optim | partial "plugin/image.html" -}}
 {{- end -}}

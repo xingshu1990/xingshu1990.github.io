@@ -3,7 +3,7 @@ title: "第34课｜把散落的零件收进工具箱：类与模块化重构 + u
 url: "/py-tech-stack/34-unittest/"
 slug: "34-unittest"
 date: 2026-12-18T00:00:06+08:00
-description: "本课定位：Python 工程化②。第 33 课把第 32 课的小助手包成了「能接客」的网页服务，但代码还是 33 课之前的散装样子：常量写死在文件顶部、day32_ 平级堆在 code/ 里、自检是一长串 if + pr…"
+description: "把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测试：重构不是重写——对外行为一个字都不变，只是把内部从「摊在桌上」改成「分格 + 标签 + 质检单」；而检验「没改坏」的唯一硬标准，是自动化测试全绿。"
 categories:
   - Python技术栈
 tags:
@@ -11,6 +11,9 @@ tags:
   - 模块化重构
   - Python技术栈
 lesson: 34
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/34-unittest-01.webp"
 ---
 
 <!-- evidence-json-note -->

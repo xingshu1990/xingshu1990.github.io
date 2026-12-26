@@ -3,13 +3,16 @@ title: "第32课｜归并排序"
 url: "/python-algorithm/32/"
 slug: "32"
 date: 2026-12-20T00:00:01+08:00
-description: "本课定位：第三阶段「常见算法与设计思想」第 7 课。归并排序是第二种 O(n log n) 分治排序——先一路拆到单个，再两两合并排好。它稳定、不怕有序也不怕逆序，正好补上上一课快速排序的两大短板。 只需用到已学的：列表…"
+description: "归并排序靠「先拆到单个、再两两合并」实现 O(n log n)；相等时先拿左边让它稳定；两种顺序都不怕，代价是要借 O(n) 额外空间。"
 categories:
   - Python算法
 tags:
   - 归并排序
   - Python算法
 lesson: 32
+seo:
+  images:
+    - "/images/lessons/python-algorithm/32-01.webp"
 ---
 
 > 本课定位：第三阶段「常见算法与设计思想」第 7 课。归并排序是第二种 O(n log n) 分治排序——先一路拆到单个，再两两合并排好。它稳定、不怕有序也不怕逆序，正好补上上一课[快速排序](/python-algorithm/31/)的两大短板。

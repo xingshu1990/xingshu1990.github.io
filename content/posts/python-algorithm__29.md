@@ -3,13 +3,16 @@ title: "第29课｜选择排序"
 url: "/python-algorithm/29/"
 slug: "29"
 date: 2026-12-19T00:00:01+08:00
-description: "学习路线：Python 编程基础（已完成）→ 数据结构与算法基础（已完成）→ 常见算法与设计思想（第三阶段，进行中） 学员背景：高中学历 / 零编程基础 / 非计算机行业 / 数学与英语较弱（讲解生活化、术语翻译）。 承…"
+description: "说出选择排序的核心动作：每轮从没排好的部分挑一个最小的，放到最前面。"
 categories:
   - Python算法
 tags:
   - 选择排序
   - Python算法
 lesson: 29
+seo:
+  images:
+    - "/images/lessons/python-algorithm/29-01.webp"
 ---
 
 > 学习路线：Python 编程基础（已完成）→ 数据结构与算法基础（已完成）→ **常见算法与设计思想（第三阶段，进行中）**

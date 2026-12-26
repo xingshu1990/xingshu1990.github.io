@@ -3,13 +3,16 @@ title: "第25课｜图及其基本表示"
 url: "/python-algorithm/25/"
 slug: "25"
 date: 2026-12-17T00:00:05+08:00
-description: "第二阶段 · 数据结构与算法基础的最后一课。学完图，数据结构部分就齐了，下一阶段进入「常见算法」。 本课代码：第25课_图及其基本表示.py（Python 实跑，退出码 0）。 本课只讲「…"
+description: "图及其基本表示：图 = 一堆顶点 + 一堆边；边可以有方向、可以带数字（权）。说出图和树的区别：树是一个爹、层层分叉、没有环；图是谁都能连谁、可以绕圈。"
 categories:
   - Python算法
 tags:
   - 图及其基本表示
   - Python算法
 lesson: 25
+seo:
+  images:
+    - "/images/lessons/python-algorithm/25-01.webp"
 ---
 
 ![第25课｜图及其基本表示（1/1）](/images/lessons/python-algorithm/25-01.webp)

@@ -3,13 +3,16 @@ title: "第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'
 url: "/py-tech-stack/35-web/"
 slug: "35-web"
 date: 2026-12-18T00:00:08+08:00
-description: "本课定位：Python 工程化③（NLP 入门 16 课与工程化①② 已完成）。上一课（第 34 课）把散装脚本收进 assistant34 包（v2.0.0，62 个测试）；本课把它升到 v2.1.0：补齐交付三件套（…"
+description: "项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包：代码能跑只算完成一半；别人能装上、看得懂、测得过、契约对得上，才算交付。"
 categories:
   - Python技术栈
 tags:
   - NLP
   - Python技术栈
 lesson: 35
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/35-web-01.webp"
 ---
 
 <!-- evidence-json-note -->

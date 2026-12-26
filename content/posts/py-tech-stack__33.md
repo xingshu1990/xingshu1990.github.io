@@ -3,7 +3,7 @@ title: "第33课｜把项目变成服务：异常、日志与网页接口"
 url: "/py-tech-stack/33/"
 slug: "33"
 date: 2026-12-17T00:00:11+08:00
-description: "本课定位：Python 工程化① —— 第 32 课的 handle() 只能在自己电脑上「摆摊」，这一课给它租门面、请前台、装监控、配独立工具箱。NLP 入门 16 课已收官，从这里开始进入「工程化 + 服务化」。 -…"
+description: "把项目变成服务：异常、日志与网页接口：工程化 = 别人能用 + 出错能查 + 换台机器能跑。"
 categories:
   - Python技术栈
 tags:
@@ -12,6 +12,9 @@ tags:
   - 网页接口
   - Python技术栈
 lesson: 33
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/33-01.webp"
 ---
 
 ![第 33 课 把项目变成服务：异常、日志与网页接口（1/5）](/images/lessons/py-tech-stack/33-01.webp)

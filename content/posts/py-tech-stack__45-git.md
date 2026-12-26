@@ -3,7 +3,7 @@ title: "第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase
 url: "/py-tech-stack/45-git/"
 slug: "45-git"
 date: 2026-12-23T00:00:04+08:00
-description: "一句话说清本课的「最小可验证闭环」 运行 python day45_mini.py：看到「Fork 完成，origin=../fork.git、upstream=../up.git，三处同源 34c4…"
+description: "Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 Git Hook——从「没权限改总店」到「自己开分店、把草稿整理好再交单」：自己一个人的分店分支可以 rebase + 租约强推；别人也在用的公共分支（比如上游 main）绝不 rebase、绝不强推。"
 categories:
   - Python技术栈
 tags:
@@ -11,6 +11,9 @@ tags:
   - 协作进阶
   - Python技术栈
 lesson: 45
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/45-git-01.webp"
 ---
 
 <!-- evidence-json-note -->

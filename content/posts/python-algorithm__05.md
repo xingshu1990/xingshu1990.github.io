@@ -3,7 +3,7 @@ title: "第5课｜循环（Python 侧）"
 url: "/python-algorithm/05/"
 slug: "05"
 date: 2026-12-10T00:00:04+08:00
-description: "双语言体系「Python 与 Rust 编程及算法」· 第一阶段 Python 基础路线第 5 课 日期：2026-12-10｜本课只讲 Python；Rust 侧对应第 05 课《所有权机制》 学员：零基础 / 数学英…"
+description: "循环（Python 侧）：说清循环解决什么问题——让程序把一件事重复做很多遍。"
 categories:
   - Python算法
 tags:

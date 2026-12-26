@@ -3,13 +3,16 @@ title: "第35课｜递归"
 url: "/python-algorithm/35/"
 slug: "35"
 date: 2026-12-21T00:00:02+08:00
-description: "第三阶段 · 常见算法与设计思想 生活引入：俄罗斯套娃 / 查家谱 / 奶茶店'大订单里套小订单' 核心一句话：递归就是函数调用自己——先递到'不用再往下问'的基线，再一层层把答案带回来 --- 一、本课学习目标 学完这…"
+description: "递归就是函数调用自己——先递到\"不用再往下问\"的基线，再一层层把答案带回来。说出递归是什么：一个函数调用自己来解题。"
 categories:
   - Python算法
 tags:
   - 递归
   - Python算法
 lesson: 35
+seo:
+  images:
+    - "/images/lessons/python-algorithm/35-01.webp"
 ---
 
 > 第三阶段 · 常见算法与设计思想

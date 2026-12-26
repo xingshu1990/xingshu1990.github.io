@@ -3,13 +3,16 @@ title: "第31课｜快速排序"
 url: "/python-algorithm/31/"
 slug: "31"
 date: 2026-12-19T00:00:03+08:00
-description: "学习路线：Python 编程基础（已完成）→ 数据结构与算法基础（已完成）→ 常见算法与设计思想（第三阶段，进行中） 学员背景：高中学历 / 零编程基础 / 非计算机行业 / 数学与英语较弱（讲解生活化、术语翻译）。 承…"
+description: "说出快速排序的核心思路：挑一个基准数，把小的放左边、大的放右边（分区），再对两边递归。"
 categories:
   - Python算法
 tags:
   - 快速排序
   - Python算法
 lesson: 31
+seo:
+  images:
+    - "/images/lessons/python-algorithm/31-01.webp"
 ---
 
 > 学习路线：Python 编程基础（已完成）→ 数据结构与算法基础（已完成）→ **常见算法与设计思想（第三阶段，进行中）**

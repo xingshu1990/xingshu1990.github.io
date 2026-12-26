@@ -3,7 +3,7 @@ title: "第20课｜文本聚类：让机器自己把留言分成几堆"
 url: "/py-tech-stack/20/"
 slug: "20"
 date: 2026-12-11T00:00:05+08:00
-description: "线路：Python · NLP 入门④ 上一课：第 19 课 关键词提取 TextRank（70 节点 / 236 边共现图 / 总分恒 70） 本课：不用人工给标签，把 40 条留言自动分成 6 堆，并说清「为什么是 …"
+description: "文本聚类：让机器自己把留言分成几堆：↓ 分词（第 16 课）"
 categories:
   - Python技术栈
 tags:

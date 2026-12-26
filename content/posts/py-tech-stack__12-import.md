@@ -3,7 +3,7 @@ title: "第12课｜模块与 import：把别人的工具箱借过来用"
 url: "/py-tech-stack/12-import/"
 slug: "12-import"
 date: 2026-12-08T00:00:11+08:00
-description: "本课定位：这是 Python 基础的最后一课。学完这一课，语法部分全部通关，下一课正式进入 Python 实战——第一个项目就是本课后半段已经带你跑通的「批量重命名文件」。 上一课回顾：第 11 课我们学会了洗文本（st…"
+description: "模块与 import：把别人的工具箱借过来用：1. 会借工具：import 四种写法 + 该用哪种。"
 categories:
   - Python技术栈
 tags:

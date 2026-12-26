@@ -3,13 +3,16 @@ title: "第40课｜最短路径算法：在地图上找最短的路"
 url: "/python-algorithm/40/"
 slug: "40"
 date: 2026-12-22T00:00:03+08:00
-description: "本课定位：第三阶段「常见算法与设计思想」第 17 课。承接第25课图（邻接表）、第36课回溯、第38课贪心、第39课动态规划。 一句话：无权图找最少几条路用 BFS（一层层扩散、先到即最短）；带权图找最快几分钟用 Dij…"
+description: "最短路径算法：在地图上找最短的路：无权图找最少几条路用 BFS（一层层扩散、先到即最短）；带权图找最快几分钟用 Dijkstra（贪心挑最近点 + 松弛）。"
 categories:
   - Python算法
 tags:
   - 最短路径算法
   - Python算法
 lesson: 40
+seo:
+  images:
+    - "/images/lessons/python-algorithm/40-01.webp"
 ---
 
 > 本课定位：第三阶段「常见算法与设计思想」第 17 课。承接[第25课](/python-algorithm/25/)图（邻接表）、[第36课](/python-algorithm/36/)[回溯](/python-algorithm/36/)、[第38课](/python-algorithm/38/)贪心、[第39课](/python-algorithm/39/)[动态规划](/python-algorithm/39/)。

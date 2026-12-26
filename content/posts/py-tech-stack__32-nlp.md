@@ -3,7 +3,7 @@ title: "第32课｜综合实战：把整条 NLP 线串成一个小助手"
 url: "/py-tech-stack/32-nlp/"
 slug: "32-nlp"
 date: 2026-12-17T00:00:10+08:00
-description: "本课定位：NLP 入门⑯ 收官项目。前面 16 课学了分词、TF-IDF、朴素贝叶斯、TextRank、聚类、共现向量、word2vec、注意力、Transformer、生成、问答、多轮、工具调用、Agent —— 这一…"
+description: "综合实战：把整条 NLP 线串成一个小助手：前面 16 课学了分词、TF-IDF、朴素贝叶斯、TextRank、聚类、共现向量、word2vec、注意力、Transformer、生成、问答、多轮、工具调用、Agent —— 这一…"
 categories:
   - Python技术栈
 tags:

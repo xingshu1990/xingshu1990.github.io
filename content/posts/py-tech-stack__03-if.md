@@ -3,7 +3,7 @@ title: "第3课｜让电脑学会'看情况办事'：条件判断 `if` / `elif` 
 url: "/py-tech-stack/03-if/"
 slug: "03-if"
 date: 2026-12-07T00:00:06+08:00
-description: "学习路线：Python 基础 → Python 实战 → Rust 基础 → NLP 入门 本课位置：Python 基础 · 模块一「数据容器与循环」的第 3 站 上一课：第 2 课《收纳盒与流水线：列表与 for 循环…"
+description: "让电脑学会'看情况办事'：条件判断 if / elif / else：Python 基础 · 模块一「数据容器与循环」的第 3 站"
 categories:
   - Python技术栈
 tags:

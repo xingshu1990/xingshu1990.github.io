@@ -3,13 +3,16 @@ title: "第26课｜线性查找（顺序查找）"
 url: "/python-algorithm/26/"
 slug: "26"
 date: 2026-12-18T00:00:01+08:00
-description: "本课定位：第三阶段「常见算法与设计思想」开篇。把第14课摸过的顺序查找正式系统化——学会数比较次数、分析最好/最坏情况、处理边界、找全部匹配。线性查找是所有查找算法的地基，后面的二分查找、哈希查找都要和它对比。 --- …"
+description: "线性查找（顺序查找）：线性查找 = 从头到尾逐个比，找到就停，找完没有就说「没找到」。说出线性查找的核心动作：从第一个元素开始，一个一个往后比，找到就停。"
 categories:
   - Python算法
 tags:
   - 线性查找
   - Python算法
 lesson: 26
+seo:
+  images:
+    - "/images/lessons/python-algorithm/26-01.webp"
 ---
 
 ![第26课 线性查找（顺序查找）（1/1）](/images/lessons/python-algorithm/26-01.webp)

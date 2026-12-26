@@ -3,7 +3,7 @@ title: "第20课｜队列（先进先出 FIFO · 第二阶段）"
 url: "/python-algorithm/20/"
 slug: "20"
 date: 2026-12-16T00:00:03+08:00
-description: "本课定位：奶茶店排队叫号——先取的号先被叫到。上一课「栈」是后进先出，本课「队列」正好相反：先进先出。它是第二个「给已有结构加规矩」的数据结构，也是后面广度优先搜索（BFS）的底层工具。 一、本课学习目标 1. 说出队列…"
+description: "队列（先进先出 FIFO · 第二阶段）：只要碰队头（peek / pop / deque），先问一句「队伍空不空」。空队列硬取，Python 会甩 IndexError（见「常见错误」）。"
 categories:
   - Python算法
 tags:

@@ -3,7 +3,7 @@ title: "第15课｜批量生成 Word 通知单 + 自动发邮件"
 url: "/py-tech-stack/15-word/"
 slug: "15-word"
 date: 2026-12-09T00:00:08+08:00
-description: "一句话：把一份 Excel 台账，变成 12 份能盖章的 Word 通知单，再变成 12 封带附件的邮件——全程 0.43 秒。 --- 0. 上一课停在哪，这一课往哪走 第 14 课你干完的事是：读 Excel → 算…"
+description: "批量生成 Word 通知单 + 自动发邮件：把一份 Excel 台账，变成 12 份能盖章的 Word 通知单，再变成 12 封带附件的邮件——全程 0.43 秒。"
 categories:
   - Python技术栈
 tags:

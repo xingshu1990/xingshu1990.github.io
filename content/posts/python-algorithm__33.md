@@ -3,13 +3,16 @@ title: "第33课｜双指针"
 url: "/python-algorithm/33/"
 slug: "33"
 date: 2026-12-20T00:00:02+08:00
-description: "第三阶段 · 常见算法与设计思想 生活引入：奶茶店「凑单」——从排好价的菜单里找两杯，价格刚好凑成预算 核心一句话：用两个「手指」在有序列表上一趟扫描，把暴力 O(n²) 降到 O(n) --- 一、本课学习目标 学完这…"
+description: "用两个「手指」在有序列表上一趟扫描，把暴力 O(n²) 降到 O(n)。说出双指针是什么：用两个下标（变量）在列表上移动来解题的技巧。"
 categories:
   - Python算法
 tags:
   - 双指针
   - Python算法
 lesson: 33
+seo:
+  images:
+    - "/images/lessons/python-algorithm/33-01.webp"
 ---
 
 > 第三阶段 · 常见算法与设计思想

@@ -3,7 +3,7 @@ title: "第16课｜文本清洗与词频统计·正式版：12 条脏留言 → 
 url: "/py-tech-stack/16/"
 slug: "16"
 date: 2026-12-10T00:00:09+08:00
-description: "学习路线位置：Python 基础 ✅ → Python 实战（第 4 个项目） → NLP 入门 上一课：第 15 课 批量生成 Word 通知单 + 自动发邮件 本课定位：把'一堆看不懂的脏文字'变成'一张能拍在老板桌…"
+description: "文本清洗与词频统计·正式版：12 条脏留言 → 一份能交差的关键词报告：1 | 中文没有空格，split() 只能切出 1 个词"
 categories:
   - Python技术栈
 tags:

@@ -15,7 +15,7 @@
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "首页", "item": "{{ site.BaseURL }}" },
     {{- with $cat }}
-    { "@type": "ListItem", "position": 2, "name": "{{ . }}", "item": "{{ site.BaseURL }}categories/{{ . | urlquery }}/" },
+    { "@type": "ListItem", "position": 2, "name": "{{ . }}", "item": "{{ site.BaseURL }}categories/{{ . | lower | urlquery }}/" },
     {{- end }}
     { "@type": "ListItem", "position": {{ if $cat }}3{{ else }}2{{ end }}, "name": {{ .Title | jsonify }}, "item": "{{ .Permalink }}" }
   ]

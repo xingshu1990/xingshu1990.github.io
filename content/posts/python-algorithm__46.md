@@ -3,13 +3,16 @@ title: "第46课｜并发与多线程（第四阶段 · 算法优化与综合应
 url: "/python-algorithm/46/"
 slug: "46"
 date: 2026-12-24T00:00:03+08:00
-description: "承接第 45 课「一份数据怎么省内存」，本课换一个维度：一个任务太慢，能不能「同时干几件事」？ 用 threading 从「串行下载 vs 多线程下载」切入，讲清线程、GIL、I/O 密集型与 CPU 密集型，以及线程安…"
+description: "并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课）：说清「进程」和「线程」的区别，理解为什么线程之间能共享数据。"
 categories:
   - Python算法
 tags:
   - 并发与多线程
   - Python算法
 lesson: 46
+seo:
+  images:
+    - "/images/lessons/python-algorithm/46-01.webp"
 ---
 
 > 承接[第 45 课](/python-algorithm/45/)「一份数据怎么省内存」，本课换一个维度：一个任务太慢，能不能「同时干几件事」？

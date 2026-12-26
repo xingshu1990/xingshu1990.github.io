@@ -3,13 +3,16 @@ title: "第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装
 url: "/py-tech-stack/38-sqlite-sqlite3/"
 slug: "38-sqlite-sqlite3"
 date: 2026-12-20T00:00:03+08:00
-description: "本课定位：Python 进阶②（第 37 课并发编程之后的第二课）。前 37 课的数据都存在 CSV / JSON / txt 文件里，靠 Python 循环一条条处理；本课解决一个问题：数据一多、问题一变，手写循环就撑…"
+description: "数据库入门：SQLite 与 sqlite3——把 40 条留言装进带目录的账本：主题 | 一句话记住 | 本课真实数字"
 categories:
   - Python技术栈
 tags:
   - SQLite
   - Python技术栈
 lesson: 38
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/38-sqlite-sqlite3-01.webp"
 ---
 
 <!-- evidence-json-note -->

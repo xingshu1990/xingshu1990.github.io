@@ -3,13 +3,16 @@ title: "第23课｜二叉搜索树（BST）"
 url: "/python-algorithm/23/"
 slug: "23"
 date: 2026-12-17T00:00:03+08:00
-description: "第二阶段 · 数据结构与算法基础 日期：2026-12-17 ｜ 上一课：第22课 树与二叉树 ｜ 下一课：第24课 堆与优先队列 学员背景：零编程基础、数学与英语较弱，术语首次出现均配生活化解释。 本课学习目标 1. …"
+description: "说清二叉搜索树（BST）是什么：二叉树 + 「左小右大」的规矩。"
 categories:
   - Python算法
 tags:
   - 二叉搜索树
   - Python算法
 lesson: 23
+seo:
+  images:
+    - "/images/lessons/python-algorithm/23-01.webp"
 ---
 
 > 第二阶段 · 数据结构与算法基础

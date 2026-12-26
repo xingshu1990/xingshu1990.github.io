@@ -3,7 +3,7 @@ title: "第6课｜函数"
 url: "/python-algorithm/06/"
 slug: "06"
 date: 2026-12-10T00:00:05+08:00
-description: "Python 编程及算法单语言体系 · 第一阶段「Python 编程基础」第 6 课 日期：2026-12-10｜学员：零基础 / 数学英语偏弱 → 术语先翻译成大白话，多举例 实战：奶茶店「点单打包小票机」 --- 一…"
+description: "说清函数解决什么问题——把一段代码打包、起名字，想用就喊名字，不用重写。"
 categories:
   - Python算法
 tags:

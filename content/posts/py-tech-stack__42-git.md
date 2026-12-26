@@ -3,7 +3,7 @@ title: "第42课｜Git 入门：给作品线装上「时间机器」"
 url: "/py-tech-stack/42-git/"
 slug: "42-git"
 date: 2026-12-22T00:00:05+08:00
-description: "一句话说清本课的「最小可验证闭环」 运行 python day42_loop.py：看到 main (root-commit) 54a5bf4 v1：作品线基础版——留言数、平均字数、提及退款数 和 …"
+description: "Git 入门：给作品线装上「时间机器」：一句话说清本课的「最小可验证闭环」 运行 python day42_loop.py：看到 main (root-commit) 54a5bf4 v1：作品线基础版——留言数、平均字数、提及退款数 和 …"
 categories:
   - Python技术栈
 tags:
@@ -11,6 +11,9 @@ tags:
   - Git
   - Python技术栈
 lesson: 42
+seo:
+  images:
+    - "/images/lessons/py-tech-stack/42-git-01.webp"
 ---
 
 <!-- evidence-json-note -->

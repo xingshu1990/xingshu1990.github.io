@@ -3,7 +3,7 @@ title: "第42课｜时间复杂度与空间复杂度的深入分析：从「记�
 url: "/python-algorithm/42/"
 slug: "42"
 date: 2026-12-23T00:00:01+08:00
-description: "第四阶段 · 算法优化与综合应用 · 第 1 课 承接第 15 课（时间与空间复杂度入门）、第 35 课（递归调用栈）、第 41 课（BF vs KMP 实测）。 一、本课学习目标 1. 说清 Big O 的本质：只抓增…"
+description: "时间复杂度与空间复杂度的深入分析：从「记公式」到「会判断」：说清 Big O 的本质：只抓增长趋势、忽略常数系数与低阶项，靠「数操作次数」而非「秒表」。"
 categories:
   - Python算法
 tags:
@@ -11,6 +11,9 @@ tags:
   - 空间复杂度
   - Python算法
 lesson: 42
+seo:
+  images:
+    - "/images/lessons/python-algorithm/42-01.webp"
 ---
 
 > 第四阶段 · 算法优化与综合应用 · 第 1 课

@@ -3,7 +3,7 @@ title: "第31课｜让助手学会「连着办事」：多步工具调用与 Age
 url: "/py-tech-stack/31-agent/"
 slug: "31-agent"
 date: 2026-12-16T00:00:09+08:00
-description: "本课定位：NLP 入门⑮ 交付。承接第 30 课「一句话开一张办事单」，这一课让助手学会「一句话连开好几张单、自己决定开几次、出错会换路、办完会收尾」。这就是大模型圈天天说的 Agent（智能体） 的最小骨架。纯标准库，…"
+description: "让助手学会「连着办事」：多步工具调用与 Agent 入门：Agent = 大脑 + 循环 + 手 + 账本 | day31_agent.run_task"
 categories:
   - Python技术栈
 tags:
