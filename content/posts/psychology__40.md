@@ -14,7 +14,12 @@ lesson: 40
 
 > **本课图解**（点击可放大）
 
-![心理学第40课｜反事实思维：为什么'差一点'比'根本没赶上'更难受](/images/lessons/psychology/40.png)
+![心理学第40课｜反事实思维：为什么'差一点'比'根本没赶上'更难受（1/6）](/images/lessons/psychology/40-01.jpg)
+![心理学第40课｜反事实思维：为什么'差一点'比'根本没赶上'更难受（2/6）](/images/lessons/psychology/40-02.jpg)
+![心理学第40课｜反事实思维：为什么'差一点'比'根本没赶上'更难受（3/6）](/images/lessons/psychology/40-03.jpg)
+![心理学第40课｜反事实思维：为什么'差一点'比'根本没赶上'更难受（4/6）](/images/lessons/psychology/40-04.jpg)
+![心理学第40课｜反事实思维：为什么'差一点'比'根本没赶上'更难受（5/6）](/images/lessons/psychology/40-05.jpg)
+![心理学第40课｜反事实思维：为什么'差一点'比'根本没赶上'更难受（6/6）](/images/lessons/psychology/40-06.jpg)
 
 ---
 

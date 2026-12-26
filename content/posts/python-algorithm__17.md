@@ -82,7 +82,7 @@ lesson: 17
 
 ## 五、Python 代码实现
 
-完整代码：`算法/Python/代码/第17课_字符串.py`，运行命令：
+完整代码：`第17课_字符串.py`，运行命令：
 
 ```bash
 python 第17课_字符串.py
@@ -248,7 +248,7 @@ print("\n".join(receipt))                       # join 把多行拼成一整张�
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
 命令 `python 第17课_字符串.py`，退出码 0，输出逐字如下：
 
@@ -331,13 +331,13 @@ join 一次拼：累计复制字符 70 个
 
 ## 十、常见错误与解决方法
 
-| 错误操作 | 报错原文（本机实测） | 原因与解决 |
+| 错误操作 | 报错原文（实测） | 原因与解决 |
 |---|---|---|
 | `drink[0] = "龙"` | `TypeError: 'str' object does not support item assignment` | 字符串不可变；用 `replace` 或切片拼接造新串 |
 | `text[::0]` | `ValueError: slice step cannot be zero` | 步长不能是 0；改成 1 或省略 |
 | `drink[10]` | `IndexError: string index out of range` | 下标越界；下标 0~3，用 `len` 控制范围或捕获异常 |
 
-三个错误本机实测退出码均为 1，报错原文已逐字核对（Python 3.13 的 traceback 带 `~~~~^^^` 定位标记）。
+三个错误实测退出码均为 1，报错原文已逐字核对（Python 3.13 的 traceback 带 `~~~~^^^` 定位标记）。
 
 ---
 

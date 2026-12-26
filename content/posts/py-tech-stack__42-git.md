@@ -3,7 +3,7 @@ title: "第42课｜Git 入门：给作品线装上「时间机器」"
 url: "/py-tech-stack/42-git/"
 slug: "42-git"
 date: 2026-12-22T00:00:05+08:00
-description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day42_loop.py：看到 main (root-commit) 54a5bf4 v1：作品线基础版——留言数、平均字数、提及退款数 和 …"
+description: "一句话说清本课的「最小可验证闭环」 运行 python day42_loop.py：看到 main (root-commit) 54a5bf4 v1：作品线基础版——留言数、平均字数、提及退款数 和 …"
 categories:
   - Python技术栈
 tags:
@@ -20,13 +20,18 @@ lesson: 42
 
 > **本课图解**（点击可放大）
 
-![第42课｜Git 入门：给作品线装上「时间机器」](/images/lessons/py-tech-stack/42-git.png)
+![第42课｜Git 入门：给作品线装上「时间机器」（1/6）](/images/lessons/py-tech-stack/42-git-01.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（2/6）](/images/lessons/py-tech-stack/42-git-02.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（3/6）](/images/lessons/py-tech-stack/42-git-03.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（4/6）](/images/lessons/py-tech-stack/42-git-04.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（5/6）](/images/lessons/py-tech-stack/42-git-05.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（6/6）](/images/lessons/py-tech-stack/42-git-06.jpg)
 
 ---
 
 ## 一句话说清本课的「最小可验证闭环」
 
-在 `code/` 目录运行 `python day42_loop.py`：看到 `[main (root-commit) 54a5bf4] v1：作品线基础版——留言数、平均字数、提及退款数` 和 `[main e447bfd] v2：增加好评数与好评率` 两行提交回执，再看到 `git log --oneline` 列出这两条快照，最后 `git status` 说 `nothing to commit, working tree clean`。这三样出来，闭环就通了。
+运行 `python day42_loop.py`（脚本见本页底部下载卡片）：看到 `[main (root-commit) 54a5bf4] v1：作品线基础版——留言数、平均字数、提及退款数` 和 `[main e447bfd] v2：增加好评数与好评率` 两行提交回执，再看到 `git log --oneline` 列出这两条快照，最后 `git status` 说 `nothing to commit, working tree clean`。这三样出来，闭环就通了。
 
 本课其余 9 站，都是在这台「时间机器」上加装：看改动（diff）→ 改坏退回（restore）→ 已提交的坏版本怎么救（revert / reset / reflog）→ 翻旧版本（show / tag）→ 平行时间线（分支与合并）→ 哪些文件不该进仓库（.gitignore）→ 用 Python 调 git（subprocess 封装）→ 手算 → 12 个坑 → 自检与作业。
 
@@ -123,7 +128,7 @@ lesson: 42
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_common.py`：`重建仓库()`、`写文件()`、`读文件()`、`git()`、`初始化()`、`确保基础仓库()`、`提交条数()`、`确保到()`、`标题()`。
+- 新增 `day42_common.py`：`重建仓库()`、`写文件()`、`读文件()`、`git()`、`初始化()`、`确保基础仓库()`、`提交条数()`、`确保到()`、`标题()`。
 - 约定演示仓库固定在 `code/git演示42/`；每次只删这一个目录，绝不碰别的文件。
 
 ### 完整可运行代码（逐行中文注释）
@@ -317,7 +322,6 @@ Initialized empty Git repository in C:/Users/Administrator/WorkBuddy AI/spaces/2
 ### 验证点（30 秒）
 
 ```bash
-cd code
 python day42_loop.py
 git -C git演示42 log --oneline
 ```
@@ -338,7 +342,7 @@ git -C git演示42 log --oneline
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_loop.py`：用 Python 写出 `作品线.py` 的 v1 和 v2，执行 `init` / `status` / `add` / `commit` / `log`，并真的运行 `作品线.py` 看输出。
+- 新增 `day42_loop.py`：用 Python 写出 `作品线.py` 的 v1 和 v2，执行 `init` / `status` / `add` / `commit` / `log`，并真的运行 `作品线.py` 看输出。
 - 产出 `code/git演示42/`：一个真实的小仓库，2 次提交。
 
 ### 完整可运行代码（逐行中文注释）
@@ -610,7 +614,6 @@ nothing to commit, working tree clean
 ### 验证点（30 秒）
 
 ```bash
-cd code
 python day42_loop.py
 ```
 
@@ -633,7 +636,7 @@ python day42_loop.py
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_diff_restore.py`：把 `作品线.py` 的 `round(总字数 / 条数, 2)` 改成整除 `总字数 // 条数`，用 `git diff` 看差异、运行程序看后果、`git restore` 退回；再演示 README 已 `add` 后用 `git restore --staged` 撤出暂存区。
+- 新增 `day42_diff_restore.py`：把 `作品线.py` 的 `round(总字数 / 条数, 2)` 改成整除 `总字数 // 条数`，用 `git diff` 看差异、运行程序看后果、`git restore` 退回；再演示 README 已 `add` 后用 `git restore --staged` 撤出暂存区。
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -835,7 +838,7 @@ index fb33e58..adbe498 100644
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_revert_reflog.py`：把整除错误真的提交成 v3 → `revert` 抵消 → `reset --hard HEAD~1` 体验「丢提交」→ `git reflog` 找到 `HEAD@{1}` → `reset --hard HEAD@{1}` 捞回。
+- 新增 `day42_revert_reflog.py`：把整除错误真的提交成 v3 → `revert` 抵消 → `reset --hard HEAD~1` 体验「丢提交」→ `git reflog` 找到 `HEAD@{1}` → `reset --hard HEAD@{1}` 捞回。
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -1015,7 +1018,7 @@ e447bfd v2：增加好评数与好评率
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_history_branch.py`：给 `54a5bf4` 和 `e447bfd` 贴标签 `v1.0`、`v2.0`；用 `git show` 看旧提交与旧文件；用 `git checkout v1.0 -- 作品线.py` 取回 24 行旧版（输出少了「好评」），再 `git restore --staged --worktree` 退回；开分支 `feature/导出` 加一个 `导出文本()` 函数并提交，切回 `main` 确认没有该函数，再 `git merge --no-ff` 合并、删除分支。
+- 新增 `day42_history_branch.py`：给 `54a5bf4` 和 `e447bfd` 贴标签 `v1.0`、`v2.0`；用 `git show` 看旧提交与旧文件；用 `git checkout v1.0 -- 作品线.py` 取回 24 行旧版（输出少了「好评」），再 `git restore --staged --worktree` 退回；开分支 `feature/导出` 加一个 `导出文本()` 函数并提交，切回 `main` 确认没有该函数，再 `git merge --no-ff` 合并、删除分支。
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -1308,7 +1311,7 @@ Deleted branch feature/导出 (was 6be9197).
 
 ### 这一步解决什么问题
 
-程序跑起来会生成一堆**不需要进版本库**的东西：`__pycache__/`（Python 字节码缓存）、`.venv/`（虚拟环境，几百 MB，随时能重建）、`*.log`（本机运行日志）、`临时笔记.md`。如果不忽略：
+程序跑起来会生成一堆**不需要进版本库**的东西：`__pycache__/`（Python 字节码缓存）、`.venv/`（虚拟环境，几百 MB，随时能重建）、`*.log`（运行日志）、`临时笔记.md`。如果不忽略：
 
 - 每次 `git status` 一屏垃圾，真正改的文件被淹没；
 - 仓库体积暴涨（第 36 课 `.venv` 搬家的教训）；
@@ -1318,7 +1321,7 @@ Deleted branch feature/导出 (was 6be9197).
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_ignore.py`：造 4 个不该进库的文件 → 写 `.gitignore` → 用 `git check-ignore -v` 验证命中的规则 → `git add .` 只暂存 2 个文件 → 提交 → 演示「已跟踪文件写进 `.gitignore` 无效」→ 用 `git rm --cached` 移出版本库但保留本地文件。
+- 新增 `day42_ignore.py`：造 4 个不该进库的文件 → 写 `.gitignore` → 用 `git check-ignore -v` 验证命中的规则 → `git add .` 只暂存 2 个文件 → 提交 → 演示「已跟踪文件写进 `.gitignore` 无效」→ 用 `git rm --cached` 移出版本库但保留本地文件。
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -1576,7 +1579,7 @@ build/
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_tool.py`：`GitError` 异常类 + `Git仓库` 类 + `生成变更日志()` 函数；
+- 新增 `day42_tool.py`：`GitError` 异常类 + `Git仓库` 类 + `生成变更日志()` 函数；
 - 产出 `code/git工具42/`（2 次提交的小仓库）和 `code/变更日志42.md`（579 字符，8 行提交记录）。
 
 ### 完整可运行代码（逐行中文注释）
@@ -1825,7 +1828,7 @@ return [tuple(行.split("|", 3)) for 行 in 输出.splitlines() if 行.strip()]
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_handcalc.py`：8 段手算 + 写出 `code/手算42.json`（20 项）。
+- 新增 `day42_handcalc.py`：8 段手算 + 写出 `code/手算42.json`（20 项）。
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -2132,7 +2135,7 @@ Git 的报错大多是英文、退出码不一，第一次见容易慌。这一�
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_errors.py`：12 个坑 + 写出 `code/报错42.json`（12 条）；
+- 新增 `day42_errors.py`：12 个坑 + 写出 `code/报错42.json`（12 条）；
 - 产出 `code/git报错42/`（专门出错的仓库）、`code/git报错42_无身份/`（没配身份的仓库）、`code/git报错42_空目录/`（不是仓库的空目录）。
 
 ### 完整可运行代码（逐行中文注释）
@@ -2480,7 +2483,7 @@ print("已写入 code/报错42.json（%d 条）" % len(记录列表))
 
 ### 新增或改动了什么
 
-- 新增 `code/day42_check.py`、`code/day42_hw.py`、`code/_hw42_check.py`、`code/day42_report.py`；
+- 新增 `day42_check.py`、`day42_hw.py`、`code/_hw42_check.py`、`day42_report.py`；
 - 产出 `code/作业42/`、`code/作业结果42.json`、`code/报告42.md`。
 
 ### 完整可运行代码（逐行中文注释）
@@ -3022,7 +3025,7 @@ A  .gitignore
 | HW42E | `.gitignore` 写 `*.log`，提交（`67ee1b9`） | `check-ignore` 退出码 0，日志不在 `ls-files` |
 | HW42F | 手算 4 个数 | 总提交 5、合并 1、普通 4、待办 4 行、待办被 3 次提交碰过 |
 
-**4）一键复跑（在 `code/` 目录下按顺序执行，约 15 秒）**
+**4）一键复跑（在解压后的目录下按顺序执行，约 15 秒）**
 
 ```bash
 python day42_loop.py
@@ -3150,7 +3153,7 @@ Git 每次提交都要记录作者名和邮箱，新电脑没配过身份（坑 
 
 ## 本课图解
 
-- 文件：`编程/Python/课程/第42课_Git入门_图解.excalidraw`、`第42课_Git入门_图解.png`、`第42课_Git入门_图解.jpg`
+- 文件：`第42课_Git入门_图解.excalidraw`、`第42课_Git入门_图解.png`、`第42课_Git入门_图解.jpg`
 - 视觉论点：**Git 不是备份，而是给文件夹装了一台带指纹的时间机器**——工作区 → 暂存区 → 仓库三层抽屉，`git add` 放上打包台、`git commit` 封箱入柜并生成 40 位指纹；改坏了 `git restore` 退回，提交错了 `git revert` 反向抵消，指针挪错了 `git reflog` 捞回；分支是平行时间线，`.gitignore` 守住仓库入口，Python 用 `subprocess` 就能开这辆车。
 - 图中证据全部来自本课真实运行：`54a5bf4` / `e447bfd` / `bd5dfba` / `c7ef025` / `6be9197` / `2bcb080` / `7ed58e8` / `da29085`，`git log --oneline --graph` 的真实输出，`+66 -10`、`36.8 KB`、`13.2%`、`57 / 57`、`25 / 25`。
 

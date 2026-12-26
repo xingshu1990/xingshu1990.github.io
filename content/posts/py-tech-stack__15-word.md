@@ -194,7 +194,7 @@ lesson: 15
 python -m pip install python-docx -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-本机实测：`python-docx` **已经装好了（版本 1.2.0）**，所以上面这条命令会显示 `Requirement already satisfied`，不用重装。
+实测：`python-docx` **已经装好了（版本 1.2.0）**，所以上面这条命令会显示 `Requirement already satisfied`，不用重装。
 
 > ⚠ 注意包名：装的是 `python-docx`（中间有横线），代码里 `import` 的是 `docx`（没有横线）。这两个名字不一样，是官方故意这么起的，别写成 `pip install docx`——那是另一个早就废弃的包。
 
@@ -2275,7 +2275,6 @@ python day15_notice_all.py --send           # 真发全部
 ### 作业 1（必做）：跑通全流程
 
 ```
-cd code
 python day15_make_roster.py        # 造台账
 python day15_make_template.py      # 造模板
 python day15_notice_all.py         # 生成 12 份 Word（干跑）

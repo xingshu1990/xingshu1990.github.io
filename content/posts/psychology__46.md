@@ -15,7 +15,11 @@ lesson: 46
 
 > **本课图解**（点击可放大）
 
-![第 46 课 ｜ 伪相关：为什么'我每次穿这件就倒霉''那种人就是对不上'——两](/images/lessons/psychology/46.png)
+![第 46 课 ｜ 伪相关：为什么'我每次穿这件就倒霉''那种人就是对不上'——两（1/5）](/images/lessons/psychology/46-01.jpg)
+![第 46 课 ｜ 伪相关：为什么'我每次穿这件就倒霉''那种人就是对不上'——两（2/5）](/images/lessons/psychology/46-02.jpg)
+![第 46 课 ｜ 伪相关：为什么'我每次穿这件就倒霉''那种人就是对不上'——两（3/5）](/images/lessons/psychology/46-03.jpg)
+![第 46 课 ｜ 伪相关：为什么'我每次穿这件就倒霉''那种人就是对不上'——两（4/5）](/images/lessons/psychology/46-04.jpg)
+![第 46 课 ｜ 伪相关：为什么'我每次穿这件就倒霉''那种人就是对不上'——两（5/5）](/images/lessons/psychology/46-05.jpg)
 
 ---
 

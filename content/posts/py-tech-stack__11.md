@@ -1278,7 +1278,7 @@ clean_orders.append(new_order)
 "退货":   ["退款"],
 ```
 
-然后重新运行 `python day11_orders.py`。
+然后重新运行 `python day11_orders.py`（脚本见本页底部下载卡片）。
 
 **你要观察两件事：**
 

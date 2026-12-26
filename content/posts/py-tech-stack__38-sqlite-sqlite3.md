@@ -19,7 +19,12 @@ lesson: 38
 
 > **本课图解**（点击可放大）
 
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带](/images/lessons/py-tech-stack/38-sqlite-sqlite3.png)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（1/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-01.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（2/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-02.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（3/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-03.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（4/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-04.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（5/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-05.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（6/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-06.jpg)
 
 ---
 
@@ -2969,7 +2974,7 @@ if __name__ == "__main__":
 - 新增 `day38_errors.py`：用 `show_err(标题, 函数)` 包住每条错误语句，打印 `异常类型: 原文`；另有两个特殊坑（忘 commit、抢锁）单独演示。
 - 学会看三类异常：`OperationalError`（SQL / 表 / 锁）、`IntegrityError`（约束）、`ProgrammingError`（调用方式）。
 
-### 13 个坑速查表（报错原文来自本机实跑）
+### 13 个坑速查表（报错原文来自实跑）
 
 | 坑 | 错误写法 | 真实报错 | 怎么改 |
 |---|---|---|---|
@@ -3972,4 +3977,4 @@ LIMIT 3
 
 **Python 进阶③：SQL 进阶与项目接入**——多列分组、子查询、视图、把「连接 + 参数化查询」封装成函数 / 类，并把第 32 课的留言小助手接上 SQLite 历史记录（以届时 `progress_tech.md` 的「下一站」为准）。
 
-> 本课图解：`编程/Python/课程/第38课_数据库入门SQLite与sqlite3_图解.excalidraw` / `.png` / `.jpg`。视觉论点：**数据库把「散页账本」变成「带目录的账本柜」——SQL 让查询从手写循环变成一句话，事务保证改到一半不烂账，索引让 10 万行从全表扫（5.318 毫秒）变成翻 17 次目录（0.0296 毫秒，180 倍），代价是写入慢 1.63 倍、多占 1.89 MB。**
+> 本课图解：`第38课_数据库入门SQLite与sqlite3_图解.excalidraw` / `.png` / `.jpg`。视觉论点：**数据库把「散页账本」变成「带目录的账本柜」——SQL 让查询从手写循环变成一句话，事务保证改到一半不烂账，索引让 10 万行从全表扫（5.318 毫秒）变成翻 17 次目录（0.0296 毫秒，180 倍），代价是写入慢 1.63 倍、多占 1.89 MB。**

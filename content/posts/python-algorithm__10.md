@@ -176,12 +176,11 @@ def set_price(price):
 
 ## 五、Python 完整实现
 
-源码：`算法/Python/代码/第10课_异常处理.py`
+源码：`第10课_异常处理.py`
 
 运行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第10课_异常处理.py
 ```
 
@@ -223,7 +222,7 @@ python 第10课_异常处理.py
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
 环境：Windows 11 / Python 3.13.14，命令 `python 第10课_异常处理.py`，退出码 0。真实输出（逐字核对）：
 
@@ -291,7 +290,7 @@ python 第10课_异常处理.py
 
 ---
 
-## 十、常见错误与解决方法（本机实测）
+## 十、常见错误与解决方法（实测）
 
 **错误 1：不处理异常，读不存在的文件**
 
@@ -300,7 +299,7 @@ with open("这个文件不存在.txt", "r", encoding="utf-8") as f:
     f.read()
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 Traceback (most recent call last):
@@ -323,7 +322,7 @@ except TypeError:
     print("被兜住了")
 ```
 
-本机实测：照样崩，退出码 1，报的还是 `FileNotFoundError`（不是 `TypeError`）。
+实测：照样崩，退出码 1，报的还是 `FileNotFoundError`（不是 `TypeError`）。
 
 原因：实际抛的是 `FileNotFoundError`，你抓的是 `TypeError`，对不上号，`except` 进不去。
 解决：`except` 写的类型要跟实际抛的对得上；拿不准先用 `except Exception as e:` 加 `print(e)` 看到底抛什么，再改成具体类型。
@@ -337,7 +336,7 @@ except ZeroDivisionError:
     print("ok")
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
   File "...", line 3

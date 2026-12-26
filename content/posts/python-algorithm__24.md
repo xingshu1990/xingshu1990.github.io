@@ -14,7 +14,7 @@ lesson: 24
 
 > **本课图解**（点击可放大）
 
-![第24课 堆与优先队列](/images/lessons/python-algorithm/24.png)
+![第24课 堆与优先队列（1/1）](/images/lessons/python-algorithm/24-01.jpg)
 
 ---
 
@@ -124,7 +124,7 @@ for i in range(len(data)):
 - **插入（push）**：新数据先放到列表最后当叶子，如果它比爹小，就和爹交换，一路往上冒，直到爹不比它大。这叫**上浮（sift up）**。
 - **弹出（pop）**：树根是要拿走的最小值。把列表最后一个叶子摘下来顶到树根，如果它比孩子大，就和较小的那个孩子交换，一路往下沉，直到孩子都不比它小。这叫**下沉（sift down）**。
 
-完整代码（本机保存为 `算法/Python/代码/第24课_堆与优先队列.py`）：
+完整代码（本机保存为 `第24课_堆与优先队列.py`）：
 
 ```python
 class MinHeap:
@@ -406,5 +406,5 @@ TypeError: '<' not supported between instances of 'str' and 'int'
 
 ---
 
-> 本课代码：`算法/Python/代码/第24课_堆与优先队列.py`
-> 运行命令：`cd 算法/Python/代码 && python 第24课_堆与优先队列.py`（本机实测退出码 0）
+> 本课代码：`第24课_堆与优先队列.py`
+> 运行命令：`cd 算法/Python/代码 && python 第24课_堆与优先队列.py`（实测退出码 0）

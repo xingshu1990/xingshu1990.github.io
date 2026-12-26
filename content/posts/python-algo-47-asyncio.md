@@ -16,10 +16,15 @@ lesson: 47
 ---
 > **本课图解**（点击可放大）
 
-![第47课 异步编程 全流程图解](/images/lessons/python-algorithm/47-asyncio.png)
+![第47课 异步编程 全流程图解（1/6）](/images/lessons/python-algorithm/47-asyncio-01.jpg)
+![第47课 异步编程 全流程图解（2/6）](/images/lessons/python-algorithm/47-asyncio-02.jpg)
+![第47课 异步编程 全流程图解（3/6）](/images/lessons/python-algorithm/47-asyncio-03.jpg)
+![第47课 异步编程 全流程图解（4/6）](/images/lessons/python-algorithm/47-asyncio-04.jpg)
+![第47课 异步编程 全流程图解（5/6）](/images/lessons/python-algorithm/47-asyncio-05.jpg)
+![第47课 异步编程 全流程图解（6/6）](/images/lessons/python-algorithm/47-asyncio-06.jpg)
 
 ---
-> **本课定位**：第四阶段[第 6 课](/python-algorithm/06/)。上一课（[第 46 课](/python-algorithm/46/)）我们用 `threading` 开多个线程重叠 I/O 等待，讲清了 GIL 与锁；这一课换一套更轻的发动机——**异步编程（`asyncio`）**：只开 **1 个线程**，靠「遇到等待就切去做别的」同时照看成千上万个任务。课程代码本机 `python`（Python 3.13.14）实跑通过，退出码 0，文中输出均逐字核对真实运行结果。
+> **本课定位**：第四阶段[第 6 课](/python-algorithm/06/)。上一课（[第 46 课](/python-algorithm/46/)）我们用 `threading` 开多个线程重叠 I/O 等待，讲清了 GIL 与锁；这一课换一套更轻的发动机——**异步编程（`asyncio`）**：只开 **1 个线程**，靠「遇到等待就切去做别的」同时照看成千上万个任务。课程代码`python`（Python 3.13.14）实跑通过，退出码 0，文中输出均逐字核对真实运行结果。
 
 ---
 
@@ -34,7 +39,7 @@ lesson: 47
 5. 用 `asyncio.create_task()` 提前建任务，理解「建任务」与「直接调协程函数」的差别。
 6. 用 `asyncio.Semaphore(n)` 做**限流闸门**，控制同一时刻最多只有 `n` 个任务在跑。
 7. 解释为什么协程里两个 `await` 之间的普通代码不会被别人插队（所以统计计数器不用加 `Lock`）。
-8. 分清异步的适用边界：I/O 密集提速明显，纯 CPU 计算加 `async` **不提速**（本机实测比值 1.00x）。
+8. 分清异步的适用边界：I/O 密集提速明显，纯 CPU 计算加 `async` **不提速**（实测比值 1.00x）。
 9. 独立避开本课三个高频坑：协程里嵌套 `asyncio.run`、调用协程漏写 `await`、协程里用 `time.sleep` 堵死<mark class="term-hl">事件循环</mark>。
 
 ## 二、本课知识地图与难度分层
@@ -128,14 +133,13 @@ async with sem:          # 领到号牌才进门；号牌发光了就停在 awai
 
 ## 五、Python 完整代码与逐段解析
 
-完整源代码保存在 `算法/Python/代码/第47课_异步编程.py`（约 330 行，含详细中文注释），运行命令：
+完整源代码见本页底部下载卡片：`第47课_异步编程.py`（约 330 行，含详细中文注释），运行命令：
 
 ```bash
-cd "算法/Python/代码"
 python 第47课_异步编程.py
 ```
 
-代码共 6 段，下面按「每段解决什么问题 → 关键代码 → 运行看什么」拆解（完整源码见附件 `.py`）。
+代码共 6 段，下面按「每段解决什么问题 → 关键代码 → 运行看什么」拆解（完整源码见本页底部下载卡片）。
 
 ### 段 1：三种方式等 8 份「0.30 秒的菜」
 
@@ -196,7 +200,7 @@ async_res, async_t = asyncio.run(run_async())
    - 但「在途任务本身」的开销不同：协程对象只是一个轻量 Python 对象（几十到几百字节量级，随帧数据变化），而每个线程要单独的运行栈。所以同样并发 10000 个 I/O 连接，异步比多线程省得多。要真做到内存 O(1)，还要配合流式逐批处理（第 45 课思想，下一课「大规模数据处理」展开）。
 3. **为什么 CPU 密集加 `async` 没用**：`cpu_async` 里面从头到尾没有 `await`，事件循环一旦把它放上台，它就必须一口气跑完才能轮到下一个协程——等于换了个马甲串行跑，还多了创建协程的一点开销。
 
-## 七、本机真实运行结果（Python 3.13.14，退出码 0）
+## 七、真实运行结果（Python 3.13.14，退出码 0）
 
 以下为 `python 第47课_异步编程.py` 的真实输出（内存地址每次运行会变，属正常现象；秒数为本次实测值，重跑会有毫秒级波动）：
 
@@ -250,11 +254,11 @@ gather 返回顺序：['甲(0.30s)的数据', '乙(0.10s)的数据', '丙(0.25s)
 
 **第三方库发现与评估（只作路线参考，本课未安装、未实测）**：标准库 `asyncio` 负责「调度」，真正发 HTTP 请求时标准库 `urllib` 是同步的，社区常用第三方库如 **httpx**（官方仓库 [https://github.com/encode/httpx](https://github.com/encode/httpx)，支持同步/异步双接口）和 **aiohttp**（[https://github.com/aio-libs/aiohttp](https://github.com/aio-libs/aiohttp)）。以后真用到时再按「是否持续维护、最近发布时间、文档与测试、是否支持当前 Python 版本、许可证」逐项核查，别直接照搬宣传。
 
-## 九、常见错误与解决方法（本机 3 个全部实测复现）
+## 九、常见错误与解决方法（3 个全部实测复现）
 
 本课与第 46 课「3 个全静默」不同：**1 个崩溃型 + 2 个静默型**。
 
-| 编号 | 类型 | 错法 | 本机实测现象 | 原因与正解 |
+| 编号 | 类型 | 错法 | 实测现象 | 原因与正解 |
 |---|---|---|---|---|
 | 错误 1 | 崩溃（异常） | 协程内部又写 `asyncio.run(内层协程)` | `RuntimeError: asyncio.run() cannot be called from a running event loop` | 事件循环已经在跑了，不能再套一个。正解：最外层只调一次 `asyncio.run`，里面全用 `await`（代码里 `c.close()` 防止未运行警告） |
 | 错误 2 | 静默错 | 协程里写 `r = fetch()`，漏写 `await` | 程序正常跑完不崩，`type(r).__name__` 是 `'coroutine'` 而不是 `99` | 只拿到「点菜单」，根本没下锅。正解：`r = await fetch()`（本课三正解 `assert` 核对 `99` 通过） |

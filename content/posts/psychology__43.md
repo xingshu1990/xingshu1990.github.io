@@ -15,7 +15,11 @@ lesson: 43
 
 > **本课图解**（点击可放大）
 
-![第 43 课 ｜ 比例偏见：为什么'9 个中奖名额'看着比'十分之一的中奖率'更](/images/lessons/psychology/43.png)
+![第 43 课 ｜ 比例偏见：为什么'9 个中奖名额'看着比'十分之一的中奖率'更（1/5）](/images/lessons/psychology/43-01.jpg)
+![第 43 课 ｜ 比例偏见：为什么'9 个中奖名额'看着比'十分之一的中奖率'更（2/5）](/images/lessons/psychology/43-02.jpg)
+![第 43 课 ｜ 比例偏见：为什么'9 个中奖名额'看着比'十分之一的中奖率'更（3/5）](/images/lessons/psychology/43-03.jpg)
+![第 43 课 ｜ 比例偏见：为什么'9 个中奖名额'看着比'十分之一的中奖率'更（4/5）](/images/lessons/psychology/43-04.jpg)
+![第 43 课 ｜ 比例偏见：为什么'9 个中奖名额'看着比'十分之一的中奖率'更（5/5）](/images/lessons/psychology/43-05.jpg)
 
 ---
 

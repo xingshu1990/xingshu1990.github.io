@@ -14,7 +14,12 @@ lesson: 38
 
 > **本课图解**（点击可放大）
 
-![第 38 课 偏好反转：为什么'想选它'和'愿意为它花钱'不是一回事](/images/lessons/psychology/38.png)
+![第 38 课 偏好反转：为什么'想选它'和'愿意为它花钱'不是一回事（1/6）](/images/lessons/psychology/38-01.jpg)
+![第 38 课 偏好反转：为什么'想选它'和'愿意为它花钱'不是一回事（2/6）](/images/lessons/psychology/38-02.jpg)
+![第 38 课 偏好反转：为什么'想选它'和'愿意为它花钱'不是一回事（3/6）](/images/lessons/psychology/38-03.jpg)
+![第 38 课 偏好反转：为什么'想选它'和'愿意为它花钱'不是一回事（4/6）](/images/lessons/psychology/38-04.jpg)
+![第 38 课 偏好反转：为什么'想选它'和'愿意为它花钱'不是一回事（5/6）](/images/lessons/psychology/38-05.jpg)
+![第 38 课 偏好反转：为什么'想选它'和'愿意为它花钱'不是一回事（6/6）](/images/lessons/psychology/38-06.jpg)
 
 ---
 

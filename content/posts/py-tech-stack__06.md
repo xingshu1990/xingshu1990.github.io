@@ -72,7 +72,7 @@ counter[word] = counter.get(word, 0) + 1
 
 ## 三、完整代码（可直接复制运行）
 
-存成 `day06.py`，运行 `python day06.py`。
+存成 `day06.py`，运行 `python day06.py`（脚本见本页底部下载卡片）。
 
 ```python
 # -*- coding: utf-8 -*-

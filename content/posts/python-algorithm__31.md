@@ -14,7 +14,12 @@ lesson: 31
 
 > **本课图解**（点击可放大）
 
-![第31课 · 快速排序](/images/lessons/python-algorithm/31.png)
+![第31课 · 快速排序（1/6）](/images/lessons/python-algorithm/31-01.jpg)
+![第31课 · 快速排序（2/6）](/images/lessons/python-algorithm/31-02.jpg)
+![第31课 · 快速排序（3/6）](/images/lessons/python-algorithm/31-03.jpg)
+![第31课 · 快速排序（4/6）](/images/lessons/python-algorithm/31-04.jpg)
+![第31课 · 快速排序（5/6）](/images/lessons/python-algorithm/31-05.jpg)
+![第31课 · 快速排序（6/6）](/images/lessons/python-algorithm/31-06.jpg)
 
 ---
 
@@ -182,16 +187,15 @@ def quick_sort(items, low=0, high=None, counter=None):
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
-课程代码：`算法/Python/代码/第31课_快速排序.py`，实跑命令：
+课程代码：`第31课_快速排序.py`，实跑命令：
 
 ```bash
-cd 算法/Python/代码
 python 第31课_快速排序.py
 ```
 
-本机实际输出（退出码 0，逐字核对）：
+实际输出（退出码 0，逐字核对）：
 
 ```text
 原始数据 [5, 3, 8, 4, 2]

@@ -14,7 +14,12 @@ lesson: 36
 
 > **本课图解**（点击可放大）
 
-![第 36 课：回溯](/images/lessons/python-algorithm/36.png)
+![第 36 课：回溯（1/6）](/images/lessons/python-algorithm/36-01.jpg)
+![第 36 课：回溯（2/6）](/images/lessons/python-algorithm/36-02.jpg)
+![第 36 课：回溯（3/6）](/images/lessons/python-algorithm/36-03.jpg)
+![第 36 课：回溯（4/6）](/images/lessons/python-algorithm/36-04.jpg)
+![第 36 课：回溯（5/6）](/images/lessons/python-algorithm/36-05.jpg)
+![第 36 课：回溯（6/6）](/images/lessons/python-algorithm/36-06.jpg)
 
 ---
 
@@ -250,9 +255,9 @@ def solve_n_queens(n):
 
 ---
 
-## 十、本机运行结果
+## 十、运行结果
 
-代码：`算法/Python/代码/第36课_回溯.py`，本机 `python` 实跑，退出码 0。以下输出逐字摘自真实运行结果。
+代码：`第36课_回溯.py`，`python` 实跑，退出码 0。以下输出逐字摘自真实运行结果。
 
 **全排列**（3 款饮品）：排出 6 种，实际做选择（试探）15 次：
 
@@ -377,4 +382,4 @@ if index > len(items):        # 错写 > 应为 == ，会越界取 items[index]
 
 ---
 
-> 本课代码：`算法/Python/代码/第36课_回溯.py`（本机 `python` 实跑退出码 0，输出逐字核对）
+> 本课代码：`第36课_回溯.py`（`python` 实跑退出码 0，输出逐字核对）

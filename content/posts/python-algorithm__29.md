@@ -14,7 +14,12 @@ lesson: 29
 
 > **本课图解**（点击可放大）
 
-![第29课 · 选择排序](/images/lessons/python-algorithm/29.png)
+![第29课 · 选择排序（1/6）](/images/lessons/python-algorithm/29-01.jpg)
+![第29课 · 选择排序（2/6）](/images/lessons/python-algorithm/29-02.jpg)
+![第29课 · 选择排序（3/6）](/images/lessons/python-algorithm/29-03.jpg)
+![第29课 · 选择排序（4/6）](/images/lessons/python-algorithm/29-04.jpg)
+![第29课 · 选择排序（5/6）](/images/lessons/python-algorithm/29-05.jpg)
+![第29课 · 选择排序（6/6）](/images/lessons/python-algorithm/29-06.jpg)
 
 ---
 
@@ -141,14 +146,13 @@ def selection_sort(items):
 
 ---
 
-## 七、本机运行结果
+## 七、运行结果
 
-完整代码：`算法/Python/代码/第29课_选择排序.py`
+完整代码：`第29课_选择排序.py`
 
 运行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第29课_选择排序.py
 ```
 

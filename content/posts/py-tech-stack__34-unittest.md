@@ -20,7 +20,12 @@ lesson: 34
 
 > **本课图解**（点击可放大）
 
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测](/images/lessons/py-tech-stack/34-unittest.png)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（1/6）](/images/lessons/py-tech-stack/34-unittest-01.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（2/6）](/images/lessons/py-tech-stack/34-unittest-02.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（3/6）](/images/lessons/py-tech-stack/34-unittest-03.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（4/6）](/images/lessons/py-tech-stack/34-unittest-04.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（5/6）](/images/lessons/py-tech-stack/34-unittest-05.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（6/6）](/images/lessons/py-tech-stack/34-unittest-06.jpg)
 
 ---
 
@@ -86,7 +91,7 @@ lesson: 34
 
 ### 2.2 类属性 vs 实例属性：一个共用，一个各管各
 
-直接看代码和真实输出（`code/day34_class_basics.py`，本机 Python 3.13.14 实跑）：
+直接看代码和真实输出（`day34_class_basics.py`，本机 Python 3.13.14 实跑）：
 
 ```python
 # -*- coding: utf-8 -*-
@@ -958,7 +963,7 @@ Config(host='127.0.0.1', port=0, max_text=50, max_body=4096, service_name='assis
 
 为什么文件夹里放一个 `__init__.py` 就算包？因为 Python 看到它，就知道「这个文件夹可以被 import，里面的模块名要带上包前缀」。`__init__.py` 本身也是模块，导入包时它会**自动先执行一次**——所以它适合当「门面」：把包里常用的东西集中导出，外面的人只记一个入口。
 
-本课的包长这样（`code/assistant34/`）：
+本课的包长这样（`assistant34/`）：
 
 ```text
 code/
@@ -1002,7 +1007,7 @@ code/
 
 第 32 课有 5 个平级脚本。搬进包时，原则是**能不改就不改**——只动「导入」和「输出目录」这两类必须动的地方：
 
-| 旧文件（`code/day32_*.py`） | 新位置（`code/assistant34/*.py`） | 改了什么 | 为什么必须改 |
+| 旧文件（`code/day32_*.py`） | 新位置（`assistant34/*.py`） | 改了什么 | 为什么必须改 |
 |---|---|---|---|
 | `day32_data.py` | `data.py` | 只改文件头说明 | 它不依赖任何模块，原样搬 |
 | `day32_router.py` | `router.py` | `import day32_data as D` → `from . import data as D` | 平级模块名没了，要按包内相对导入找 |
@@ -1121,7 +1126,7 @@ for name in sorted(os.listdir(tests_dir)):
         print("  tests/" + name)
 ```
 
-真实输出（`python day34_inspect.py`，必须在 `code/` 目录下跑）：
+真实输出（`python day34_inspect.py`，必须在解压后的目录下跑）：
 
 ```text
 当前工作目录： C:\Users\Administrator\WorkBuddy AI\spaces\2026_12_07_08-51-40\code
@@ -2841,7 +2846,7 @@ if __name__ == "__main__":
 
 ### 6.8 怎么跑：三条命令 + 真实输出
 
-在 `code/` 目录下：
+在解压后的目录下：
 
 ```text
 ① 全量（简洁）：  python -m unittest discover -s assistant34/tests -t .
@@ -2999,7 +3004,7 @@ OK
 
 ## 八、报错排查：包化、类、unittest 的 10 个真实坑
 
-下面每个坑都真跑了一遍（`code/day34_errors.py`，子进程或 try/except 捕获真实异常）。先看完整代码：
+下面每个坑都真跑了一遍（`day34_errors.py`，子进程或 try/except 捕获真实异常）。先看完整代码：
 
 ```python
 # -*- coding: utf-8 -*-
@@ -3585,12 +3590,11 @@ assistant34/tests/test_service.py 里写：from assistant34.config import Config
 
 ## 十、今日作业（约 30 分钟，4 道题都能自己验证）
 
-在 `code/` 目录下操作。做完后跑 `python _hw34_check.py`，看到「作业复核：15 / 15 项通过」就说明全对。
+在解压后的目录下操作。做完后跑 `python _hw34_check.py`，看到「作业复核：15 / 15 项通过」就说明全对。
 
 ### 作业 1（5 分钟）：跑全套测试，再只跑一个模块
 
 ```text
-cd code
 python -m unittest discover -s assistant34/tests -t .
 python -m unittest assistant34.tests.test_config
 ```
@@ -3791,8 +3795,8 @@ NoSelf().ask("番茄还有货吗？")
 
 ### 图解
 
-- 源文件：`编程/Python/课程/第34课_类与模块化重构_unittest_图解.excalidraw`
-- 预览图：`编程/Python/课程/第34课_类与模块化重构_unittest_图解.png`（及内联进邮件的同名 `.jpg`）
+- 源文件：`第34课_类与模块化重构_unittest_图解.excalidraw`
+- 预览图：`第34课_类与模块化重构_unittest_图解.png`（及内联进邮件的同名 `.jpg`）
 - 视觉论点：**配置外提、类收拢、包分层之后行为一字不改；unittest 把 55 项 print 自检变成 62 个可重复、可挑选、会亮红灯的测试。**
 - 结构：左列「重构前的散装摊子 + 三个痛点」→ 中列「assistant34 包目录树 + 三刀（配置外提 / 类收拢 / 包分层）」→ 右列「unittest 运行输出 + 改坏断言的 FAILED 证据 + 回归 19/19 逐字相同」→ 底部「手算四条」。
 - 图中证据都是本课实跑输出：`Ran 62 tests in 2.291s` / `OK`、`AssertionError: 201 != 200`、`FAILED (failures=1)`、`配置 8765 → 环境 9000 → 命令行 0 ⇒ 0`、`max_text=5：7 字 TOO_LONG 413 / 4 字 ok`。
@@ -3801,19 +3805,19 @@ NoSelf().ask("番茄还有货吗？")
 
 | 路径 | 说明 |
 |---|---|
-| `code/assistant34/__init__.py` | 包门面，v2.0.0，导出 Config / ChatService / handle |
-| `code/assistant34/config.py` | 配置分离：默认值 < `SHOP_*` < 命令行，含校验与来源账本 |
-| `code/assistant34/service.py` | 重构版 ChatService(config, handler) |
-| `code/assistant34/server.py` | 重构版 HTTP 门面 make_server(config) |
-| `code/assistant34/data.py` `router.py` `task.py` `feedback.py` `assistant.py` | 原 `day32_*` 搬入包，改相对导入 |
-| `code/assistant34/tests/__init__.py` + 4 个 `test_*.py` | 62 个测试 / 167 个断言 |
-| `code/day34_class_basics.py` | 类基本功 5 段演示 |
-| `code/day34_config_demo.py` | 三层配置来源表 |
-| `code/day34_inspect.py` | 包与模块的「身份证」 |
-| `code/day34_service_demo.py` | 重构版 ChatService 4 种输入 |
-| `code/day34_unittest_basics.py` | unittest 五种结局演示 |
-| `code/day34_errors.py` | 10 个真实坑 |
-| `code/day34_handcalc.py` | 手算八段 |
+| `assistant34/__init__.py` | 包门面，v2.0.0，导出 Config / ChatService / handle |
+| `assistant34/config.py` | 配置分离：默认值 < `SHOP_*` < 命令行，含校验与来源账本 |
+| `assistant34/service.py` | 重构版 ChatService(config, handler) |
+| `assistant34/server.py` | 重构版 HTTP 门面 make_server(config) |
+| `assistant34/data.py` `router.py` `task.py` `feedback.py` `assistant.py` | 原 `day32_*` 搬入包，改相对导入 |
+| `assistant34/tests/__init__.py` + 4 个 `test_*.py` | 62 个测试 / 167 个断言 |
+| `day34_class_basics.py` | 类基本功 5 段演示 |
+| `day34_config_demo.py` | 三层配置来源表 |
+| `day34_inspect.py` | 包与模块的「身份证」 |
+| `day34_service_demo.py` | 重构版 ChatService 4 种输入 |
+| `day34_unittest_basics.py` | unittest 五种结局演示 |
+| `day34_errors.py` | 10 个真实坑 |
+| `day34_handcalc.py` | 手算八段 |
 | `code/_hw34_check.py` | 作业复核 15 项 |
 | `code/服务日志34.log` `服务访问34.log` | 演示脚本产生的日志（可打开对照格式） |
 

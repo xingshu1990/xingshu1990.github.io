@@ -14,7 +14,12 @@ lesson: 35
 
 > **本课图解**（点击可放大）
 
-![第 35 课 结果偏差：为什么'赢了就是对的，输了就是蠢的'](/images/lessons/psychology/35.png)
+![第 35 课 结果偏差：为什么'赢了就是对的，输了就是蠢的'（1/6）](/images/lessons/psychology/35-01.jpg)
+![第 35 课 结果偏差：为什么'赢了就是对的，输了就是蠢的'（2/6）](/images/lessons/psychology/35-02.jpg)
+![第 35 课 结果偏差：为什么'赢了就是对的，输了就是蠢的'（3/6）](/images/lessons/psychology/35-03.jpg)
+![第 35 课 结果偏差：为什么'赢了就是对的，输了就是蠢的'（4/6）](/images/lessons/psychology/35-04.jpg)
+![第 35 课 结果偏差：为什么'赢了就是对的，输了就是蠢的'（5/6）](/images/lessons/psychology/35-05.jpg)
+![第 35 课 结果偏差：为什么'赢了就是对的，输了就是蠢的'（6/6）](/images/lessons/psychology/35-06.jpg)
 
 ---
 

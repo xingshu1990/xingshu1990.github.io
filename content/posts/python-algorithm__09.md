@@ -174,12 +174,11 @@ total = float(price) * int(count)  # 转类型后算钱（第 02、03 课）
 
 ## 五、Python 完整实现
 
-源码：`算法/Python/代码/第09课_文件操作.py`
+源码：`第09课_文件操作.py`
 
 运行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第09课_文件操作.py
 ```
 
@@ -221,7 +220,7 @@ python 第09课_文件操作.py
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
 环境：Windows 11 / Python 3.13.14，命令 `python 第09课_文件操作.py`，退出码 0。真实输出（逐字核对）：
 
@@ -282,7 +281,7 @@ python 第09课_文件操作.py
 
 ---
 
-## 十、常见错误与解决方法（本机实测）
+## 十、常见错误与解决方法（实测）
 
 **错误 1：读一个不存在的文件**
 
@@ -291,7 +290,7 @@ with open("不存在的文件.txt", "r", encoding="utf-8") as f:
     print(f.read())
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 FileNotFoundError: [Errno 2] No such file or directory: '不存在的文件.txt'
@@ -307,7 +306,7 @@ with open("tmp.txt", "w", encoding="utf-8") as f:
     f.write(123)
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 TypeError: write() argument must be str, not int
@@ -323,7 +322,7 @@ with open("tmp.txt", "r", encoding="utf-8") as f:
     f.write("想写进去")
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 io.UnsupportedOperation: not writable

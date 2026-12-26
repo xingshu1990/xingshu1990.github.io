@@ -14,7 +14,12 @@ lesson: 30
 
 > **本课图解**（点击可放大）
 
-![第30课 · 插入排序](/images/lessons/python-algorithm/30.png)
+![第30课 · 插入排序（1/6）](/images/lessons/python-algorithm/30-01.jpg)
+![第30课 · 插入排序（2/6）](/images/lessons/python-algorithm/30-02.jpg)
+![第30课 · 插入排序（3/6）](/images/lessons/python-algorithm/30-03.jpg)
+![第30课 · 插入排序（4/6）](/images/lessons/python-algorithm/30-04.jpg)
+![第30课 · 插入排序（5/6）](/images/lessons/python-algorithm/30-05.jpg)
+![第30课 · 插入排序（6/6）](/images/lessons/python-algorithm/30-06.jpg)
 
 ---
 
@@ -146,14 +151,13 @@ def insertion_sort(items):
 
 ---
 
-## 七、本机运行结果
+## 七、运行结果
 
-完整代码：`算法/Python/代码/第30课_插入排序.py`
+完整代码：`第30课_插入排序.py`
 
 运行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第30课_插入排序.py
 ```
 

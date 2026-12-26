@@ -3,7 +3,7 @@ title: "第43课｜Git 远程协作入门：把本地仓库连到「云端」—
 url: "/py-tech-stack/43-git/"
 slug: "43-git"
 date: 2026-12-22T00:00:07+08:00
-description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day43_remote.py：看到 main 986a69a v2：增加提及退款数（推送前没有跟踪标记）、git push -u origin…"
+description: "一句话说清本课的「最小可验证闭环」 运行 python day43_remote.py：看到 main 986a69a v2：增加提及退款数（推送前没有跟踪标记）、git push -u origin…"
 categories:
   - Python技术栈
 tags:
@@ -20,13 +20,18 @@ lesson: 43
 
 > **本课图解**（点击可放大）
 
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu](/images/lessons/py-tech-stack/43-git.png)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（1/6）](/images/lessons/py-tech-stack/43-git-01.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（2/6）](/images/lessons/py-tech-stack/43-git-02.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（3/6）](/images/lessons/py-tech-stack/43-git-03.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（4/6）](/images/lessons/py-tech-stack/43-git-04.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（5/6）](/images/lessons/py-tech-stack/43-git-05.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（6/6）](/images/lessons/py-tech-stack/43-git-06.jpg)
 
 ---
 
 ## 一句话说清本课的「最小可验证闭环」
 
-在 `code/` 目录运行 `python day43_remote.py`：看到 `* main 986a69a v2：增加提及退款数`（推送前没有跟踪标记）、`git push -u origin main` 的 `* [new branch]      main -> main`、推送后的 `* main 986a69a [origin/main] v2：增加提及退款数`，最后 `git ls-remote origin` 列出 `986a69a9ddc3175ecaa19ba6da353280419422fd	refs/heads/main`。这四样出来，闭环就通了——你的本地仓库第一次和「远程」建立了双向通道。
+运行 `python day43_remote.py`（脚本见本页底部下载卡片）：看到 `* main 986a69a v2：增加提及退款数`（推送前没有跟踪标记）、`git push -u origin main` 的 `* [new branch]      main -> main`、推送后的 `* main 986a69a [origin/main] v2：增加提及退款数`，最后 `git ls-remote origin` 列出 `986a69a9ddc3175ecaa19ba6da353280419422fd	refs/heads/main`。这四样出来，闭环就通了——你的本地仓库第一次和「远程」建立了双向通道。
 
 上一课（第 42 课）的时间机器只装在自己电脑上：拍快照、看改动、退坏版本、开分支，全是单人操作。本课把机器接到「云端」：<mark class="term-hl">远程仓库</mark>长什么样、`origin` 是什么、`push -u` 的 `-u` 到底记了什么、`fetch` 与 `pull` 差在哪、两个人改同一行为什么会冲突、远程分支怎么删、怎么用 Python 把这些动作包成类。
 
@@ -132,7 +137,7 @@ lesson: 43
 
 ### 新增或改动了什么
 
-新建 `code/day43_common.py`，核心是 7 个[函数](/py-tech-stack/08-def/) + 5 个路径常量：
+新建 `day43_common.py`，核心是 7 个[函数](/py-tech-stack/08-def/) + 5 个路径常量：
 
 | 名字 | 作用 | 关键细节 |
 |---|---|---|
@@ -150,7 +155,7 @@ lesson: 43
 
 ### 验证点
 
-在 `code/` 目录运行：
+运行：
 
 ```text
 python -c "import day43_common as c; c.建本地仓库(); print(c.git(c.本地仓库,'log','--oneline')[1])"
@@ -373,7 +378,7 @@ def 标题(文本):
 
 ### 逐段拆解
 
-1. **`清空目录` 为什么不用 `shutil.rmtree`**：本机环境对「一次删超过 50 个文件」有安全拦截，一个含 4 个仓库的演示目录有两百多个文件，直接 `rmtree` 会被拦下。改成 `os.walk(topdown=False)` 自底向上逐个 `os.remove` / `os.rmdir`，既干净又不触发护栏。这是工程习惯：**删除要限定在你自己的演示目录里，并且逐个文件可控**。
+1. **`清空目录` 为什么不用 `shutil.rmtree`**：运行环境对「一次删超过 50 个文件」有安全拦截，一个含 4 个仓库的演示目录有两百多个文件，直接 `rmtree` 会被拦下。改成 `os.walk(topdown=False)` 自底向上逐个 `os.remove` / `os.rmdir`，既干净又不触发护栏。这是工程习惯：**删除要限定在你自己的演示目录里，并且逐个文件可控**。
 2. **`建本地仓库()` 里为什么先 `init` 再 `配置身份`**：`git config` 必须在已经有 `.git` 的目录里执行，否则报 `fatal: not in a git directory`（本次编写时就先踩了一次，把顺序调过来才对）。
 3. **裸仓库的 `-b main`**：`git init --bare` 默认分支名取决于你的 Git 配置，可能是 `master`。如果远程 HEAD 指向 `master`、你推的是 `main`，克隆时会看到 `warning: remote HEAD refers to nonexistent ref`，克隆出来的目录甚至是空的。显式 `-b main` 把远程默认分支钉死。
 4. **`建克隆仓库` 为什么要 `remote set-url`**：`git clone 远程仓库43.git 克隆仓库43` 时，Git 把 `远程仓库43.git` 这个相对地址原样记进克隆仓库的配置；但克隆仓库在 `code/git远程43/克隆仓库43/` 里，再执行 `git push` 时它会相对「克隆仓库自己」去找 `远程仓库43.git`，路径就错了。改成 `../远程仓库43.git` 才和本地仓库一致。这是「相对路径的基准目录不同」造成的，坑 06 的另一种表现。
@@ -389,7 +394,7 @@ def 标题(文本):
 
 ### 新增或改动了什么
 
-新建 `code/day43_remote.py`，按 9 个小节依次打印：
+新建 `day43_remote.py`，按 9 个小节依次打印：
 
 | 小节 | 命令 | 看什么 |
 |---|---|---|
@@ -403,7 +408,7 @@ def 标题(文本):
 | 8 | 读 `.git/config` | `[remote "origin"]` 与 `[branch "main"]` 两段 |
 | 9 | 列裸仓库目录 | `HEAD、config、description、hooks、info、objects、refs`，没有 `.git` 子目录 |
 
-### 实际输出（本机实跑，`lessons/_out43_remote.txt`）
+### 实际输出（实跑，`lessons/_out43_remote.txt`）
 
 ```text
 
@@ -485,7 +490,7 @@ Everything up-to-date
 
 ### 新增或改动了什么
 
-新建 `code/day43_clone.py`，流程 7 步：
+新建 `day43_clone.py`，流程 7 步：
 
 | 步骤 | 动作 | 预期关键输出 |
 |---|---|---|
@@ -592,7 +597,7 @@ b522569 v1：作品线基础版——留言数与平均字数
 
 ### 新增或改动了什么
 
-新建 `code/day43_fetch.py`，流程 7 步：
+新建 `day43_fetch.py`，流程 7 步：
 
 | 步骤 | 动作 | 预期关键输出 |
 |---|---|---|
@@ -713,7 +718,7 @@ fetch 后 `本地 main： 04714b0`、`origin/main： 7014026`、`状态： ## ma
 
 ### 新增或改动了什么
 
-新建 `code/day43_conflict.py`。关键常量放在文件顶部，方便对照：
+新建 `day43_conflict.py`。关键常量放在文件顶部，方便对照：
 
 ```python
 旧行 = 'print("平均字数：%.2f" % (总字数 / len(留言)))'
@@ -876,7 +881,7 @@ From ../远程仓库43
 
 ### 新增或改动了什么
 
-新建 `code/day43_branch.py`，流程 10 步：
+新建 `day43_branch.py`，流程 10 步：
 
 | 步骤 | 动作 | 预期关键输出 |
 |---|---|---|
@@ -1038,7 +1043,7 @@ prune 后本地分支：
 
 ### 新增或改动了什么
 
-新建 `code/day43_tool.py`，定义 1 个异常类 + 1 个类（6 个方法）+ 1 个日志生成函数：
+新建 `day43_tool.py`，定义 1 个异常类 + 1 个类（6 个方法）+ 1 个日志生成函数：
 
 | 成员 | 作用 | 用到的 git 命令 |
 |---|---|---|
@@ -1197,7 +1202,7 @@ fetch 退出码 0：(无新内容)
 
 ### 新增或改动了什么
 
-新建 `code/day43_handcalc.py`，10 段手算：
+新建 `day43_handcalc.py`，10 段手算：
 
 | 段 | 量什么 | 结果 |
 |---|---|---|
@@ -1319,7 +1324,7 @@ fetch 退出码 0：(无新内容)
 
 ### 新增或改动了什么
 
-新建 `code/day43_errors.py`，在 `code/git报错43/` 下建一个公共裸仓库 `远程.git` 和若干小仓库，每个坑用独立的克隆/仓库，互不干扰：
+新建 `day43_errors.py`，在 `code/git报错43/` 下建一个公共裸仓库 `远程.git` 和若干小仓库，每个坑用独立的克隆/仓库，互不干扰：
 
 | 编号 | 类型 | 场景 | 命令 | 退出码 |
 |---|---|---|---|---|
@@ -1804,11 +1809,11 @@ clone 只复制提交历史、分支与对象，不复制源仓库的本地 .git
 
 图解文件（与课程 Markdown 同目录）：
 
-- `编程/Python/课程/第43课_Git远程协作入门_图解.excalidraw`
-- `编程/Python/课程/第43课_Git远程协作入门_图解.png`
-- `编程/Python/课程/第43课_Git远程协作入门_图解.jpg`
+- `第43课_Git远程协作入门_图解.excalidraw`
+- `第43课_Git远程协作入门_图解.png`
+- `第43课_Git远程协作入门_图解.jpg`
 
-图里画了 6 块：标题与论点、① 四个角色与三种动作、② remote / push -u 的最小闭环、③ clone 与 fetch/pull 的差别、④ 非快进 → 冲突 → 合并提交、⑤ 远程分支的一生 + 手算 + 13 坑 + 自检。每块都是 1200px 宽卡片竖排，文字保持源字号，代码/输出都是本机实测证据。
+图里画了 6 块：标题与论点、① 四个角色与三种动作、② remote / push -u 的最小闭环、③ clone 与 fetch/pull 的差别、④ 非快进 → 冲突 → 合并提交、⑤ 远程分支的一生 + 手算 + 13 坑 + 自检。每块都是 1200px 宽卡片竖排，文字保持源字号，代码/输出都是实测证据。
 
 ## 本课文件清单（`code/` 目录）
 

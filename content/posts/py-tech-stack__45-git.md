@@ -3,7 +3,7 @@ title: "第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase
 url: "/py-tech-stack/45-git/"
 slug: "45-git"
 date: 2026-12-23T00:00:04+08:00
-description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day45_mini.py：看到「Fork 完成，origin=../fork.git、upstream=../up.git，三处同源 34c4…"
+description: "一句话说清本课的「最小可验证闭环」 运行 python day45_mini.py：看到「Fork 完成，origin=../fork.git、upstream=../up.git，三处同源 34c4…"
 categories:
   - Python技术栈
 tags:
@@ -20,13 +20,18 @@ lesson: 45
 
 > **本课图解**（点击可放大）
 
-![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 ](/images/lessons/py-tech-stack/45-git.png)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （1/6）](/images/lessons/py-tech-stack/45-git-01.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （2/6）](/images/lessons/py-tech-stack/45-git-02.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （3/6）](/images/lessons/py-tech-stack/45-git-03.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （4/6）](/images/lessons/py-tech-stack/45-git-04.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （5/6）](/images/lessons/py-tech-stack/45-git-05.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （6/6）](/images/lessons/py-tech-stack/45-git-06.jpg)
 
 ---
 
 ## 一句话说清本课的「最小可验证闭环」
 
-在 `code/` 目录运行 `python day45_mini.py`：看到「Fork 完成，origin=../fork.git、upstream=../up.git，三处同源 `34c4067`」→「上游推进 1 个提交，`git fetch upstream` 后 `git rev-list --count main..upstream/main` = 1，而 `git status -sb` 只显示「## main...origin/main」不提示落后」→「`git merge --ff-only upstream/main` + `git push origin main` 三处一致」→「`feature/迷你` 推 `refs/pull/1/head`、维护者合并成 `59427cc`（两父）」→「本地 pre-commit 钩子拦下带 `print(` 的提交（退出码 1）、删掉后放行（退出码 0）」→「再次同步，三处一致 `59427cc`」。这条链跑通，本课闭环就通了。
+运行 `python day45_mini.py`（脚本见本页底部下载卡片）：看到「Fork 完成，origin=../fork.git、upstream=../up.git，三处同源 `34c4067`」→「上游推进 1 个提交，`git fetch upstream` 后 `git rev-list --count main..upstream/main` = 1，而 `git status -sb` 只显示「## main...origin/main」不提示落后」→「`git merge --ff-only upstream/main` + `git push origin main` 三处一致」→「`feature/迷你` 推 `refs/pull/1/head`、维护者合并成 `59427cc`（两父）」→「本地 pre-commit 钩子拦下带 `print(` 的提交（退出码 1）、删掉后放行（退出码 0）」→「再次同步，三处一致 `59427cc`」。这条链跑通，本课闭环就通了。
 
 上一课（第 44 课）我们给上游的 `main` 装了一扇门：`pre-receive` 钩子 + PR 四道闸门 + 附注标签发布。但有个前提没解决——**你根本没权限往上游推代码**。真实开源项目里，绝大多数贡献者都不是维护者，不能直推总仓库。那怎么给项目贡献代码？答案就是本课的三件事：
 
@@ -3048,10 +3053,10 @@ rebase 改写了提交父与指纹，fork 上的 `origin/main` 不再是本地�
 
 | 类型 | 文件 |
 |---|---|
-| 课程 | `编程/Python/课程/第45课_Git协作进阶②.md` |
-| 图解 | `编程/Python/课程/第45课_Git协作进阶②_图解.excalidraw` / `.png` / `.jpg` |
-| 核心代码 | `code/day45_common.py`、`day45_fork.py`、`day45_rebase_i.py`、`day45_hooks.py`、`day45_tool.py` |
-| 手算/坑/自检/作业/报告/闭环 | `code/day45_handcalc.py`、`day45_errors.py`、`day45_check.py`、`day45_hw.py`、`_hw45_check.py`、`day45_report.py`、`day45_mini.py` |
+| 课程 | `第45课_Git协作进阶②.md` |
+| 图解 | `第45课_Git协作进阶②_图解.excalidraw` / `.png` / `.jpg` |
+| 核心代码 | `day45_common.py`、`day45_fork.py`、`day45_rebase_i.py`、`day45_hooks.py`、`day45_tool.py` |
+| 手算/坑/自检/作业/报告/闭环 | `day45_handcalc.py`、`day45_errors.py`、`day45_check.py`、`day45_hw.py`、`_hw45_check.py`、`day45_report.py`、`day45_mini.py` |
 | 证据 JSON | `code/Fork流程45.json`、`整理45.json`、`钩子45.json`、`协作清单45.json`、`手算45.json`、`报错45.json`、`自检45.json`、`作业结果45.json`、`作业复核45.json`、`最小闭环45.json` |
 | 证据文档 | `code/协作日志45.md`、`作业日志45.md`、`报告45.md` |
 | 演示目录 | `code/git协作45/`（upstream45.git / fork45.git / maintainer45 / my45）、`code/git最小闭环45/`、`code/git作业45/` |

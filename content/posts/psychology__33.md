@@ -14,7 +14,11 @@ lesson: 33
 
 > **本课图解**（点击可放大）
 
-![心理学第33课 ｜ 风险感知：为什么你怕飞机，却不怕开车](/images/lessons/psychology/33.png)
+![心理学第33课 ｜ 风险感知：为什么你怕飞机，却不怕开车（1/5）](/images/lessons/psychology/33-01.jpg)
+![心理学第33课 ｜ 风险感知：为什么你怕飞机，却不怕开车（2/5）](/images/lessons/psychology/33-02.jpg)
+![心理学第33课 ｜ 风险感知：为什么你怕飞机，却不怕开车（3/5）](/images/lessons/psychology/33-03.jpg)
+![心理学第33课 ｜ 风险感知：为什么你怕飞机，却不怕开车（4/5）](/images/lessons/psychology/33-04.jpg)
+![心理学第33课 ｜ 风险感知：为什么你怕飞机，却不怕开车（5/5）](/images/lessons/psychology/33-05.jpg)
 
 ---
 

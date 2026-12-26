@@ -19,7 +19,12 @@ lesson: 35
 
 > **本课图解**（点击可放大）
 
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'](/images/lessons/py-tech-stack/35-web.png)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（1/6）](/images/lessons/py-tech-stack/35-web-01.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（2/6）](/images/lessons/py-tech-stack/35-web-02.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（3/6）](/images/lessons/py-tech-stack/35-web-03.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（4/6）](/images/lessons/py-tech-stack/35-web-04.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（5/6）](/images/lessons/py-tech-stack/35-web-05.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（6/6）](/images/lessons/py-tech-stack/35-web-06.jpg)
 
 ---
 
@@ -59,7 +64,7 @@ lesson: 35
 - **试吃台**：客人不用进后厨，在门口舀一勺就能尝——对应**命令行入口** `python -m assistant34 --ask "番茄还有货吗？"`；
 - **质检报告**：每批货出厂前抽检，坏一箱就亮红灯——对应 **69 个 [unittest](/py-tech-stack/34-unittest/) 测试**，其中 7 个专门检查"标签、说明书、配料表有没有写错"。
 
-上一课我们的 `assistant34` 就像"微信上喊一声能送"的私房菜：在 `code/` 目录里跑得挺好，但一离开这个目录就迷路（后文会实测到真实的报错）。本课就是把它送进便利店。
+上一课我们的 `assistant34` 就像"微信上喊一声能送"的私房菜：在解压后的目录里跑得挺好，但一离开这个目录就迷路（后文会实测到真实的报错）。本课就是把它送进便利店。
 
 ---
 
@@ -104,7 +109,7 @@ lesson: 35
 ### 3.1 `code/pyproject.toml` —— 项目的身份证 + 安装说明书
 
 > 为什么放在 `code/` 而不是 `assistant34/` 里面？因为 `pyproject.toml` 要放在**项目根目录**——"包的上一级"。
-> 我们的包是 `code/assistant34/`，所以项目根就是 `code/`。pip 认的就是"当前目录有没有 pyproject.toml"。
+> 我们的包是 `assistant34/`，所以项目根就是 `code/`。pip 认的就是"当前目录有没有 pyproject.toml"。
 
 ```toml
 # ============================================================
@@ -268,7 +273,7 @@ shop-assistant --version
 # assistant34 2.1.0
 ```
 
-> `-e` 是 editable（可编辑）的意思：site-packages 里只放一个「指针」，指向 `code/assistant34`。
+> `-e` 是 editable（可编辑）的意思：site-packages 里只放一个「指针」，指向 `assistant34`。
 > 不加 `-e` 的 `pip install .` 会把代码复制一份到 site-packages，之后改源码不会生效。
 
 **交付形态说明（重要）**：v2.1.0 目前只支持**可编辑安装（`-e`）**，也就是「本机开发 / 本机部署」。
@@ -284,7 +289,7 @@ shop-assistant --version
 
 ### 4. 快速开始
 
-在 `code/` 目录下执行：
+在解压后的目录下执行：
 
 ```bash
 # ① 跑全部单元测试（69 个）
@@ -531,7 +536,7 @@ $ python -m assistant34 乱写
 
 ## 四、实战案例②：本地安装实测（`pip install -e .`）
 
-三件套写完不算完，**必须真装一遍**。在 `code/` 目录下执行：
+三件套写完不算完，**必须真装一遍**。在解压后的目录下执行：
 
 ```bash
 python -m pip install -e .
@@ -573,7 +578,7 @@ Successfully installed shop-assistant-2.1.0
 | `WARNING: The script shop-assistant.exe is installed in '...\Scripts' which is not on PATH` | **真实警告**：`Scripts` 目录不在 PATH 里，直接敲 `shop-assistant` 会"找不到命令"；要么加 PATH，要么用完整路径，要么用 `python -m assistant34` |
 | `Successfully installed shop-assistant-2.1.0` | 装好了：发行名 `shop-assistant`，版本 `2.1.0` |
 
-> **这条 WARNING 不是失败，是环境提示。** 本机实测：`shop-assistant --version` 直接敲会 `command not found`；用完整路径 `...\Python\versions\3.13.12\Scripts\shop-assistant.exe --version` 能输出 `assistant34 2.1.0`。**这也是 README 把 `python -m assistant34` 写成主推用法的原因**——它不依赖 PATH。
+> **这条 WARNING 不是失败，是环境提示。** 实测：`shop-assistant --version` 直接敲会 `command not found`；用完整路径 `...\Python\versions\3.13.12\Scripts\shop-assistant.exe --version` 能输出 `assistant34 2.1.0`。**这也是 README 把 `python -m assistant34` 写成主推用法的原因**——它不依赖 PATH。
 
 ### 4.2 `pip show` 看装成了什么
 
@@ -1061,7 +1066,7 @@ if __name__ == "__main__":
 
 **逐行小拆解：**
 
-- `ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))`：从 `code/assistant34/tests/test_delivery.py` 往上退三级 → `code/`。**测试不能假设当前工作目录**，否则从别的目录跑就找不到 `pyproject.toml`。
+- `ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))`：从 `assistant34/tests/test_delivery.py` 往上退三级 → `code/`。**测试不能假设当前工作目录**，否则从别的目录跑就找不到 `pyproject.toml`。
 - `with open(PYPROJECT, "rb") as f: tomllib.load(f)`：`tomllib` 是标准库（3.11+），**只收二进制模式**打开的 TOML 文件。
 - `import_module(mod_name)` + `getattr(mod, func_name)`：按 entry point 字符串动态导入——`"assistant34.__main__:main".split(":")` 得到模块名和函数名。
 - `subprocess.run([sys.executable, "-m", "assistant34", "--version"], cwd=ROOT, ...)`：用**当前解释器**起子进程，`cwd=ROOT` 保证找得到包；`sys.executable` 比写死 `"python"` 稳（venv 里也指向对的解释器）。
@@ -1125,7 +1130,7 @@ $ python -m unittest assistant34.tests.test_delivery -v
 
 **所以问题不是"框架好不好"，而是"你愿不愿意用 23 个第三方依赖，换掉这几百行杂活"。** 下面把两种<mark class="term-hl">框架</mark>各写一遍，再用同一批请求实测。
 
-### 6.2 Flask 门面：`code/day35_flask_app.py`
+### 6.2 Flask 门面：`day35_flask_app.py`
 
 Flask 是 WSGI 框架（同步、一个请求一个线程/进程处理），风格是"装饰器注册路由 + 全局 `request` 对象"。
 
@@ -1232,7 +1237,7 @@ if __name__ == "__main__":
 8. `status = result.pop("http_status", 200 if result["ok"] else 400)`：把服务层返回里的 `http_status` 摘出来当 HTTP 状态码（`pop` 顺便把它从响应体里删掉，因为契约里没有这个字段）。
 9. `@app.errorhandler(404 / 405 / 413 / 500)`：把框架自己的错误页全部翻译成 `{ok:false, code, error}`。**不做这一步，三个门面的错误格式就对不上。**
 
-### 6.3 FastAPI 门面：`code/day35_fastapi_app.py`
+### 6.3 FastAPI 门面：`day35_fastapi_app.py`
 
 FastAPI 是 ASGI 框架（异步），风格是"类型注解 + Pydantic 模型"：请求体声明成一个类，框架自动校验、自动生成 `/docs` 文档。
 
@@ -1358,7 +1363,7 @@ if __name__ == "__main__":
 8. `create_raw_app(...)`：**对照组**——同样逻辑但不注册任何异常处理器，专门用来展示"框架默认长什么样"。
 9. `uvicorn.run(create_app(), host=..., port=..., log_level="warning")`：ASGI 服务器 uvicorn 负责跑 FastAPI 应用；`fastapi` 本身只是"应用框架"，没有服务器跑不起来（坑 9 相关：主环境里两者都没装）。
 
-### 6.4 对照实验脚本：`code/day35_compare.py`
+### 6.4 对照实验脚本：`day35_compare.py`
 
 ```python
 # -*- coding: utf-8 -*-
@@ -1879,7 +1884,7 @@ if __name__ == "__main__":
 
 ## 八、手算：交付里的每个数字都自己算一遍
 
-> 学员数学偏弱，这一节把每个算式摊开写。脚本 `code/day35_handcalc.py` 的实跑输出附在最后，你可以对照着看。
+> 学员数学偏弱，这一节把每个算式摊开写。脚本 `day35_handcalc.py` 的实跑输出附在最后，你可以对照着看。
 
 ### 8.1 语义化版本：`2.1.0` 三个数字各管什么
 
@@ -2520,7 +2525,7 @@ print("=" * 74)
 
 ## 十、自检与作业复核
 
-### 10.1 自检脚本 `code/day35_check.py`（46 项）
+### 10.1 自检脚本 `day35_check.py`（46 项）
 
 ```python
 # -*- coding: utf-8 -*-
@@ -2898,7 +2903,7 @@ if FAIL:
 
 ## 十一、今日作业（5 项，每项都给了实测答案）
 
-> 全部在 `code/` 目录下执行。做完后跑 `python _hw35_check.py`，看到「作业复核：21 / 21 项通过」即完成。
+> 全部在解压后的目录下执行。做完后跑 `python _hw35_check.py`，看到「作业复核：21 / 21 项通过」即完成。
 
 ### 作业 1：跑一遍 69 个测试、看版本、问一句
 
@@ -2970,7 +2975,7 @@ python -c "import shop_assistant"
 
 ### 第 1 题（概念）发行名和导入名分别是什么？为什么可以不一样？
 
-**答案：** 发行名（pip 用）是 `shop-assistant`，导入名（import 用）是 `assistant34`。两者由不同系统读取：pip 读 `pyproject.toml` 的 `[project].name`，Python 读的是 `code/assistant34/` 这个文件夹名。发行名允许连字符（方便人读），导入名必须是合法标识符（不能带连字符），所以常常不同。写错的表现：`import shop_assistant` → `ModuleNotFoundError`。
+**答案：** 发行名（pip 用）是 `shop-assistant`，导入名（import 用）是 `assistant34`。两者由不同系统读取：pip 读 `pyproject.toml` 的 `[project].name`，Python 读的是 `assistant34/` 这个文件夹名。发行名允许连字符（方便人读），导入名必须是合法标识符（不能带连字符），所以常常不同。写错的表现：`import shop_assistant` → `ModuleNotFoundError`。
 
 ### 第 2 题（填空）`pyproject.toml` 的三大块分别负责什么？
 
@@ -2994,7 +2999,7 @@ python -c "import shop_assistant"
 
 ### 第 7 题（报错排查）安装成功、测试也全绿，但同事在他的电脑上 `cd C:\` 后 `import assistant34` 报 `ModuleNotFoundError: No module named 'day30_data'`，可能是什么原因？
 
-**答案：** 两种最常见：① 他装的是**非可编辑安装** `pip install .`（源码被复制到 site-packages，脱离了 `code/` 下的 10 个老模块，坑 11 实测）；② 他的 `code/assistant34/__init__.py` 里没有本课的 `sys.path` 桥接，或者装完没在这个环境里装过。排查顺序：`pip show shop-assistant` 看有没有 `Editable project location:`；没有就 `pip uninstall shop-assistant` 再 `pip install -e .`（在 `code/` 下）。
+**答案：** 两种最常见：① 他装的是**非可编辑安装** `pip install .`（源码被复制到 site-packages，脱离了 `code/` 下的 10 个老模块，坑 11 实测）；② 他的 `assistant34/__init__.py` 里没有本课的 `sys.path` 桥接，或者装完没在这个环境里装过。排查顺序：`pip show shop-assistant` 看有没有 `Editable project location:`；没有就 `pip uninstall shop-assistant` 再 `pip install -e .`（在 `code/` 下）。
 
 ### 第 8 题（报错排查 + 设计）用 FastAPI 门面时，前端说"按 README 读 `code` 字段，结果 `text=123` 那条返回 422，`code` 是 undefined"，怎么定位和修？
 
@@ -3009,7 +3014,7 @@ python -c "import shop_assistant"
 | 问题 | 答案 |
 |---|---|
 | 交付三件套是什么 | `pyproject.toml`（身份证+安装说明书）、`requirements.txt`（配料表）、`README.md`（说明书） |
-| 怎么装 | `cd code` → `python -m pip install -e .`（本机实测 `Successfully installed shop-assistant-2.1.0`） |
+| 怎么装 | `cd code` → `python -m pip install -e .`（实测 `Successfully installed shop-assistant-2.1.0`） |
 | 命令行怎么用 | `python -m assistant34 --version` / `--ask "..."`；装好后也可 `shop-assistant --version` |
 | 为什么测试是 69 个 | 62（第 34 课）+ 7（`test_delivery.py`） |
 | 版本号为什么是 2.1.0 | 加功能、向后兼容 → 次版本 +1（`2.0.0 → 2.1.0`） |
@@ -3039,7 +3044,7 @@ distribution 发行名 / package 导入包 / metadata 元数据 / build-system �
 | Flask 响应里 `\u756a\u8304` | `ensure_ascii` 默认 True | `app.json.ensure_ascii = False` |
 | FastAPI `422` + `{"detail":[...]}` | Pydantic 校验默认错误格式 | 注册 `RequestValidationError` 处理器翻译成 400 契约 |
 
-### 13.4 本课文件清单（`code/`，全部本机实跑）
+### 13.4 本课文件清单（`code/`，全部实跑）
 
 | 文件 | 行数 | 字节 | 作用 |
 |---|---|---|---|

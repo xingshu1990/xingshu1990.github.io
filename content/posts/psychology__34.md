@@ -14,7 +14,9 @@ lesson: 34
 
 > **本课图解**（点击可放大）
 
-![心理学第34课 ｜ 代表性启发：为什么'看着像'，你就当它是真的](/images/lessons/psychology/34.png)
+![心理学第34课 ｜ 代表性启发：为什么'看着像'，你就当它是真的（1/3）](/images/lessons/psychology/34-01.jpg)
+![心理学第34课 ｜ 代表性启发：为什么'看着像'，你就当它是真的（2/3）](/images/lessons/psychology/34-02.jpg)
+![心理学第34课 ｜ 代表性启发：为什么'看着像'，你就当它是真的（3/3）](/images/lessons/psychology/34-03.jpg)
 
 ---
 

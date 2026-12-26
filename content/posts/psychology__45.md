@@ -15,7 +15,11 @@ lesson: 45
 
 > **本课图解**（点击可放大）
 
-![第 45 课 ｜ 回归均值：为什么'表扬之后变差、批评之后变好'——极端之后往回](/images/lessons/psychology/45.png)
+![第 45 课 ｜ 回归均值：为什么'表扬之后变差、批评之后变好'——极端之后往回（1/5）](/images/lessons/psychology/45-01.jpg)
+![第 45 课 ｜ 回归均值：为什么'表扬之后变差、批评之后变好'——极端之后往回（2/5）](/images/lessons/psychology/45-02.jpg)
+![第 45 课 ｜ 回归均值：为什么'表扬之后变差、批评之后变好'——极端之后往回（3/5）](/images/lessons/psychology/45-03.jpg)
+![第 45 课 ｜ 回归均值：为什么'表扬之后变差、批评之后变好'——极端之后往回（4/5）](/images/lessons/psychology/45-04.jpg)
+![第 45 课 ｜ 回归均值：为什么'表扬之后变差、批评之后变好'——极端之后往回（5/5）](/images/lessons/psychology/45-05.jpg)
 
 ---
 

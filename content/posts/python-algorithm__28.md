@@ -14,7 +14,12 @@ lesson: 28
 
 > **本课图解**（点击可放大）
 
-![第 28 课 · 冒泡排序](/images/lessons/python-algorithm/28.png)
+![第 28 课 · 冒泡排序（1/6）](/images/lessons/python-algorithm/28-01.jpg)
+![第 28 课 · 冒泡排序（2/6）](/images/lessons/python-algorithm/28-02.jpg)
+![第 28 课 · 冒泡排序（3/6）](/images/lessons/python-algorithm/28-03.jpg)
+![第 28 课 · 冒泡排序（4/6）](/images/lessons/python-algorithm/28-04.jpg)
+![第 28 课 · 冒泡排序（5/6）](/images/lessons/python-algorithm/28-05.jpg)
+![第 28 课 · 冒泡排序（6/6）](/images/lessons/python-algorithm/28-06.jpg)
 
 ---
 
@@ -139,7 +144,7 @@ items[j], items[j + 1] = items[j + 1], items[j]
 
 ## 五、Python 完整实现
 
-完整代码见 `算法/Python/代码/第28课_冒泡排序.py`，共 6 段，此处给出核心函数：
+完整代码见 `第28课_冒泡排序.py`，共 6 段，此处给出核心函数：
 
 ```python
 def bubble_sort(items):
@@ -231,14 +236,13 @@ def binary_search_by_price(sorted_menu, target):
 **理论 vs 实测**（第 15 课讲过，这里再看一次）：
 
 - 理论上冒泡 O(n²)、内置 `sorted` 底层是 Timsort（O(n log n) 量级），差距会随 n 变大拉开。
-- 本机实测：逆序 200 个数各跑 10 次，冒泡约 0.02 秒、sorted 约 0.00003 秒。这个数字只是一次实测、会波动，只看量级差距，不要当精确结论。
+- 实测：逆序 200 个数各跑 10 次，冒泡约 0.02 秒、sorted 约 0.00003 秒。这个数字只是一次实测、会波动，只看量级差距，不要当精确结论。
 
-## 八、本机运行结果
+## 八、运行结果
 
 执行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第28课_冒泡排序.py
 ```
 
@@ -405,6 +409,6 @@ def broken(a):
 
 ## 附：本课图解视觉论点
 
-图解文件：`算法/Python/课程/第28课_冒泡排序_图解.excalidraw`（源文件）与同名 `.png`（预览）。
+图解文件：`第28课_冒泡排序_图解.excalidraw`（源文件）与同名 `.png`（预览）。
 
 视觉论点：**冒泡排序每轮把未排序区最大值冒到最右——靠相邻两两交换一格格挪过去；n 个数走 n-1 轮；提前收工标志让已序数据 1 轮就停，但比较次数仍固定 n(n-1)/2**。图解含逐轮网格（绿色格子=已排好尾部）、标准版 vs 优化版次数对照、三处易错点、核心代码片段，以及真实运行输出证据块。

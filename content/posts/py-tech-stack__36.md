@@ -19,7 +19,12 @@ lesson: 36
 
 > **本课图解**（点击可放大）
 
-![第36课｜把项目打成可独立分发的包：工程化收官](/images/lessons/py-tech-stack/36.png)
+![第36课｜把项目打成可独立分发的包：工程化收官（1/6）](/images/lessons/py-tech-stack/36-01.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（2/6）](/images/lessons/py-tech-stack/36-02.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（3/6）](/images/lessons/py-tech-stack/36-03.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（4/6）](/images/lessons/py-tech-stack/36-04.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（5/6）](/images/lessons/py-tech-stack/36-05.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（6/6）](/images/lessons/py-tech-stack/36-06.jpg)
 
 ---
 
@@ -172,7 +177,7 @@ ModuleNotFoundError: No module named 'day30_data'
 
 **这一步解决什么问题**：进度里写着「把 10 个老模块搬进包」，但那是人眼数的直接依赖。直接依赖 10 个（运行时）＋ 1 个测试用的 `day32_assistant` ＝ 11 个；而每个老模块又 import 别的老模块（`day20_data` 要 `day17_data` / `day17_tfidf` / `day19_data`，`day30_data` 要 `day29_dialog`，`day29_dialog` 要 `day28_qa` 和 `day24_data`……）。**搬家要搬的是闭包，不是直接朋友。**
 
-**新增或改动什么**：新增 `code/day36_scan_closure.py`。核心思路三步：
+**新增或改动什么**：新增 `day36_scan_closure.py`。核心思路三步：
 
 1. 用标准库 `ast` 把包内每个 `.py` 的 `import` 语句解析出来（不用正则硬猜，`ast` 能分清 `import x`、`from x import y`、`from . import z`）；
 2. 绝对导入里，只要顶层名字在 `code/` 下有同名 `.py`（如 `day30_data.py`），就算一个「包外本地依赖」；
@@ -180,7 +185,7 @@ ModuleNotFoundError: No module named 'day30_data'
 
 脚本还顺手扫出「运行时读取的数据文件」：老模块里两种写法——`path or os.path.join(HERE, "停用词.txt")` 和 `NOTE_DIR / CORPUS = os.path.join(HERE, "xxx")`——把它们跟其他「`__main__` 演示写输出」的 `HERE` 拼接区分开。
 
-### 完整代码：`code/day36_scan_closure.py`
+### 完整代码：`day36_scan_closure.py`
 
 ```python
 # -*- coding: utf-8 -*-
@@ -410,7 +415,7 @@ if __name__ == "__main__":
 
 ### 搬家前运行（真实输出）
 
-命令：`python day36_scan_closure.py`（输出同时存到 `lessons/_out36_scan_before.txt`）
+命令：`python day36_scan_closure.py`
 
 ```text
 一、包内源码（assistant34/ 下所有 .py，共 16 个）
@@ -513,7 +518,7 @@ if __name__ == "__main__":
 
 **这一步解决什么问题**：27 个模块躺在 `code/` 顶层，装进 wheel 后没人能 `import day30_data`。要把它们变成包的一部分，必须同时做两件事：**搬位置**（放进 `assistant34/legacy/`）和**改称呼**（文件里的 `import day30_data` 改成 `from . import day30_data`）。
 
-**新增或改动什么**：新增 `code/day36_migrate.py`。它不手工复制，而是调 `day36_scan_closure.compute_closure()` 拿到同一份闭包清单，然后：
+**新增或改动什么**：新增 `day36_migrate.py`。它不手工复制，而是调 `day36_scan_closure.compute_closure()` 拿到同一份闭包清单，然后：
 
 - 复制 27 个 `.py` 到 `assistant34/legacy/`；
 - 两条正则改写导入（保留缩进、`as` 别名、行尾注释）：
@@ -523,9 +528,9 @@ if __name__ == "__main__":
 - 写 `assistant34/legacy/__init__.py`，只列 `LEGACY_MODULES` 清单、**不预加载**（谁用谁 import，避免一 `import assistant34` 就把 27 个模块全拉进来）；
 - 把 4 项数据复制到 `assistant34/assets/`。
 
-注意：原始顶层文件 `code/day16_clean.py` 等**一个都不删**——它们是前 16 课的文物，别的作业复核脚本还在用。搬进 `legacy/` 的是副本。
+注意：原始顶层文件 `day16_clean.py` 等**一个都不删**——它们是前 16 课的文物，别的作业复核脚本还在用。搬进 `legacy/` 的是副本。
 
-### 完整代码：`code/day36_migrate.py`
+### 完整代码：`day36_migrate.py`
 
 ```python
 # -*- coding: utf-8 -*-
@@ -694,7 +699,7 @@ if __name__ == "__main__":
 
 ### 运行搬家脚本（真实输出）
 
-命令：`python day36_migrate.py`（输出存到 `lessons/_out36_migrate.txt`）
+命令：`python day36_migrate.py`
 
 ```text
 一、闭包扫描：要搬 27 个模块
@@ -771,7 +776,7 @@ if __name__ == "__main__":
 
 包里已经有一个 `assistant34/data.py`（19 条消息 + 6 堆主题名）。如果数据目录叫 `assistant34/data/` 并且带 `__init__.py`，那么 `from . import data as D` 会拿到**目录包**而不是 `data.py`——Python 的导入优先级里「普通包（目录带 `__init__.py`）」排在「同名 `.py` 文件」前面。这不是理论：`day36_errors.py` 坑 3 用 6 行临时包复现了，`import pkg.data` 拿到的是 `pkg/data/__init__.py`。所以数据目录叫 `assets/`（资产），避开一切同名冲突。
 
-### 完整代码：`code/assistant34/resources.py`
+### 完整代码：`assistant34/resources.py`
 
 ```python
 # -*- coding: utf-8 -*-
@@ -815,7 +820,7 @@ def asset_path(*parts):
 |---|---|---|---|
 | `os.path.join(HERE, "停用词.txt")` | 指 `code/停用词.txt`（现在已不在这） | 指 `site-packages/assistant34/停用词.txt`（也不在，数据在 `assets/`） | 数据搬家后失效 |
 | `os.path.dirname(os.path.dirname(__file__))` 拼「项目根」 | 指 `code/标注留言.csv` ✓ | 指 `site-packages/标注留言.csv` ✗ | 把「源码目录结构」写死了 |
-| `importlib.resources.files("assistant34") / "assets" / "停用词.txt"` | 指 `code/assistant34/assets/停用词.txt` ✓ | 指 `site-packages/assistant34/assets/停用词.txt` ✓ | **只认包自己，装到哪都对** |
+| `importlib.resources.files("assistant34") / "assets" / "停用词.txt"` | 指 `assistant34/assets/停用词.txt` ✓ | 指 `site-packages/assistant34/assets/停用词.txt` ✓ | **只认包自己，装到哪都对** |
 
 **验证点**：在源码树里跑
 
@@ -845,7 +850,7 @@ print(len(day16_clean.STOPWORDS))
 
 版本号为什么是 `2.2.0` 而不是 `3.0.0`：语义化版本里，「次版本号 +1」表示**向后兼容地新增功能**（本课新增「可独立安装」，`handle` / `Config` / `ChatService` / HTTP 契约一个没改）；只有删接口、改契约这种破坏性变更才动主版本号。`test_delivery.py` 里 `self.assertEqual(assistant34.__version__, "2.2.0")` 和 `pyproject.toml` 的 `version = "2.2.0"` 必须一致，有测试守着。
 
-### 完整代码：`code/assistant34/__init__.py`（改后）
+### 完整代码：`assistant34/__init__.py`（改后）
 
 ```python
 # -*- coding: utf-8 -*-
@@ -931,7 +936,7 @@ python -c "import assistant34; print(assistant34.__version__); print(assistant34
 
 改完后 `test_config.py` 的 3 条 `endswith("服务日志34.log") / endswith("服务访问34.log") / endswith("day33_page.html")` 断言**不用改**也照样通过——因为文件名没变，只是目录换了地方。这就是「测试断言的是意图（文件名），不是实现细节（目录）」的好处。
 
-### 完整代码：`code/assistant34/config.py`（改后）
+### 完整代码：`assistant34/config.py`（改后）
 
 ```python
 # -*- coding: utf-8 -*-
@@ -1206,7 +1211,7 @@ packages = ["assistant34", "assistant34.legacy", "assistant34.tests"]
 
 TOML 里的键 `"assistant34"` 要加引号：不加引号 `assistant34 = [...]` 也能解析，但带点的包名（如 `assistant34.legacy`）不加引号会被 TOML 当成嵌套表；统一加引号最稳。
 
-### 完整代码：`code/assistant34/tests/test_packaging.py`（新增 6 个测试）
+### 完整代码：`assistant34/tests/test_packaging.py`（新增 6 个测试）
 
 ```python
 # -*- coding: utf-8 -*-
@@ -1359,7 +1364,7 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ```
 
-### 完整代码：`code/assistant34/tests/test_delivery.py`（升级为双环境）
+### 完整代码：`assistant34/tests/test_delivery.py`（升级为双环境）
 
 ```python
 # -*- coding: utf-8 -*-
@@ -1511,7 +1516,7 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 ```
 
-### 完整代码：`code/assistant34/tests/test_regression.py`（改一行导入 + 版本）
+### 完整代码：`assistant34/tests/test_regression.py`（改一行导入 + 版本）
 
 ```python
 # -*- coding: utf-8 -*-
@@ -1653,7 +1658,7 @@ python -m unittest assistant34.tests.test_packaging -v
 
 **新增或改动什么**：不改代码，只跑测试并记录数字。
 
-命令：`python -m unittest discover -s assistant34/tests -t .`（输出存到 `lessons/_out36_tests.txt`）
+命令：`python -m unittest discover -s assistant34/tests -t .`
 
 ```text
 $ python -m unittest discover -s assistant34/tests -t .
@@ -1692,7 +1697,7 @@ test_packaging    6 个
 
 **这一步解决什么问题**：源码树全绿只能证明「在自家能跑」。真正要证明的是：**把包复制到别人的 `site-packages`，脱离 `code/`，它照样能 import、能回答、能跑 75 个测试、命令行能用、日志不污染安装目录。**
 
-**新增或改动什么**：新增 `code/day36_venv_check.py`。它在同一个 `.venv36` 里按顺序做 7 件事，每一步都把结果写进 `code/交付数据36.json` 供后面的自检核对：
+**新增或改动什么**：新增 `day36_venv_check.py`。它在同一个 `.venv36` 里按顺序做 7 件事，每一步都把结果写进 `code/交付数据36.json` 供后面的自检核对：
 
 1. 建 `.venv36`（已存在就复用），确认解释器版本；
 2. 卸载已有包 → 装旧轮子 `2.1.0` → 从临时无关目录用 `-I` 跑 `import assistant34` → 记下退出码 1 和报错 `ModuleNotFoundError: No module named 'day30_data'`；
@@ -1702,7 +1707,7 @@ test_packaging    6 个
 6. 在无关目录跑「安装后的 75 个测试」：`-s <site-packages>/assistant34/tests -t <site-packages>`；
 7. `pip show shop-assistant` 看版本与安装位置。
 
-### 完整代码：`code/day36_venv_check.py`
+### 完整代码：`day36_venv_check.py`
 
 ```python
 # -*- coding: utf-8 -*-
@@ -1878,7 +1883,7 @@ if __name__ == "__main__":
 
 ### 真实运行输出
 
-命令：`python day36_venv_check.py`（输出存到 `lessons/_out36_venv.txt`）
+命令：`python day36_venv_check.py`
 
 ```text
 ① 隔离 venv：C:\Users\Administrator\WorkBuddy AI\spaces\2026_12_07_08-51-40\code\.venv36（Python 3.13.14）
@@ -1923,13 +1928,13 @@ if __name__ == "__main__":
 **新增或改动什么**：
 
 1. 在 `code/` 下执行 `python -m pip wheel . --no-deps -w dist`，产出 `dist/shop_assistant-2.2.0-py3-none-any.whl`（156,203 字节；`dist/` 里还留着第 35 课的 2.1.0 轮子 49,196 字节，正好对比）；
-2. 新增 `code/day36_wheel_inspect.py`：把 wheel 当 zip 打开，做四件事——
+2. 新增 `day36_wheel_inspect.py`：把 wheel 当 zip 打开，做四件事——
    - 按目录分类统计（包源码 / legacy / assets / tests / dist-info）；
    - 按 `RECORD` 逐条重算 sha256 并比对（`sha256=` 后面的值 = base64url 编码的摘要，去掉末尾 `=` 填充）；
    - 列出 `assets/` 全部文件与 `legacy/` 抽样，证明数据真的在箱子里；
    - 与 2.1.0 轮子逐项对比。
 
-### 完整代码：`code/day36_wheel_inspect.py`
+### 完整代码：`day36_wheel_inspect.py`
 
 ```python
 # -*- coding: utf-8 -*-
@@ -2103,7 +2108,7 @@ if __name__ == "__main__":
 
 ### 真实运行输出
 
-命令：`python day36_wheel_inspect.py --compare`（输出存到 `lessons/_out36_wheel.txt`）
+命令：`python day36_wheel_inspect.py --compare`
 
 ```text
 ==============================================================================
@@ -2207,9 +2212,9 @@ Tag: py3-none-any
 
 ### 11.1 前后对照：2.1.0 vs 2.2.0
 
-**解决什么问题**：用一张表说清「这一课到底改了什么、没改什么」。每一格都来自真实文件（`lessons/_bak_pkg35/` 备份的 2.1.0 包、当前 `code/assistant34/`、两个 wheel、`交付数据36.json`），不是手填。
+**解决什么问题**：用一张表说清「这一课到底改了什么、没改什么」。每一格都来自真实文件（`lessons/_bak_pkg35/` 备份的 2.1.0 包、当前 `assistant34/`、两个 wheel、`交付数据36.json`），不是手填。
 
-**新增**：`code/day36_compare.py`。
+**新增**：`day36_compare.py`。
 
 ```python
 # -*- coding: utf-8 -*-
@@ -2355,7 +2360,7 @@ pip install . 隔离 venv  | 失败：ModuleNotFoundError: No module named 'day3
 
 **解决什么问题**：课文里的百分比不是拍脑袋写的，每个都写出算式，拿计算器能按出来。
 
-**新增**：`code/day36_handcalc.py`。
+**新增**：`day36_handcalc.py`。
 
 ```python
 # -*- coding: utf-8 -*-
@@ -2576,7 +2581,7 @@ if __name__ == "__main__":
 
 **解决什么问题**：本课踩过的坑（有的真踩过：旧版安装失败、`dist.requires` 把可选依赖算进来；有的是预判后现场验证：`data/` 同名冲突、glob 不递归）全部写成可复现脚本，每个坑给「复现 / 原因 / 解法」。
 
-**新增**：`code/day36_errors.py`（用 `tempfile` 造临时项目，跑完自动删，不污染工作区；会调用 `.venv36` 里的 python 做安装态实验，所以要先完成第 9 步）。
+**新增**：`day36_errors.py`（用 `tempfile` 造临时项目，跑完自动删，不污染工作区；会调用 `.venv36` 里的 python 做安装态实验，所以要先完成第 9 步）。
 
 ```python
 # -*- coding: utf-8 -*-
@@ -2864,9 +2869,9 @@ if __name__ == "__main__":
 
 **解决什么问题**：课文里写了 70 多条事实（版本 2.2.0、27 个 legacy、17 个 assets、68 个 wheel 条目、67 个哈希通过、venv 里 75 个测试 OK、手算 0.4706……）。说得再漂亮，断言不过就是没做到。自检脚本把这些事实一条条写成 `check(条件, 说明)`，跑一遍就知道有没有漏。
 
-**新增**：`code/day36_check.py`（70 项自检）、`code/_hw36_check.py`（22 项作业复核）。
+**新增**：`day36_check.py`（70 项自检）、`code/_hw36_check.py`（22 项作业复核）。
 
-### 完整代码：`code/day36_check.py`
+### 完整代码：`day36_check.py`
 
 ```python
 # -*- coding: utf-8 -*-
@@ -3118,7 +3123,7 @@ if __name__ == "__main__":
 
 ### 真实输出
 
-命令：`python day36_check.py`（输出存到 `lessons/_out36_check.txt`）
+命令：`python day36_check.py`
 
 ```text
 自检结果：70 / 70 项通过
@@ -3220,7 +3225,7 @@ if __name__ == "__main__":
 
 ### 真实输出
 
-命令：`python _hw36_check.py`（输出存到 `lessons/_out36_hw.txt`）
+命令：`python _hw36_check.py`
 
 ```text
 作业复核：22 / 22 项通过
@@ -3245,16 +3250,16 @@ if __name__ == "__main__":
 
 | 文件 | 行数 | 字节 | 作用 |
 |---|---|---|---|
-| `code/day36_scan_closure.py` | 223 | 9,130 | AST 扫 import + BFS 算依赖闭包；扫运行时数据文件 |
-| `code/day36_migrate.py` | 162 | 7,439 | 搬家脚本：27 模块进 `legacy/`、54 行导入改相对、5 处数据路径改写、4 项数据进 `assets/` |
-| `code/assistant34/resources.py` | 33 | 1,599 | `asset_path(*parts)`：用 `importlib.resources.files("assistant34")` 定位包内资产 |
-| `code/assistant34/tests/test_packaging.py` | 148 | 7,739 | 6 个打包测试（无桥接 / 无绝对导入 / legacy 27 / assets / 包内加载 / 隔离子进程） |
-| `code/day36_venv_check.py` | 169 | 7,909 | 隔离 venv 七步验收，产出 `交付数据36.json` |
-| `code/day36_wheel_inspect.py` | 167 | 7,531 | wheel 解剖：分类统计 / RECORD 哈希核对 / 新旧对比 |
-| `code/day36_compare.py` | 105 | 4,925 | 2.1.0 vs 2.2.0 十六维对照表 |
-| `code/day36_handcalc.py` | 147 | 6,935 | 八段手算：闭包账 / 组成账 / 压缩账 / 体积账 / 资产账 / 测试账 / 概率账 / RECORD 账 |
-| `code/day36_errors.py` | 197 | 11,635 | 10 个坑现场复现 |
-| `code/day36_check.py` | 245 | 13,928 | 70 项自检 |
+| `day36_scan_closure.py` | 223 | 9,130 | AST 扫 import + BFS 算依赖闭包；扫运行时数据文件 |
+| `day36_migrate.py` | 162 | 7,439 | 搬家脚本：27 模块进 `legacy/`、54 行导入改相对、5 处数据路径改写、4 项数据进 `assets/` |
+| `assistant34/resources.py` | 33 | 1,599 | `asset_path(*parts)`：用 `importlib.resources.files("assistant34")` 定位包内资产 |
+| `assistant34/tests/test_packaging.py` | 148 | 7,739 | 6 个打包测试（无桥接 / 无绝对导入 / legacy 27 / assets / 包内加载 / 隔离子进程） |
+| `day36_venv_check.py` | 169 | 7,909 | 隔离 venv 七步验收，产出 `交付数据36.json` |
+| `day36_wheel_inspect.py` | 167 | 7,531 | wheel 解剖：分类统计 / RECORD 哈希核对 / 新旧对比 |
+| `day36_compare.py` | 105 | 4,925 | 2.1.0 vs 2.2.0 十六维对照表 |
+| `day36_handcalc.py` | 147 | 6,935 | 八段手算：闭包账 / 组成账 / 压缩账 / 体积账 / 资产账 / 测试账 / 概率账 / RECORD 账 |
+| `day36_errors.py` | 197 | 11,635 | 10 个坑现场复现 |
+| `day36_check.py` | 245 | 13,928 | 70 项自检 |
 | `code/_hw36_check.py` | 89 | 4,739 | 22 项作业复核 |
 | `code/交付数据36.json` | 42 | 1,881 | venv 验收的结构化结果（自检/复核/对照都读它） |
 
@@ -3262,15 +3267,15 @@ if __name__ == "__main__":
 
 | 文件 | 行数 | 字节 | 改了什么 |
 |---|---|---|---|
-| `code/assistant34/__init__.py` | 44 | 2,440 | 删 `sys.path` 桥接（6 行代码 + 注释）；版本 2.2.0；文档补 `legacy/` / `assets/` / `resources.py` |
-| `code/assistant34/config.py` | 153 | 8,242 | `CODE_DIR` → `RUN_DIR = os.getcwd()`；`page_path` 用 `asset_path("day33_page.html")`；加 `from .resources import asset_path` |
-| `code/assistant34/assistant.py` | 209 | 9,933 | `OUT_DIR = os.path.dirname(HERE)` → `os.getcwd()` |
-| `code/assistant34/router.py` | 185 | 8,923 | 2 行导入改 `from .legacy ...` |
-| `code/assistant34/task.py` | 78 | 3,337 | 2 行导入改 `from .legacy ...` |
-| `code/assistant34/feedback.py` | 162 | 7,751 | 7 行导入改 `from .legacy ...` |
-| `code/assistant34/__main__.py` | 61 | 2,483 | 说明文字 69 → 75 个测试；日志注释改「当前目录」 |
-| `code/assistant34/tests/test_delivery.py` | 147 | 7,724 | 双环境（源码树 / `importlib.metadata`）+ 版本 2.2.0 + 过滤 `extra ==` |
-| `code/assistant34/tests/test_regression.py` | 90 | 4,302 | `OLD` 改从 `assistant34.legacy` 导入；版本 2.2.0 |
+| `assistant34/__init__.py` | 44 | 2,440 | 删 `sys.path` 桥接（6 行代码 + 注释）；版本 2.2.0；文档补 `legacy/` / `assets/` / `resources.py` |
+| `assistant34/config.py` | 153 | 8,242 | `CODE_DIR` → `RUN_DIR = os.getcwd()`；`page_path` 用 `asset_path("day33_page.html")`；加 `from .resources import asset_path` |
+| `assistant34/assistant.py` | 209 | 9,933 | `OUT_DIR = os.path.dirname(HERE)` → `os.getcwd()` |
+| `assistant34/router.py` | 185 | 8,923 | 2 行导入改 `from .legacy ...` |
+| `assistant34/task.py` | 78 | 3,337 | 2 行导入改 `from .legacy ...` |
+| `assistant34/feedback.py` | 162 | 7,751 | 7 行导入改 `from .legacy ...` |
+| `assistant34/__main__.py` | 61 | 2,483 | 说明文字 69 → 75 个测试；日志注释改「当前目录」 |
+| `assistant34/tests/test_delivery.py` | 147 | 7,724 | 双环境（源码树 / `importlib.metadata`）+ 版本 2.2.0 + 过滤 `extra ==` |
+| `assistant34/tests/test_regression.py` | 90 | 4,302 | `OLD` 改从 `assistant34.legacy` 导入；版本 2.2.0 |
 | `code/pyproject.toml` | 44 | 2,279 | 版本 2.2.0；`packages` 加 `assistant34.legacy`；新增 `[tool.setuptools.package-data]` 五行 |
 | `code/README.md` | 223 | 10,481 | 版本 2.2.0；目录结构补 `legacy/` `assets/` `resources.py` `test_packaging.py`；安装写两种方式；配置表更新默认路径；版本记录加 2.2.0 |
 
@@ -3278,8 +3283,8 @@ if __name__ == "__main__":
 
 | 路径 | 数量 | 说明 |
 |---|---|---|
-| `code/assistant34/legacy/` | 28 个 `.py` | 27 个老模块 + `__init__.py`（`LEGACY_MODULES` 清单，不预加载） |
-| `code/assistant34/assets/` | 17 个文件 | `停用词.txt`、`标注留言.csv`、`团长留言80.csv`、`day33_page.html`、`留言/` 13 个文件 |
+| `assistant34/legacy/` | 28 个 `.py` | 27 个老模块 + `__init__.py`（`LEGACY_MODULES` 清单，不预加载） |
+| `assistant34/assets/` | 17 个文件 | `停用词.txt`、`标注留言.csv`、`团长留言80.csv`、`day33_page.html`、`留言/` 13 个文件 |
 | `code/dist/shop_assistant-2.2.0-py3-none-any.whl` | 156,203 字节 | 68 条目；RECORD 67/67 哈希通过 |
 | `code/.venv36/` | 隔离虚拟环境 | 安装态验收用（Python 3.13.14，只装了 shop-assistant 2.2.0） |
 
@@ -3369,7 +3374,7 @@ shop-assistant --version
 # assistant34 2.2.0
 ```
 
-> `-e` 是 editable（可编辑）的意思：site-packages 里只放一个「指针」，指向 `code/assistant34`。
+> `-e` 是 editable（可编辑）的意思：site-packages 里只放一个「指针」，指向 `assistant34`。
 > 不加 `-e` 的 `pip install .` 会把代码**复制**一份到 site-packages，之后改源码不会生效。
 
 **交付形态说明（v2.2.0 起）**：v2.1.0 只支持 `-e`，因为当时 `router.py / task.py / feedback.py`
@@ -3384,7 +3389,7 @@ v2.2.0 已把**依赖闭包里的 27 个老模块**搬进 `assistant34/legacy/`�
 
 ### 4. 快速开始
 
-在 `code/` 目录下执行：
+在解压后的目录下执行：
 
 ```bash
 # ① 跑全部单元测试（75 个）
@@ -3561,7 +3566,7 @@ bash 才是 `export SHOP_PORT=9000`。
 
 **第 5 题（报错排查）**：在全新 venv 里 `import assistant34` 报 `ModuleNotFoundError: No module named 'day30_data'`，列出两个最可能的原因和对应的检查命令。
 
-**答案**：原因 A：装的是旧版（2.1.0 或更早）的 wheel，老模块还没进包——检查 `.venv36/Scripts/python.exe -m pip show shop-assistant` 看 Version 是不是 2.2.0，或直接看 `site-packages/assistant34/legacy/day30_data.py` 在不在。原因 B：包内还有没改相对导入的绝对导入（比如手工改漏了 `router.py` 的 `import day30_data as D30`，或把桥接删了但没搬模块）——检查 `grep -rn "^\s*import day3" code/assistant34/*.py`，或直接跑 `python -m unittest assistant34.tests.test_packaging -v` 看 `test_02_no_absolute_old_module_imports` 报出的文件名与行号。补充检查：`python day36_scan_closure.py` 若「直接依赖的包外老模块」不是 0 个，说明还有漏网的绝对导入。
+**答案**：原因 A：装的是旧版（2.1.0 或更早）的 wheel，老模块还没进包——检查 `.venv36/Scripts/python.exe -m pip show shop-assistant` 看 Version 是不是 2.2.0，或直接看 `site-packages/assistant34/legacy/day30_data.py` 在不在。原因 B：包内还有没改相对导入的绝对导入（比如手工改漏了 `router.py` 的 `import day30_data as D30`，或把桥接删了但没搬模块）——检查 `grep -rn "^\s*import day3" assistant34/*.py`，或直接跑 `python -m unittest assistant34.tests.test_packaging -v` 看 `test_02_no_absolute_old_module_imports` 报出的文件名与行号。补充检查：`python day36_scan_closure.py` 若「直接依赖的包外老模块」不是 0 个，说明还有漏网的绝对导入。
 
 **第 6 题（报错排查）**：`pip install .` 之后启动服务，`GET /` 返回 500，日志里是 `FileNotFoundError: ...\site-packages\day33_page.html`。根因是什么？怎么修？
 
@@ -3581,7 +3586,7 @@ bash 才是 `export SHOP_PORT=9000`。
 
 **第 10 题（概念辨析）**：`pip install -e .` 和 `pip install .` 有什么区别？各自适合什么场景？为什么 `pip install .` 之后改源码不生效？
 
-**答案**：`-e`（editable，可编辑安装）在 `site-packages` 里只放一个「指针」（editable finder / `.pth` 钩子），指向 `code/assistant34`，所以任何目录 `import assistant34` 拿到的都是源码树里的文件，改一行源码立刻生效——适合本机开发、边改边跑测试。`pip install .`（普通安装）会把包**复制**一份进 `site-packages`，之后运行的是副本，改 `code/` 里的源码不会影响已安装副本（要重新 `pip install .` 或 `--force-reinstall` 才更新）——适合交付给别人、部署到别的机器。也正因为它复制后脱离 `code/`，第 35 课才会暴露 `No module named 'day30_data'`，逼着我们这一课把老模块与数据全部搬进包。
+**答案**：`-e`（editable，可编辑安装）在 `site-packages` 里只放一个「指针」（editable finder / `.pth` 钩子），指向 `assistant34`，所以任何目录 `import assistant34` 拿到的都是源码树里的文件，改一行源码立刻生效——适合本机开发、边改边跑测试。`pip install .`（普通安装）会把包**复制**一份进 `site-packages`，之后运行的是副本，改 `code/` 里的源码不会影响已安装副本（要重新 `pip install .` 或 `--force-reinstall` 才更新）——适合交付给别人、部署到别的机器。也正因为它复制后脱离 `code/`，第 35 课才会暴露 `No module named 'day30_data'`，逼着我们这一课把老模块与数据全部搬进包。
 
 ---
 
@@ -3647,9 +3652,9 @@ bash 才是 `export SHOP_PORT=9000`。
 **视觉论点**：**搬家要按「依赖闭包」搬，不是按「直接朋友」搬——27 个老模块进 `legacy/`、17 个数据文件进 `assets/`、删桥接、配 `package-data`，同一个 `pip install .` 才能从 `ModuleNotFoundError` 变成 `Ran 75 tests OK`；行为一字不改（19/19 回归）。**
 
 图解文件（与课程 Markdown 同目录）：
-- `编程/Python/课程/第36课_把项目打成可独立分发的包_图解.excalidraw`（可编辑源文件）
-- `编程/Python/课程/第36课_把项目打成可独立分发的包_图解.png`（原始预览）
-- `编程/Python/课程/第36课_把项目打成可独立分发的包_图解.jpg`（邮件内联与附件用）
+- `第36课_把项目打成可独立分发的包_图解.excalidraw`（可编辑源文件）
+- `第36课_把项目打成可独立分发的包_图解.png`（原始预览）
+- `第36课_把项目打成可独立分发的包_图解.jpg`（邮件内联与附件用）
 
 图解按邮件渲染规则拆成 6 块竖排（标题 / ① 依赖闭包 / ② 搬家三件事 / ③ 旧版怎么挂 / ④ 新版怎么过 / 代码与实测数字区），正文开头内联显示。
 

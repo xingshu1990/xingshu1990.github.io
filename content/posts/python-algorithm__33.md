@@ -14,7 +14,12 @@ lesson: 33
 
 > **本课图解**（点击可放大）
 
-![第 33 课：双指针](/images/lessons/python-algorithm/33.png)
+![第 33 课：双指针（1/6）](/images/lessons/python-algorithm/33-01.jpg)
+![第 33 课：双指针（2/6）](/images/lessons/python-algorithm/33-02.jpg)
+![第 33 课：双指针（3/6）](/images/lessons/python-algorithm/33-03.jpg)
+![第 33 课：双指针（4/6）](/images/lessons/python-algorithm/33-04.jpg)
+![第 33 课：双指针（5/6）](/images/lessons/python-algorithm/33-05.jpg)
+![第 33 课：双指针（6/6）](/images/lessons/python-algorithm/33-06.jpg)
 
 ---
 
@@ -110,7 +115,7 @@ lesson: 33
 
 ## 五、Python 完整实现
 
-代码在 `算法/Python/代码/第33课_双指针.py`，共 6 段。先看两个核心[函数](/python-algorithm/06/)：
+代码在 `第33课_双指针.py`，共 6 段。先看两个核心[函数](/python-algorithm/06/)：
 
 **暴力法**（两两都试）：
 
@@ -162,7 +167,6 @@ def remove_duplicates(arr):
 运行命令：
 
 ```bash
-cd "算法/Python/代码"
 python 第33课_双指针.py
 ```
 
@@ -196,7 +200,7 @@ python 第33课_双指针.py
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
 `python 第33课_双指针.py` 实跑退出码 0，关键输出（逐字核对）：
 

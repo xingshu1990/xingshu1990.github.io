@@ -170,7 +170,7 @@ python -m pip install openpyxl
 
 `pip` 默认去 `pypi.org` 下载，这个服务器在国外。国内经常慢到超时，或者直接 SSL 报错。
 
-本机实测（真实输出）：
+实测（真实输出）：
 
 ```
 C:\...>python -m pip install openpyxl
@@ -703,7 +703,7 @@ round((grand_total - sum(r["last"] for r in store_rows)) / sum(r["last"] for r i
 | `day14_report.py` | **主程序**：读 3 个表 → 出月报 | 每次要报表时跑 |
 | `day14_check.py` | 回读自检，核对结果 | 交差前跑 |
 
-### 第一步：造数据（`code/day14_make_sales.py`）
+### 第一步：造数据（`day14_make_sales.py`）
 
 真实工作里这三个文件是同事发你的。学习时我们得先造出来。
 
@@ -810,7 +810,7 @@ print("上月销售额（写在代码里的对照数）：", LAST_MONTH)
 
 **注意 `wb.save(path)` 在循环里**：每个店存成独立文件。如果放在循环外，只会存最后一个（后面会覆盖前面的 `wb` 变量）。
 
-### 第二步：读表（`code/day14_read.py`）
+### 第二步：读表（`day14_read.py`）
 
 先只读一个文件，把结构摸清，再谈汇总。
 
@@ -896,7 +896,7 @@ D2 的值 = 89 类型 = int
 
 注意 `total = total + qty * price` 这一行，是第 2 课「累加器」的第 N 次复用。**你现在应该已经条件反射了：一个 `total = 0` 开头，循环里 `total = total + 新的`，循环外打印。**
 
-### 第三步：写表（`code/day14_write.py`）
+### 第三步：写表（`day14_write.py`）
 
 小试牛刀，先写一张只有 3 行数据的表，把格式玩一遍。
 
@@ -968,7 +968,7 @@ print("已生成 小试牛刀.xlsx，共", ws.max_row, "行")
 
 **这一步的意义**：先在小文件上把「格式」玩熟，再套到 45 行的真报表上。不要一上来就写 100 行，出了错你不知道是数据错还是格式错。
 
-### 第四步：主程序（`code/day14_report.py`）
+### 第四步：主程序（`day14_report.py`）
 
 这是今天的核心，100 行，读完你就掌握了「表格自动化」的全部套路。
 
@@ -1183,7 +1183,7 @@ print("包含工作表：%s" % wb.sheetnames)
 
 **三秒钟，六行输出，一个文件。** 你现在可以打开 `门店销售月报_2026-11.xlsx` 看效果了。
 
-### 第五步：回读自检（`code/day14_check.py`）
+### 第五步：回读自检（`day14_check.py`）
 
 这是第 13 课「交差前自检」习惯的延续：**报表生成完，一定要读回来核对一遍，不能只看程序没报错就交。**
 
@@ -1558,7 +1558,7 @@ if qty is None or price is None:
 
 ### 6. `PermissionError: [Errno 13] Permission denied`
 
-**完整报错（本机实测）：**
+**完整报错（实测）：**
 
 ```
 PermissionError: [Errno 13] Permission denied
@@ -1597,7 +1597,7 @@ InvalidFileException: openpyxl does not support the old .xls file format, please
 
 **坑 A：公式读出来是字符串**
 
-如果你的表里 `C2` 是公式 `=A2*B2`，读出来是这样（本机实测）：
+如果你的表里 `C2` 是公式 `=A2*B2`，读出来是这样（实测）：
 
 ```
 默认读 C2： '=A2*B2'
@@ -1620,7 +1620,7 @@ data_only 读 C2： None
 
 ### 作业 1（必做）：改一个单价，看报表怎么变
 
-打开 `code/day14_make_sales.py`，找到城西店的三行台灯数据，把单价 `159.0` 全改成 `199.0`：
+打开 `day14_make_sales.py`，找到城西店的三行台灯数据，把单价 `159.0` 全改成 `199.0`：
 
 ```
 ("2026-11-09", "台灯", 5, 159.0)   →   ("2026-11-09", "台灯", 5, 199.0)

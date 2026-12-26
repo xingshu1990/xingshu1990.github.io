@@ -14,7 +14,7 @@ lesson: 26
 
 > **本课图解**（点击可放大）
 
-![第26课 线性查找（顺序查找）](/images/lessons/python-algorithm/26.png)
+![第26课 线性查找（顺序查找）（1/1）](/images/lessons/python-algorithm/26-01.jpg)
 
 ---
 
@@ -268,7 +268,7 @@ for name in ["冰美式", "柠檬水", "热可可"]:
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
 实际执行命令：`python 第26课_线性查找.py`（退出码 0）。真实输出：
 
@@ -354,7 +354,7 @@ for name in ["冰美式", "柠檬水", "热可可"]:
 if items[i] = target:    # 少一个等号
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 SyntaxError: cannot assign to subscript here. Maybe you meant '==' instead of '='?
@@ -372,7 +372,7 @@ def search_bad(items, target):
     return -1
 ```
 
-本机实测：`search_bad(["珍珠奶茶", "冰美式", "抹茶拿铁"], "抹茶拿铁")` 返回 `-1`——明明有却说没找到（退出码 0，但结果错）。
+实测：`search_bad(["珍珠奶茶", "冰美式", "抹茶拿铁"], "抹茶拿铁")` 返回 `-1`——明明有却说没找到（退出码 0，但结果错）。
 
 **原因**：`range(len(items) - 1)` 少遍历最后一个元素。**解决**：查找要覆盖全部元素，用 `range(len(items))`。
 
@@ -386,7 +386,7 @@ for i in range(len(members)):
     if members[i] == "小红":          # set 不能用 [i]
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 TypeError: 'set' object is not subscriptable

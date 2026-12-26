@@ -14,7 +14,12 @@ lesson: 37
 
 > **本课图解**（点击可放大）
 
-![第 37 课 当下偏差：为什么'明天一定做'，到了明天还是不做](/images/lessons/psychology/37.png)
+![第 37 课 当下偏差：为什么'明天一定做'，到了明天还是不做（1/6）](/images/lessons/psychology/37-01.jpg)
+![第 37 课 当下偏差：为什么'明天一定做'，到了明天还是不做（2/6）](/images/lessons/psychology/37-02.jpg)
+![第 37 课 当下偏差：为什么'明天一定做'，到了明天还是不做（3/6）](/images/lessons/psychology/37-03.jpg)
+![第 37 课 当下偏差：为什么'明天一定做'，到了明天还是不做（4/6）](/images/lessons/psychology/37-04.jpg)
+![第 37 课 当下偏差：为什么'明天一定做'，到了明天还是不做（5/6）](/images/lessons/psychology/37-05.jpg)
+![第 37 课 当下偏差：为什么'明天一定做'，到了明天还是不做（6/6）](/images/lessons/psychology/37-06.jpg)
 
 ---
 

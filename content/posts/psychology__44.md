@@ -15,7 +15,11 @@ lesson: 44
 
 > **本课图解**（点击可放大）
 
-![第 44 课 ｜ 幸存者偏差：为什么'成功者都早起'骗了你——那些没回来的人不会](/images/lessons/psychology/44.png)
+![第 44 课 ｜ 幸存者偏差：为什么'成功者都早起'骗了你——那些没回来的人不会（1/5）](/images/lessons/psychology/44-01.jpg)
+![第 44 课 ｜ 幸存者偏差：为什么'成功者都早起'骗了你——那些没回来的人不会（2/5）](/images/lessons/psychology/44-02.jpg)
+![第 44 课 ｜ 幸存者偏差：为什么'成功者都早起'骗了你——那些没回来的人不会（3/5）](/images/lessons/psychology/44-03.jpg)
+![第 44 课 ｜ 幸存者偏差：为什么'成功者都早起'骗了你——那些没回来的人不会（4/5）](/images/lessons/psychology/44-04.jpg)
+![第 44 课 ｜ 幸存者偏差：为什么'成功者都早起'骗了你——那些没回来的人不会（5/5）](/images/lessons/psychology/44-05.jpg)
 
 ---
 

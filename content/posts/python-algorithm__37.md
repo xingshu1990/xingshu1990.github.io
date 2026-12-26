@@ -14,7 +14,12 @@ lesson: 37
 
 > **本课图解**（点击可放大）
 
-![第 37 课：分治算法](/images/lessons/python-algorithm/37.png)
+![第 37 课：分治算法（1/6）](/images/lessons/python-algorithm/37-01.jpg)
+![第 37 课：分治算法（2/6）](/images/lessons/python-algorithm/37-02.jpg)
+![第 37 课：分治算法（3/6）](/images/lessons/python-algorithm/37-03.jpg)
+![第 37 课：分治算法（4/6）](/images/lessons/python-algorithm/37-04.jpg)
+![第 37 课：分治算法（5/6）](/images/lessons/python-algorithm/37-05.jpg)
+![第 37 课：分治算法（6/6）](/images/lessons/python-algorithm/37-06.jpg)
 
 ---
 
@@ -180,9 +185,9 @@ T(n) = 2 × T(n/2) + 合并代价
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
-代码：`算法/Python/代码/第37课_分治算法.py`，本机 `python` 实跑，退出码 0。以下输出逐字摘自真实运行结果。
+代码：`第37课_分治算法.py`，`python` 实跑，退出码 0。以下输出逐字摘自真实运行结果。
 
 **分治求和**：`[12, 15, 8, 20, 10, 18, 13, 9]` → 105，`sum()` 核对同为 105；函数调用 15 次。
 
@@ -350,4 +355,4 @@ O(n log n)。因为 T(n)=2T(n/2)+O(n)，这正是归并排序的递推式。可�
 
 ---
 
-> 本课代码：`算法/Python/代码/第37课_分治算法.py`（本机 `python` 实跑退出码 0，输出逐字核对）
+> 本课代码：`第37课_分治算法.py`（`python` 实跑退出码 0，输出逐字核对）

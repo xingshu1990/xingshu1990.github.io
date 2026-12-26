@@ -3,7 +3,7 @@ title: "第41课｜阶段复盘与作品线：把第 33–40 课串成一条可�
 url: "/py-tech-stack/41/"
 slug: "41"
 date: 2026-12-21T00:00:09+08:00
-description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day41_showcase.py：看到 5 行 n/5 ... OK 走完，最后两行是 作品线卡片：作品线41.md（3,283 字符） 和 …"
+description: "一句话说清本课的「最小可验证闭环」 运行 python day41_showcase.py：看到 5 行 n/5 ... OK 走完，最后两行是 作品线卡片：作品线41.md（3,283 字符） 和 …"
 categories:
   - Python技术栈
 tags:
@@ -19,13 +19,18 @@ lesson: 41
 
 > **本课图解**（点击可放大）
 
-![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线](/images/lessons/py-tech-stack/41.png)
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（1/6）](/images/lessons/py-tech-stack/41-01.jpg)
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（2/6）](/images/lessons/py-tech-stack/41-02.jpg)
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（3/6）](/images/lessons/py-tech-stack/41-03.jpg)
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（4/6）](/images/lessons/py-tech-stack/41-04.jpg)
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（5/6）](/images/lessons/py-tech-stack/41-05.jpg)
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（6/6）](/images/lessons/py-tech-stack/41-06.jpg)
 
 ---
 
 ## 一句话说清本课的「最小可验证闭环」
 
-在 `code/` 目录运行 `python day41_showcase.py`：看到 5 行 `[n/5] ... OK` 走完，最后两行是 `作品线卡片：作品线41.md（3,283 字符）` 和 `闸门结论：5 / 5 道通过 → 作品线可交付`。这两行出来，闭环就通了；本课其余 9 站都是给这两行字提供证据。
+运行 `python day41_showcase.py`（脚本见本页底部下载卡片）：看到 5 行 `[n/5] ... OK` 走完，最后两行是 `作品线卡片：作品线41.md（3,283 字符）` 和 `闸门结论：5 / 5 道通过 → 作品线可交付`。这两行出来，闭环就通了；本课其余 9 站都是给这两行字提供证据。
 
 ## 生活化引入：装修完了要「交房验收」，不是把家具堆在门口
 
@@ -99,7 +104,7 @@ lesson: 41
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_manifest.py`，写出 `code/清单41.json`
+- 新增 `day41_manifest.py`，写出 `code/清单41.json`
 - 不改任何旧文件；只读 `pyproject.toml`、`assistant34` 包与 22 个点名文件
 
 ### 完整可运行代码（逐行中文注释）
@@ -348,7 +353,7 @@ if __name__ == "__main__":
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_tests.py`，写出 `code/测试41.json`
+- 新增 `day41_tests.py`，写出 `code/测试41.json`
 - 子进程命令：`python -m unittest discover -s assistant34/tests -t . -v`
 
 ### 完整可运行代码（逐行中文注释）
@@ -554,7 +559,7 @@ if __name__ == "__main__":
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_smoke.py`，写出 `code/演示41.json`、`code/演示41.db`、`code/服务访问41.log`
+- 新增 `day41_smoke.py`，写出 `code/演示41.json`、`code/演示41.db`、`code/服务访问41.log`
 - 复用第 40 课：`day40_build.准备库`、`助手服务`、`day40_api.make_server`
 
 ### 完整可运行代码（逐行中文注释）
@@ -867,7 +872,7 @@ if __name__ == "__main__":
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_gates.py`，写出 `code/闸门41.json`
+- 新增 `day41_gates.py`，写出 `code/闸门41.json`
 - 读入 `清单41.json`、`测试41.json`、`演示41.json`，并检查 12 个产物文件是否存在
 
 ### 完整可运行代码（逐行中文注释）
@@ -1111,7 +1116,7 @@ if __name__ == "__main__":
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_showcase.py`，写出 `code/作品线41.md`、`code/作品线41.json`
+- 新增 `day41_showcase.py`，写出 `code/作品线41.md`、`code/作品线41.json`
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -1383,7 +1388,7 @@ if __name__ == "__main__":
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_handcalc.py`，写出 `code/手算41.json`
+- 新增 `day41_handcalc.py`，写出 `code/手算41.json`
 - 只读 `清单41.json`、`测试41.json`、`演示41.json`，不重新跑测试或服务
 
 ### 完整可运行代码（逐行中文注释）
@@ -1615,7 +1620,7 @@ if __name__ == "__main__":
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_errors.py`，写出 `code/报错41.json`
+- 新增 `day41_errors.py`，写出 `code/报错41.json`
 - 所有临时文件放 `tempfile.mkdtemp()` 建的临时目录，`finally` 里 `shutil.rmtree` 清理，不污染 `code/`
 
 ### 完整可运行代码（逐行中文注释）
@@ -1950,7 +1955,7 @@ if __name__ == "__main__":
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_check.py`，只读各 JSON 与 `作品线41.md`，不写文件
+- 新增 `day41_check.py`，只读各 JSON 与 `作品线41.md`，不写文件
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -2238,7 +2243,7 @@ H. 坑
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_hw.py`、`code/_hw41_check.py`，写出 `code/作业结果41.json`、`code/作业41.db`
+- 新增 `day41_hw.py`、`code/_hw41_check.py`，写出 `code/作业结果41.json`、`code/作业41.db`
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -2567,7 +2572,7 @@ if FAIL:
 
 ### 新增或改动了什么
 
-- 新增 `code/day41_report.py`，写出 `code/报告41.md`
+- 新增 `day41_report.py`，写出 `code/报告41.md`
 
 ### 完整可运行代码（逐行中文注释）
 
@@ -2818,9 +2823,9 @@ if __name__ == "__main__":
 
 本课 Excalidraw 图解（与课文同目录）：
 
-- `编程/Python/课程/第41课_阶段复盘与作品线_图解.excalidraw`（源文件，可编辑）
-- `编程/Python/课程/第41课_阶段复盘与作品线_图解.png`（预览原图）
-- `编程/Python/课程/第41课_阶段复盘与作品线_图解.jpg`（邮件正文内联用，6 块竖排 1200px，quality=92）
+- `第41课_阶段复盘与作品线_图解.excalidraw`（源文件，可编辑）
+- `第41课_阶段复盘与作品线_图解.png`（预览原图）
+- `第41课_阶段复盘与作品线_图解.jpg`（邮件正文内联用，6 块竖排 1200px，quality=92）
 
 **视觉论点**：作品线不是第 41 课新写的功能，而是一条可复跑的验收流水线——清单定身份 → 测试守底线 → 冒烟证连通 → 对账防静默错 → 五道闸门一票否决 → 作品卡对外交付。图解 6 块竖排：标题（论点与总数字）、① 一条命令的 5 步流水线与实测耗时、② 清单 8 件 22 文件 239.3 KB 与 75 条测试、③ 12 个请求与 8 项对账、④ 五道闸门 39 项与 6 个静默坑、⑤ 手算 8 段与自检 69/69、作业 24/24。
 
@@ -2849,7 +2854,6 @@ if __name__ == "__main__":
 ### 一键复跑顺序（约 12 秒）
 
 ```text
-cd code
 python day41_showcase.py
 python day41_errors.py
 python day41_report.py

@@ -21,7 +21,12 @@ lesson: 46
 
 > **本课图解**（点击可放大）
 
-![第46课 Git 协作进阶 全图解](/images/lessons/py-tech-stack/46-git-advanced.png)
+![第46课 Git 协作进阶 全图解（1/6）](/images/lessons/py-tech-stack/46-git-advanced-01.jpg)
+![第46课 Git 协作进阶 全图解（2/6）](/images/lessons/py-tech-stack/46-git-advanced-02.jpg)
+![第46课 Git 协作进阶 全图解（3/6）](/images/lessons/py-tech-stack/46-git-advanced-03.jpg)
+![第46课 Git 协作进阶 全图解（4/6）](/images/lessons/py-tech-stack/46-git-advanced-04.jpg)
+![第46课 Git 协作进阶 全图解（5/6）](/images/lessons/py-tech-stack/46-git-advanced-05.jpg)
+![第46课 Git 协作进阶 全图解（6/6）](/images/lessons/py-tech-stack/46-git-advanced-06.jpg)
 
 ---
 ## 0. 先说这节课解决什么（生活化引入）
@@ -147,7 +152,7 @@ git bisect reset        # 回到 main，一定要做！
 
 **为什么实测 3 步就够？** 12 次提交，第一次试中间恰好命中坏提交本身（`94f0425`），标记 bad 后范围缩到 5 个；再试 `3ae751d` 是 good；再试 `6cd9351` 是 good，于是夹出 `94f0425` 是「第一个坏提交」。二分节省 `(1 − 3÷12)×100% = 75.0%`。
 
-### 2.5 完整可运行代码（本机实跑，`code/day46_bisect.py`）
+### 2.5 完整可运行代码（实跑，`day46_bisect.py`）
 
 源码已在本机 `python day46_bisect.py` 实跑验证，逐行中文注释如下：
 
@@ -323,7 +328,7 @@ worktree list 初始 1 行 → add 后 2 行 → remove 后 1 行 → prune 后 
 
 **`prune` 是干嘛的**：如果你绕过 `git worktree remove`，直接把热修目录删了，Git 的登记簿里还留着一条指向已不存在目录的记录，`git worktree list` 会显示 `prunable`。跑一次 `git worktree prune` 就把这条幽灵记录清掉。
 
-### 3.3 完整可运行代码（`code/day46_worktree.py`）
+### 3.3 完整可运行代码（`day46_worktree.py`）
 
 ```python
 # -*- coding: utf-8 -*-
@@ -486,7 +491,7 @@ git rm 后 .gitmodules 残留: True
 2. 子模块里改了 `公共函数.py` 并提交后，主仓库 `git status` 只显示 `M libs/公共库`，`git diff --submodule` 显示 `Submodule libs/公共库 2b3ca2c..5f115af`——**主仓库看到的不是代码 diff，而是书签从哪一版挪到哪一版**。
 3. 两种 clone 对比：`--recurse-submodules` 会把子模块内容一并拉下来；裸 `clone` 只建空目录 `libs/公共库/`，`git submodule status` 首字符是 `-`（未初始化），而且**没有任何报错**——这是最阴的静默坑。
 
-### 4.3 完整可运行代码（`code/day46_submodule.py`）
+### 4.3 完整可运行代码（`day46_submodule.py`）
 
 ```python
 # -*- coding: utf-8 -*-
@@ -647,7 +652,7 @@ reflog expire 后剩余行数: 0 | 对象仍在(退出码): 0
 
 **边界一定要讲清**：reflog 默认只保留 90 天（`gc.reflogExpire`），而且 `git reflog expire --expire=now --all` 会立刻清空监控（本轮实测剩余 `0` 行）。清空后 `HEAD@{n}` 这条捷径没了；再跑 `git gc --prune=now`，悬空对象才被物理删除，那时才真找不回。本轮因本机安全护栏限制单轮批量删除 `.git/objects` 文件，只实跑了 `reflog expire`，`gc` 步骤如实标注未实跑，不谎报。
 
-### 5.3 完整可运行代码（`code/day46_reflog.py`）
+### 5.3 完整可运行代码（`day46_reflog.py`）
 
 ```python
 # -*- coding: utf-8 -*-

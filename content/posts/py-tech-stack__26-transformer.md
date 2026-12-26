@@ -15,8 +15,8 @@ lesson: 26
 > 路线：Python 基础 ✅ → Python 实战 ✅ → **[NLP](/py-tech-stack/32-nlp/) 入门（第 10 讲）**
 > 上一课：[第 25 课](/py-tech-stack/25-transformer/) 从「加权」到「骨架」—— 把位置编码、残差、归一化、前馈焊成一个 block
 > 本课位置：NLP 入门⑩，**整条 NLP 线的收口课**
-> 环境：Python 3.13.14（本机实测），纯标准库，不装 numpy / torch
-> 代码：`code/day26_*.py`（11 个脚本，全部本机实跑，文中输出与真实输出逐字一致）
+> 环境：Python 3.13.14（实测），纯标准库，不装 numpy / torch
+> 代码：`code/day26_*.py`（11 个脚本，全部实跑，文中输出与真实输出逐字一致）
 
 ---
 
@@ -6233,18 +6233,18 @@ A：因为归一化把数值压住了（长度恒等于 4.0000），而且 `trai
 
 | 文件 | 行数级 | 作用 |
 |---|---|---|
-| `code/day26_data.py` | 约 500 行 | 核心：参数 / 前向 / 反向 / 训练 / 评估 |
-| `code/day26_grad_check.py` | 约 200 行 | 梯度校验 + 三种手滑版对照 |
-| `code/day26_softmax_grad.py` | 约 200 行 | 零件一：softmax + 交叉熵 |
-| `code/day26_lin_grad.py` | 约 200 行 | 零件二：线性层 |
-| `code/day26_ln_grad.py` | 约 220 行 | 零件三：层归一化 |
-| `code/day26_attn_grad.py` | 约 250 行 | 零件四：自注意力 |
-| `code/day26_backward.py` | 约 200 行 | 梯度流 + 残差四组合 |
-| `code/day26_train.py` | 约 200 行 | 训练 + 横向对比 + 过拟合证据 |
-| `code/day26_curve.py` | 约 220 行 | 语料条数 → 准确率 |
-| `code/day26_ablation.py` | 约 130 行 | 消融实验：拆零件 |
-| `code/day26_errors.py` | 约 250 行 | 四种「不报错的错」 |
-| `code/day26_check.py` | 约 280 行 | 全课自检 45 项 |
+| `day26_data.py` | 约 500 行 | 核心：参数 / 前向 / 反向 / 训练 / 评估 |
+| `day26_grad_check.py` | 约 200 行 | 梯度校验 + 三种手滑版对照 |
+| `day26_softmax_grad.py` | 约 200 行 | 零件一：softmax + 交叉熵 |
+| `day26_lin_grad.py` | 约 200 行 | 零件二：线性层 |
+| `day26_ln_grad.py` | 约 220 行 | 零件三：层归一化 |
+| `day26_attn_grad.py` | 约 250 行 | 零件四：自注意力 |
+| `day26_backward.py` | 约 200 行 | 梯度流 + 残差四组合 |
+| `day26_train.py` | 约 200 行 | 训练 + 横向对比 + 过拟合证据 |
+| `day26_curve.py` | 约 220 行 | 语料条数 → 准确率 |
+| `day26_ablation.py` | 约 130 行 | 消融实验：拆零件 |
+| `day26_errors.py` | 约 250 行 | 四种「不报错的错」 |
+| `day26_check.py` | 约 280 行 | 全课自检 45 项 |
 
 **运行顺序与耗时**：
 
@@ -6267,5 +6267,5 @@ A：因为归一化把数值压住了（长度恒等于 4.0000），而且 `trai
 
 ---
 
-*本课全部数字均由 Python 3.13.14 本机实跑得出，`day26_check.py` 45 项自检全通过。
+*本课全部数字均由 Python 3.13.14 实跑得出，`day26_check.py` 45 项自检全通过。
 若你本地跑出来的数字不同，先确认三件事：Python 版本、随机种子 `20261214`、代码文件未被改动。*

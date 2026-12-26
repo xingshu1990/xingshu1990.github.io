@@ -14,7 +14,12 @@ lesson: 36
 
 > **本课图解**（点击可放大）
 
-![第 36 课 模糊厌恶：为什么'不知道概率'比'概率很差'更让人生怕](/images/lessons/psychology/36.png)
+![第 36 课 模糊厌恶：为什么'不知道概率'比'概率很差'更让人生怕（1/6）](/images/lessons/psychology/36-01.jpg)
+![第 36 课 模糊厌恶：为什么'不知道概率'比'概率很差'更让人生怕（2/6）](/images/lessons/psychology/36-02.jpg)
+![第 36 课 模糊厌恶：为什么'不知道概率'比'概率很差'更让人生怕（3/6）](/images/lessons/psychology/36-03.jpg)
+![第 36 课 模糊厌恶：为什么'不知道概率'比'概率很差'更让人生怕（4/6）](/images/lessons/psychology/36-04.jpg)
+![第 36 课 模糊厌恶：为什么'不知道概率'比'概率很差'更让人生怕（5/6）](/images/lessons/psychology/36-05.jpg)
+![第 36 课 模糊厌恶：为什么'不知道概率'比'概率很差'更让人生怕（6/6）](/images/lessons/psychology/36-06.jpg)
 
 ---
 

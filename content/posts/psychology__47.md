@@ -15,7 +15,11 @@ lesson: 47
 
 > **本课图解**（点击可放大）
 
-![第 47 课 ｜ 免费效应：为什么'0 元'和'1 分钱'看着只差一点，你的手却](/images/lessons/psychology/47.png)
+![第 47 课 ｜ 免费效应：为什么'0 元'和'1 分钱'看着只差一点，你的手却（1/5）](/images/lessons/psychology/47-01.jpg)
+![第 47 课 ｜ 免费效应：为什么'0 元'和'1 分钱'看着只差一点，你的手却（2/5）](/images/lessons/psychology/47-02.jpg)
+![第 47 课 ｜ 免费效应：为什么'0 元'和'1 分钱'看着只差一点，你的手却（3/5）](/images/lessons/psychology/47-03.jpg)
+![第 47 课 ｜ 免费效应：为什么'0 元'和'1 分钱'看着只差一点，你的手却（4/5）](/images/lessons/psychology/47-04.jpg)
+![第 47 课 ｜ 免费效应：为什么'0 元'和'1 分钱'看着只差一点，你的手却（5/5）](/images/lessons/psychology/47-05.jpg)
 
 ---
 

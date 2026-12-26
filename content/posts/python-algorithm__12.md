@@ -159,7 +159,7 @@ def __init__(self, name, price, count):
 
 ## 五、Python 完整实现
 
-本课代码在 `算法/Python/代码/第12课_面向对象基础.py`，一个文件、只用标准库（其实没用任何库）。运行命令：
+本课代码在 `第12课_面向对象基础.py`，一个文件、只用标准库（其实没用任何库）。运行命令：
 
 ```bash
 python 第12课_面向对象基础.py
@@ -274,9 +274,9 @@ print("=" * 42)
 
 ---
 
-## 八、本机运行结果（真实运行，逐字核对）
+## 八、运行结果（真实运行，逐字核对）
 
-运行命令（在 `算法/Python/代码/` 目录）：
+运行命令（在 `` 目录）：
 
 ```bash
 python 第12课_面向对象基础.py
@@ -334,7 +334,7 @@ python 第12课_面向对象基础.py
 
 ---
 
-## 十、常见错误与解决方法（本机实测）
+## 十、常见错误与解决方法（实测）
 
 **错误 1：调用对象方法时多传了参数 → `TypeError`**
 
@@ -343,7 +343,7 @@ d = Drink("珍珠奶茶", 12, 2)
 print(d.subtotal(5))     # 错误：self 已被自动传入，又多给一个 5
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 TypeError: Drink.subtotal() takes 1 positional argument but 2 were given
@@ -359,7 +359,7 @@ d = Drink("珍珠奶茶", 12, 2)
 print(d.sugar)           # 错误：这个类没定义 sugar 属性
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 AttributeError: 'Drink' object has no attribute 'sugar'
@@ -375,7 +375,7 @@ def show(self):
     print(price)         # 错误：漏写 self.，price 成了不存在的局部变量
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 NameError: name 'price' is not defined. Did you mean: 'self.price'?
@@ -425,4 +425,4 @@ NameError: name 'price' is not defined. Did you mean: 'self.price'?
 
 ---
 
-> 本课代码全部本机实跑验证：主程序退出码 0，输出逐字核对；三处错误实测退出码 1（TypeError / AttributeError / NameError），报错原文已核对。
+> 本课代码全部实跑验证：主程序退出码 0，输出逐字核对；三处错误实测退出码 1（TypeError / AttributeError / NameError），报错原文已核对。

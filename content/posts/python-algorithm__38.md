@@ -14,7 +14,12 @@ lesson: 38
 
 > **本课图解**（点击可放大）
 
-![第 38 课：贪心算法](/images/lessons/python-algorithm/38.png)
+![第 38 课：贪心算法（1/6）](/images/lessons/python-algorithm/38-01.jpg)
+![第 38 课：贪心算法（2/6）](/images/lessons/python-algorithm/38-02.jpg)
+![第 38 课：贪心算法（3/6）](/images/lessons/python-algorithm/38-03.jpg)
+![第 38 课：贪心算法（4/6）](/images/lessons/python-algorithm/38-04.jpg)
+![第 38 课：贪心算法（5/6）](/images/lessons/python-algorithm/38-05.jpg)
+![第 38 课：贪心算法（6/6）](/images/lessons/python-algorithm/38-06.jpg)
 
 ---
 
@@ -206,9 +211,9 @@ def max_lectures_brute(acts):
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
-代码：`算法/Python/代码/第38课_贪心算法.py`，本机 `python` 实跑，退出码 0。以下输出逐字摘自真实运行结果。
+代码：`第38课_贪心算法.py`，`python` 实跑，退出码 0。以下输出逐字摘自真实运行结果。
 
 **贪心找零**：面值 `[1, 5, 10, 20]` 找 47 元 → `[(20, 2), (5, 1), (1, 2)]`，共 5 张，没凑出 0。
 
@@ -359,4 +364,4 @@ if s > last_end:             # 错误：应为 >=，写成 > 会漏掉首尾相�
 
 ---
 
-> 本课代码：`算法/Python/代码/第38课_贪心算法.py`（本机 `python` 实跑退出码 0，输出逐字核对）
+> 本课代码：`第38课_贪心算法.py`（`python` 实跑退出码 0，输出逐字核对）

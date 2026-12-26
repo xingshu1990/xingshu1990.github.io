@@ -2216,7 +2216,7 @@ if abs(math.log(prod) - lg) > 1e-9:
 
 **第 1 步：只改代码，看它能不能修好**
 
-打开 `code/day18_data.py`，在 `EXTRA_WORDS` 里加一行：
+打开 `day18_data.py`，在 `EXTRA_WORDS` 里加一行：
 
 ```python
 "没压坏",
@@ -2240,7 +2240,7 @@ if abs(math.log(prod) - lg) > 1e-9:
 
 **第 2 步：补一条数据，看它能不能学会**
 
-打开 `code/day18_make_corpus.py`，在 `ROWS` 末尾加一条：
+打开 `day18_make_corpus.py`，在 `ROWS` 末尾加一条：
 
 ```python
 ("041", "苹果一个没压坏，包装结实，满意。", "好评"),

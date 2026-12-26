@@ -14,7 +14,8 @@ lesson: 27
 
 > **本课图解**（点击可放大）
 
-![第27课 二分查找](/images/lessons/python-algorithm/27.png)
+![第27课 二分查找（1/2）](/images/lessons/python-algorithm/27-01.jpg)
+![第27课 二分查找（2/2）](/images/lessons/python-algorithm/27-02.jpg)
 
 ---
 
@@ -132,7 +133,6 @@ lesson: 27
 运行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第27课_二分查找.py
 ```
 
@@ -337,7 +337,7 @@ print("线性 O(n) 从头找，二分 O(log n) 砍着找；前提永远是「已
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
 实际执行命令：`python 第27课_二分查找.py`（退出码 0）。真实输出：
 
@@ -449,7 +449,7 @@ messy = [40, 8, 25, 10]   # 故意不排序
 print("无序表找10 →", bs(messy, 10))
 ```
 
-本机实测输出（退出码 0）：
+实测输出（退出码 0）：
 
 ```
 无序表找10 → -1 （10明明在表里，却返回-1）
@@ -479,7 +479,7 @@ def bs_stuck(items, target):
 print("两元素[8,10]找10 →", bs_stuck([8, 10], 10))
 ```
 
-本机实测输出（退出码 0，加了 guard 防止真死循环）：
+实测输出（退出码 0，加了 guard 防止真死循环）：
 
 ```
 两元素[8,10]找10 → 卡死：循环20次仍未结束，low停在上一次mid
@@ -496,7 +496,7 @@ mid = (low + high) / 2       # 错误：/ 得浮点，应为 //
 print(items[mid])
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 TypeError: list indices must be integers or slices, not float

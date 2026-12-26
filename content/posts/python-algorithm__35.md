@@ -14,7 +14,12 @@ lesson: 35
 
 > **本课图解**（点击可放大）
 
-![第 35 课：递归](/images/lessons/python-algorithm/35.png)
+![第 35 课：递归（1/6）](/images/lessons/python-algorithm/35-01.jpg)
+![第 35 课：递归（2/6）](/images/lessons/python-algorithm/35-02.jpg)
+![第 35 课：递归（3/6）](/images/lessons/python-algorithm/35-03.jpg)
+![第 35 课：递归（4/6）](/images/lessons/python-algorithm/35-04.jpg)
+![第 35 课：递归（5/6）](/images/lessons/python-algorithm/35-05.jpg)
+![第 35 课：递归（6/6）](/images/lessons/python-algorithm/35-06.jpg)
 
 ---
 
@@ -96,7 +101,7 @@ def countdown(n):
 countdown(5)
 ```
 
-本机实跑输出：
+实跑输出：
 
 ```
 5 -> 4 -> 3 -> 2 -> 1 -> 到 0 停！
@@ -133,7 +138,7 @@ def factorial(n):
     return n * factorial(n - 1)
 ```
 
-本机实跑输出：
+实跑输出：
 
 ```
 0! = 1
@@ -180,7 +185,7 @@ def factorial_trace(n, depth=0):
 factorial_trace(3)
 ```
 
-本机实跑输出：
+实跑输出：
 
 ```
 进入 factorial(3)
@@ -226,7 +231,7 @@ def fib_loop(n):
     return a
 ```
 
-本机实跑输出（对比结果 + 递归调用次数）：
+实跑输出（对比结果 + 递归调用次数）：
 
 ```
 fib(0) = 递归 0 / 循环 0，递归调用 1 次
@@ -298,7 +303,7 @@ def fact(n):
     return n * fact(n - 1)   # 没有 n<=1 的刹车
 ```
 
-本机实测报错：`RecursionError: maximum recursion depth exceeded`。
+实测报错：`RecursionError: maximum recursion depth exceeded`。
 **原因**：没有基线，永远停不下来，一直压栈到超过上限（约 1000 层）。**改法**：先写 `if n <= 1: return 1`。
 
 ### 错误 2：递归参数没向基线靠近
@@ -310,7 +315,7 @@ def fact(n):
     return n * fact(n)       # 写 n，不是 n-1
 ```
 
-本机实测报错：`RecursionError: maximum recursion depth exceeded`。
+实测报错：`RecursionError: maximum recursion depth exceeded`。
 **原因**：虽然写了基线，但参数一直是 5，永远到不了 `n <= 1`，原地打转。**改法**：`fact(n - 1)`，保证每次调用都更接近基线。
 
 ### 错误 3：基线返回值写错，用 None 参与加法
@@ -322,7 +327,7 @@ def rec_sum(lst):
     return lst[0] + rec_sum(lst[1:])
 ```
 
-本机实测报错：`TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'`。
+实测报错：`TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'`。
 **原因**：空列表时返回 `None`，上一层拿 `数字 + None` 就崩了。**改法**：基线返回 `0`（加法的最小单位），让它能安全参与运算。
 
 > 教训：写递归先写基线，再写递归；写完问自己两句——"参数变小了吗？""基线返回值类型和递归分支对得上吗？"
@@ -371,4 +376,4 @@ def rec_sum(lst):
 
 ---
 
-> 本课代码：`算法/Python/代码/第35课_递归.py`（本机 `python` 实跑退出码 0，输出逐字核对）
+> 本课代码：`第35课_递归.py`（`python` 实跑退出码 0，输出逐字核对）

@@ -14,7 +14,12 @@ lesson: 34
 
 > **本课图解**（点击可放大）
 
-![第 34 课：滑动窗口](/images/lessons/python-algorithm/34.png)
+![第 34 课：滑动窗口（1/6）](/images/lessons/python-algorithm/34-01.jpg)
+![第 34 课：滑动窗口（2/6）](/images/lessons/python-algorithm/34-02.jpg)
+![第 34 课：滑动窗口（3/6）](/images/lessons/python-algorithm/34-03.jpg)
+![第 34 课：滑动窗口（4/6）](/images/lessons/python-algorithm/34-04.jpg)
+![第 34 课：滑动窗口（5/6）](/images/lessons/python-algorithm/34-05.jpg)
+![第 34 课：滑动窗口（6/6）](/images/lessons/python-algorithm/34-06.jpg)
 
 ---
 
@@ -91,7 +96,7 @@ for left in range(0, 3):
     print(f"left={left}, right={right} -> 窗口 {window}")
 ```
 
-本机实跑输出：
+实跑输出：
 
 ```
 left=0, right=2 -> 窗口 ['珍珠奶茶', '冰美式', '柠檬水']
@@ -127,7 +132,7 @@ def fixed_window_sum(days, k):
 
 核心就一行：`cur += days[i] - days[i-k]`。右边进来的加上，左边出去的减掉。每个新窗口只做 1 加 1 减。
 
-### 3. 本机实跑输出
+### 3. 实跑输出
 
 ```
 每日营业额： [12, 15, 8, 20, 10, 18]
@@ -176,7 +181,7 @@ def longest_unique_window(items):
 - `last_pos[item] >= left`：必须是窗口**内**的重复才算。如果上次出现的位置已经被左指针甩在窗外，就不用再收。
 - `left = last_pos[item] + 1`：跳到上次位置的下一位，不是 `last_pos[item]`（那样重复元素还留在窗口里）。
 
-### 3. 本机实跑输出
+### 3. 实跑输出
 
 ```
 订单流： ['珍珠奶茶', '冰美式', '柠檬水', '冰美式', '热可可', '珍珠奶茶', '抹茶拿铁']
@@ -227,7 +232,7 @@ def min_len_reaching_target(amounts, target):
 
 为什么是 `while` 不是 `if`？因为收掉左边一个元素后，窗口可能**仍然达标**，要继续收。用 `if` 只收一次，会漏掉更短的段（见"常见错误"）。
 
-### 3. 本机实跑输出
+### 3. 实跑输出
 
 ```
 每单金额： [5, 8, 4, 12, 6, 9, 3]
@@ -313,7 +318,7 @@ for i in range(k, len(days) + 1):     # 多滑一格
     cur = cur + days[i] - days[i - k]  # i 到 len 时 days[i] 越界
 ```
 
-本机实测报错：`IndexError: list index out of range`。
+实测报错：`IndexError: list index out of range`。
 **原因**：`range(k, len(days))` 已经滑到最后一个窗口（下标 `len-1`），`+1` 就多取一个不存在的元素。**改法**：上界用 `len(days)`，不含终点。
 
 ### 错误 2：求最短用 `if` 不用 `while`，只收缩一次
@@ -324,7 +329,7 @@ if total >= target:               # 只收一次
     total -= amounts[left]; left += 1
 ```
 
-本机实测：正解是 3，用 `if` 得 **4**（静默错，不报错）。
+实测：正解是 3，用 `if` 得 **4**（静默错，不报错）。
 **原因**：收掉左边一个后可能还达标，需要继续收。用 `while` 反复收，才能找到最短段。
 
 ### 错误 3：求最长遇重复 `left = last[item]` 忘了 `+1`
@@ -334,7 +339,7 @@ if item in last and last[item] >= left:
     left = last[item]             # 忘了 +1
 ```
 
-本机实测：正解是 3，忘加 1 得 **4**，窗口里 `['a','b','a','c']` 仍含重复（静默错）。
+实测：正解是 3，忘加 1 得 **4**，窗口里 `['a','b','a','c']` 仍含重复（静默错）。
 **原因**：left 停在重复元素本身的位置，没把它踢出去。**改法**：`left = last[item] + 1`。
 
 > 教训：错误 2、3 都不报错、照样出结果，只是答案错。这类"静默错"更危险——必须拿已知答案的小样例核对，不能只看程序跑没跑起来。
@@ -382,4 +387,4 @@ if item in last and last[item] >= left:
 
 ---
 
-> 本课代码：`算法/Python/代码/第34课_滑动窗口.py`（本机 `python` 实跑退出码 0，输出逐字核对）
+> 本课代码：`第34课_滑动窗口.py`（`python` 实跑退出码 0，输出逐字核对）

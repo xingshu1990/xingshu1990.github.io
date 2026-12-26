@@ -14,7 +14,12 @@ lesson: 40
 
 > **本课图解**（点击可放大）
 
-![第40课 最短路径算法：在地图上找最短的路](/images/lessons/python-algorithm/40.png)
+![第40课 最短路径算法：在地图上找最短的路（1/6）](/images/lessons/python-algorithm/40-01.jpg)
+![第40课 最短路径算法：在地图上找最短的路（2/6）](/images/lessons/python-algorithm/40-02.jpg)
+![第40课 最短路径算法：在地图上找最短的路（3/6）](/images/lessons/python-algorithm/40-03.jpg)
+![第40课 最短路径算法：在地图上找最短的路（4/6）](/images/lessons/python-algorithm/40-04.jpg)
+![第40课 最短路径算法：在地图上找最短的路（5/6）](/images/lessons/python-algorithm/40-05.jpg)
+![第40课 最短路径算法：在地图上找最短的路（6/6）](/images/lessons/python-algorithm/40-06.jpg)
 
 ---
 
@@ -201,7 +206,7 @@ Dijkstra 绕更多路（5 条边）反而只要 12 分钟
 
 到 F「路最少」是 3 条边、耗时 15 分钟；「最快」却要绕 5 条边、只要 12 分钟。**所以带权图绝对不能直接用 BFS**，要用 Dijkstra。
 
-## 十、本机运行结果汇总
+## 十、运行结果汇总
 
 执行命令：`cd 算法/Python/代码 && python 第40课_最短路径算法.py`（退出码 0）
 
@@ -224,7 +229,7 @@ Dijkstra 从 A 到各店最快分钟: {'A': 0, 'B': 3, 'C': 2, 'D': 8, 'E': 10, 
 - **网络路由**：数据包从源到目的经过最少跳数（BFS）或最低延迟（Dijkstra）。
 - **社交关系**：「几度人脉」——最少通过几个人认识（无权 BFS）。
 
-## 十二、常见错误与解决方法（本机实测）
+## 十二、常见错误与解决方法（实测）
 
 | 错误 | 实测结果 | 原因 | 正确做法 |
 |---|---|---|---|

@@ -212,12 +212,11 @@ show_scope()   # 正常
 
 ## 五、Python 完整实现
 
-源码：`算法/Python/代码/第06课_函数.py`
+源码：`第06课_函数.py`
 
 运行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第06课_函数.py
 ```
 
@@ -251,7 +250,7 @@ python 第06课_函数.py
 
 ---
 
-## 八、本机运行结果
+## 八、运行结果
 
 环境：Windows 11 / Python 3.13.14，命令 `python 第06课_函数.py`，退出码 0。真实输出（逐字核对）：
 
@@ -318,7 +317,7 @@ python 第06课_函数.py
 
 ---
 
-## 十、常见错误与解决方法（本机实测）
+## 十、常见错误与解决方法（实测）
 
 **错误 1：定义函数漏冒号**
 
@@ -327,7 +326,7 @@ def say_hi()
     print("hi")
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
     def say_hi()
@@ -345,7 +344,7 @@ def cup_price(price, count):
 cup_price(12)     # 少传了一个
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 TypeError: cup_price() missing 1 required positional argument: 'count'
@@ -362,7 +361,7 @@ f()
 print(temp)
 ```
 
-本机实测报错（退出码 1）：
+实测报错（退出码 1）：
 
 ```
 NameError: name 'temp' is not defined

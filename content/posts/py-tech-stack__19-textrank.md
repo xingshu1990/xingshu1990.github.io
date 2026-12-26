@@ -77,14 +77,14 @@ lesson: 19
 
 | 序号 | 产物 | 文件 |
 |---|---|---|
-| 1 | 一份「词的关系网」 | `code/day19_graph.py` |
-| 2 | TextRank 迭代器（20 轮看收敛） | `code/day19_textrank.py` |
-| 3 | 纸笔可复现的 4 词手算演示 | `code/day19_handcalc.py` |
-| 4 | 三个旋钮的实验（窗口/阻尼/轮数） | `code/day19_tune.py` |
-| 5 | TF-IDF 榜 vs TextRank 榜 并排对比 | `code/day19_compare.py` |
+| 1 | 一份「词的关系网」 | `day19_graph.py` |
+| 2 | TextRank 迭代器（20 轮看收敛） | `day19_textrank.py` |
+| 3 | 纸笔可复现的 4 词手算演示 | `day19_handcalc.py` |
+| 4 | 三个旋钮的实验（窗口/阻尼/轮数） | `day19_tune.py` |
+| 5 | TF-IDF 榜 vs TextRank 榜 并排对比 | `day19_compare.py` |
 | 6 | 一份能直接发给团长的报告 | `code/关键词报告.md` |
-| 7 | 7 个必踩的坑（现场复现报错） | `code/day19_errors.py` |
-| 8 | 34 项自检 | `code/day19_check.py` |
+| 7 | 7 个必踩的坑（现场复现报错） | `day19_errors.py` |
+| 8 | 34 项自检 | `day19_check.py` |
 
 ---
 
@@ -2867,7 +2867,7 @@ check("window=5 与 window=9 完全相同", g5 == g9)
 
 ### 作业 1（8 分钟）：把窗口改成 2，看谁掉下来
 
-打开 `code/day19_tune.py`，把第一段的窗口列表改成只跑 2：
+打开 `day19_tune.py`，把第一段的窗口列表改成只跑 2：
 
 ```python
 for w in (2,):
@@ -2897,7 +2897,7 @@ for w in (2,):
 
 ### 作业 2（7 分钟）：把阻尼改成 0.95
 
-打开 `code/day19_tune.py`，第二节的列表改成：
+打开 `day19_tune.py`，第二节的列表改成：
 
 ```python
 for d in (0.95,):

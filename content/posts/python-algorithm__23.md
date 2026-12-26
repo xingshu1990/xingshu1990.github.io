@@ -14,7 +14,11 @@ lesson: 23
 
 > **本课图解**（点击可放大）
 
-![第23课 二叉搜索树（BST）](/images/lessons/python-algorithm/23.png)
+![第23课 二叉搜索树（BST）（1/5）](/images/lessons/python-algorithm/23-01.jpg)
+![第23课 二叉搜索树（BST）（2/5）](/images/lessons/python-algorithm/23-02.jpg)
+![第23课 二叉搜索树（BST）（3/5）](/images/lessons/python-algorithm/23-03.jpg)
+![第23课 二叉搜索树（BST）（4/5）](/images/lessons/python-algorithm/23-04.jpg)
+![第23课 二叉搜索树（BST）（5/5）](/images/lessons/python-algorithm/23-05.jpg)
 
 ---
 
@@ -222,7 +226,7 @@ def price_range(node, low, high, out):
         price_range(node.right, low, high, out)
 ```
 
-本机运行结果：
+运行结果：
 
 ```text
 今日价目表（按价格从低到高）：

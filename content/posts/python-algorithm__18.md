@@ -122,10 +122,9 @@ while cur is not None and steps < i:
 
 ## 五、Python 完整代码实现
 
-完整代码在：`算法/Python/代码/第18课_链表.py`。运行命令：
+完整代码在：`第18课_链表.py`。运行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第18课_链表.py
 ```
 
@@ -154,7 +153,7 @@ python 第18课_链表.py
 
 > 一句话：频繁往头部加东西，选链表；频繁按下标随机取，选数组。看你的程序最常干哪种活。
 
-## 八、本机运行结果
+## 八、运行结果
 
 在 `Python 3.13.14` 上实跑 `python 第18课_链表.py`，退出码 0，关键输出：
 
@@ -183,7 +182,7 @@ python 第18课_链表.py
 
 ## 十、常见错误与解决方法
 
-以下三个错误都在本机实测（退出码 1），报错原文已核对：
+以下三个错误都在实测（退出码 1），报错原文已核对：
 
 1. **把链表当数组用下标**：`head[0]` → `TypeError: 'Node' object is not subscriptable`。链表没有编号，不能 `[]`，要遍历取。
 2. **尾节点的 next 是 None 还硬摸**：`head.next.data`（head 是唯一节点）→ `AttributeError: 'NoneType' object has no attribute 'data'`。摸之前先判断 `cur is not None`。

@@ -148,7 +148,7 @@ split() 结果： ['团长你好我订的苹果什么时候到']
 
 ## 四、八个零件，一个一个拆
 
-打开 `code/day16_basics.py`，八个小节，每节只讲一件事。下面按真实输出逐节讲。
+打开 `day16_basics.py`，八个小节，每节只讲一件事。下面按真实输出逐节讲。
 
 ### 零件 1：`split()` 对中文失效（已在上文看过）
 
@@ -238,7 +238,7 @@ for size in range(min(max_len, len(text) - i), 0, -1):   # 4 → 3 → 2 → 1
 
 **行业里的标准答案是 `jieba`（结巴分词）**，它用统计模型 + 词典，准确率高得多，一行代码搞定。但——
 
-> **本机实测：`jieba` 未安装，`pip install jieba` 因 PyPI 直连 SSL 阻断装不上（和[第 14 课](/py-tech-stack/14-excel/)装 `openpyxl` 时同一个问题）。**
+> **实测：`jieba` 未安装，`pip install jieba` 因 PyPI 直连 SSL 阻断装不上（和[第 14 课](/py-tech-stack/14-excel/)装 `openpyxl` 时同一个问题）。**
 > 所以本课用**手写最大匹配**。不是为了让你以后都手写，而是**只有自己写一遍，你才知道 `jieba.cut()` 那一行背后在干什么**。等哪天网络通了，`pip install jieba` 之后，把 `tokenize` 里的 `max_match` 换成 `jieba.cut` 即可，其余代码一个字都不用改——**这就是[第 12 课](/py-tech-stack/12-import/)"[函数](/py-tech-stack/08-def/)封装"的价值**。
 
 ### 零件 4：停用词——把"废话"扔掉
@@ -459,7 +459,7 @@ def read_text_safe(path):
 | — | `停用词.txt` | 124 个停用词，一行一个 | **要改就改这个** |
 | — | `留言/` | 12 个 .txt + 1 个 .md（应被跳过） | 换成你自己的文件 |
 
-**运行顺序（在 `code/` 目录下）：**
+**运行顺序（在解压后的目录下）：**
 
 ```
 python day16_make_notes.py     ← 造数据（只跑一次）
@@ -1580,14 +1580,14 @@ Top10 的次数：6 + 3 + 3 + 3 + 2 + 1 + 1 + 1 + 1 + 1 = **22**
 | # | 报错原文 | 真实原因 | 怎么修 |
 |---|---|---|---|
 | 1 | `UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb9 in position 2: invalid start byte` | 用 `utf-8` 读 GBK 文件 | 用 `read_text_safe`（三种编码轮着试）；或 `encoding="gbk"` |
-| 2 | `FileNotFoundError: [WinError 3] 系统找不到指定的路径。: '留言记录'` | 文件夹名写错，或不在 `code/` 目录下运行 | `print(os.getcwd())` 看当前在哪；`os.path.exists` 先问 |
+| 2 | `FileNotFoundError: [WinError 3] 系统找不到指定的路径。: '留言记录'` | 文件夹名写错，或不在解压后的目录下运行 | `print(os.getcwd())` 看当前在哪；`os.path.exists` 先问 |
 | 3 | `AttributeError: 'NoneType' object has no attribute 'replace'` | 传进来的是 `None`（空单元格/JSON null），没做防御 | `clean_text` 第一行 `if text is None: return ""` |
 | 4 | `KeyError: '西瓜'` | 用**普通字典**取不存在的键 | 改 `Counter`（给 0）或 `d.get("西瓜", 0)` |
 | 5 | `ValueError: mode 只能是 word / char / bigram，收到：wordd` | 参数拼错 | 这是**我们故意写的报错**，把可选值列出来 |
 | 6 | `TypeError: unhashable type: 'list'` | `tokens.append(列表)` 而不是 `extend`，列表套列表进了 `Counter` | 改 `extend` |
 | 7 | `ZeroDivisionError: division by zero` | 文件夹是空的，`total_tokens` 为 0 | `x if total_tokens else 0.0` |
 | 8 | `TypeError: sequence item 0: expected str instance, int found` | `" ".join()` 里混了数字 | 先 `str()` |
-| 9 | `ModuleNotFoundError: No module named 'day16_clean'` | 不在 `code/` 目录下运行，找不到同目录模块 | `cd` 到 `code/` 再跑 |
+| 9 | `ModuleNotFoundError: No module named 'day16_clean'` | 不在解压后的目录下运行，找不到同目录模块 | `cd` 到 `code/` 再跑 |
 | 10 | 程序跑完**没有报错，但报告是空的** | ① 扩展名过滤太严（`.TXT`）② 路径错但 `listdir` 返回空 ③ `is_meaningful` 过滤太狠 | 先 `print(len(notes))`，再逐层打印中间结果 |
 
 **第 10 条最重要。** 前面九条都会"喊"，第十条不喊——**它静静地给你一份空报告，你还以为"这周顾客没什么意见"。**
@@ -1622,7 +1622,7 @@ Top10 的次数：6 + 3 + 3 + 3 + 2 + 1 + 1 + 1 + 1 + 1 = **22**
 
 **基础三步（必须做，约 15 分钟）：**
 
-1. **跑通全流程。** 在 `code/` 目录下依次运行 `day16_make_notes.py` → `day16_report.py` → `day16_check.py`。确认看到"自检结果：通过 17 项，失败 0 项"，并用 Excel 打开 `词频表.csv` 确认中文不乱码、没有空行。
+1. **跑通全流程。** 在解压后的目录下依次运行 `day16_make_notes.py` → `day16_report.py` → `day16_check.py`。确认看到"自检结果：通过 17 项，失败 0 项"，并用 Excel 打开 `词频表.csv` 确认中文不乱码、没有空行。
 
 2. **改词表，看排名怎么变。** 打开 `停用词.txt`，在末尾加一行 `团长`，重跑 `day16_report.py`。**预期结果（已实测）：**
 

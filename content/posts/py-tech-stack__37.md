@@ -20,7 +20,12 @@ lesson: 37
 
 > **本课图解**（点击可放大）
 
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验](/images/lessons/py-tech-stack/37.png)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（1/6）](/images/lessons/py-tech-stack/37-01.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（2/6）](/images/lessons/py-tech-stack/37-02.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（3/6）](/images/lessons/py-tech-stack/37-03.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（4/6）](/images/lessons/py-tech-stack/37-04.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（5/6）](/images/lessons/py-tech-stack/37-05.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（6/6）](/images/lessons/py-tech-stack/37-06.jpg)
 
 ---
 
@@ -92,7 +97,7 @@ lesson: 37
 
 - I/O 串行：**合计 1.602 秒**（理论 8 × 0.2 = 1.6 秒）。
 - CPU 串行：**合计 2.022 秒**（8 个任务每个约 0.25 秒）。
-- 本机环境：Python 3.13.14、12 个逻辑核、Windows、线程切换间隔 5 毫秒。
+- 运行环境：Python 3.13.14、12 个逻辑核、Windows、线程切换间隔 5 毫秒。
 
 ```python
 # -*- coding: utf-8 -*-
@@ -1103,7 +1108,7 @@ if __name__ == "__main__":
 
 - 新增 `day37_to_thread.py`：同步 `io_task` 用 `to_thread` 包一层（逐个 vs `gather`）+ 真实业务 `ChatService.ask` 对照。
 - `asyncio.to_thread(func, *args)`：标准库 3.9+ 提供，等价于「`await` 一个在线程池里跑的同步函数」。
-- 真实业务接线：`from assistant34 import ChatService, Config, data as D`（第 36 课打好的包，`code/assistant34`）。
+- 真实业务接线：`from assistant34 import ChatService, Config, data as D`（第 36 课打好的包，`assistant34`）。
 - 日志隔离：`ChatService(Config(log_path=...))` 把日志写到系统临时目录，不弄脏 `code/`。
 
 ### 验证点（看到这五件事就算过）
@@ -2751,7 +2756,7 @@ ChatService 5700 次：串行 1.891 秒 ｜ 线程池 2.193 ｜ 进程池 0.990 
 
 > 每项都给出「做什么 → 看到什么算过」。做完最后一项 `python _hw37_check.py` 会得到 24 / 24 项通过。
 
-1. **量两条基线（3 分钟）**：在 `code/` 下依次运行 `python day37_baseline.py` 与 `python day37_io_threads.py`，抄下 4 个数字：I/O 串行约 1.60 秒、8 工人约 0.20 秒、加速比约 7.9 倍、吞吐约 39.5 个/秒。（耗时每次略有波动，看量级即可。）
+1. **量两条基线（3 分钟）**：在 `code/` 下依次运行 `python day37_baseline.py`（脚本见本页底部下载卡片） 与 `python day37_io_threads.py`，抄下 4 个数字：I/O 串行约 1.60 秒、8 工人约 0.20 秒、加速比约 7.9 倍、吞吐约 39.5 个/秒。（耗时每次略有波动，看量级即可。）
 2. **改一个常量观察规律（4 分钟）**：把 `day37_io_threads.py` 第 21 行的 `COUNT = 8` 改成 `COUNT = 4`，运行后观察「三、工人数对 I/O 任务的影响」表：1 / 2 / 4 个工人应约为 0.8 / 0.4 / 0.2 秒。看完把 `COUNT` 改回 `8`。
 3. **手算 4 个数字（5 分钟）**：① 8 × 0.2 = ? ② Amdahl：p=0.9、n=4 时 1 ÷ (0.1 + 0.225) = ? ③ 启动账：2.061 ÷ 4 + 0.235 = ? 秒，加速比 2.061 ÷ 这个数 = ? ④ 竞态：2 个线程各加 5,000 次，期望多少次？答案见 `python day37_handcalc.py`。
 4. **说清 GIL（4 分钟）**：运行 `python day37_gil.py` 与 `python day37_process.py`，对着输出口述：为什么线程池 4 线程跑 CPU 只有 0.89 倍（反而慢），而进程池 4 进程能到 2.37 倍？
@@ -2920,9 +2925,9 @@ if __name__ == "__main__":
 
 - **视觉论点**：并发有三把钥匙——「等」用线程池 / asyncio 叠等待，「算」被 GIL 锁住只能上进程池；四种跑法结果逐字一致（指纹相同）。
 - **文件**（与课文同目录）：
-  - `编程/Python/课程/第37课_并发编程入门_图解.excalidraw`（35 个元素，竖排 6 块 1200 宽卡片）
-  - `编程/Python/课程/第37课_并发编程入门_图解.png`（4880 × 10520）
-  - `编程/Python/课程/第37课_并发编程入门_图解.jpg`（1500 × 3234，用于邮件内联）
+  - `第37课_并发编程入门_图解.excalidraw`（35 个元素，竖排 6 块 1200 宽卡片）
+  - `第37课_并发编程入门_图解.png`（4880 × 10520）
+  - `第37课_并发编程入门_图解.jpg`（1500 × 3234，用于邮件内联）
 - **六块内容**：① 标题与视觉论点 → ② 先量基线（I/O 1.602 秒 / CPU 2.022 秒 / 切换 5 毫秒）→ ③ 等的时候（线程池 1/2/4/8 工人与 asyncio gather 实测）→ ④ 算的时候（GIL 线程 0.89 倍 vs 进程池 2.37 倍）→ ⑤ 真实业务 ChatService 5700 次四跑法对照 → ⑥ 代码与选型表。
 - **渲染**：按 `MAIL_RENDER_RULES.md` 用 `excalidraw_mail_render.py` 竖排 6 块、逐块裁白、缩到 1200px、JPEG quality=92 内联进邮件正文开头；原 PNG 与 `.excalidraw` 一并作为附件。
 
@@ -2930,17 +2935,17 @@ if __name__ == "__main__":
 
 | 文件 | 作用 |
 |---|---|
-| `code/day37_baseline.py` | 串行基线：io_task 1.602 秒 / cpu_task 2.022 秒 |
-| `code/day37_io_threads.py` | 线程池跑 I/O：三种写法 + 工人数 1/2/4/8 |
-| `code/day37_gil.py` | 线程池跑 CPU（GIL）+ 竞态实验（Lock） |
-| `code/day37_process.py` | 进程池跑 CPU + PID 证据 + 启动开销 + pickle 限制 |
-| `code/day37_asyncio.py` | 协程 / 事件循环 / gather / time.sleep 反例 |
-| `code/day37_to_thread.py` | 同步函数进协程 + ChatService 19 条对照 |
-| `code/day37_chatservice.py` | ChatService 5700 次四跑法压测 + 指纹核对 |
-| `code/day37_handcalc.py` | 七段手算（Fraction 精确分数） |
-| `code/day37_errors.py` | 11 个坑现场复现 |
-| `code/day37_check.py` | 59 条自检断言（59/59 通过） |
-| `code/day37_report.py` | 生成 `并发报告37.md` + `并发数据37.json` |
+| `day37_baseline.py` | 串行基线：io_task 1.602 秒 / cpu_task 2.022 秒 |
+| `day37_io_threads.py` | 线程池跑 I/O：三种写法 + 工人数 1/2/4/8 |
+| `day37_gil.py` | 线程池跑 CPU（GIL）+ 竞态实验（Lock） |
+| `day37_process.py` | 进程池跑 CPU + PID 证据 + 启动开销 + pickle 限制 |
+| `day37_asyncio.py` | 协程 / 事件循环 / gather / time.sleep 反例 |
+| `day37_to_thread.py` | 同步函数进协程 + ChatService 19 条对照 |
+| `day37_chatservice.py` | ChatService 5700 次四跑法压测 + 指纹核对 |
+| `day37_handcalc.py` | 七段手算（Fraction 精确分数） |
+| `day37_errors.py` | 11 个坑现场复现 |
+| `day37_check.py` | 59 条自检断言（59/59 通过） |
+| `day37_report.py` | 生成 `并发报告37.md` + `并发数据37.json` |
 | `code/_hw37_check.py` | 作业复核 24 条（24/24 通过） |
 | `code/并发报告37.md` / `并发数据37.json` | 实测报告与原始数据 |
 

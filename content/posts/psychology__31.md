@@ -14,7 +14,12 @@ lesson: 31
 
 > **本课图解**（点击可放大）
 
-![心理学第31课｜确定性效应：为什么'稳拿'比'大概率'更诱人](/images/lessons/psychology/31.png)
+![心理学第31课｜确定性效应：为什么'稳拿'比'大概率'更诱人（1/6）](/images/lessons/psychology/31-01.jpg)
+![心理学第31课｜确定性效应：为什么'稳拿'比'大概率'更诱人（2/6）](/images/lessons/psychology/31-02.jpg)
+![心理学第31课｜确定性效应：为什么'稳拿'比'大概率'更诱人（3/6）](/images/lessons/psychology/31-03.jpg)
+![心理学第31课｜确定性效应：为什么'稳拿'比'大概率'更诱人（4/6）](/images/lessons/psychology/31-04.jpg)
+![心理学第31课｜确定性效应：为什么'稳拿'比'大概率'更诱人（5/6）](/images/lessons/psychology/31-05.jpg)
+![心理学第31课｜确定性效应：为什么'稳拿'比'大概率'更诱人（6/6）](/images/lessons/psychology/31-06.jpg)
 
 ---
 

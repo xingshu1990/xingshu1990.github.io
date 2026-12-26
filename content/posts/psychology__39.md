@@ -14,7 +14,12 @@ lesson: 39
 
 > **本课图解**（点击可放大）
 
-![第 39 课 贝叶斯直觉：为什么'检查阳性'不等于'真的有病'](/images/lessons/psychology/39.png)
+![第 39 课 贝叶斯直觉：为什么'检查阳性'不等于'真的有病'（1/6）](/images/lessons/psychology/39-01.jpg)
+![第 39 课 贝叶斯直觉：为什么'检查阳性'不等于'真的有病'（2/6）](/images/lessons/psychology/39-02.jpg)
+![第 39 课 贝叶斯直觉：为什么'检查阳性'不等于'真的有病'（3/6）](/images/lessons/psychology/39-03.jpg)
+![第 39 课 贝叶斯直觉：为什么'检查阳性'不等于'真的有病'（4/6）](/images/lessons/psychology/39-04.jpg)
+![第 39 课 贝叶斯直觉：为什么'检查阳性'不等于'真的有病'（5/6）](/images/lessons/psychology/39-05.jpg)
+![第 39 课 贝叶斯直觉：为什么'检查阳性'不等于'真的有病'（6/6）](/images/lessons/psychology/39-06.jpg)
 
 ---
 

@@ -14,7 +14,12 @@ lesson: 46
 
 > **本课图解**（点击可放大）
 
-![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课](/images/lessons/python-algorithm/46.png)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（1/6）](/images/lessons/python-algorithm/46-01.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（2/6）](/images/lessons/python-algorithm/46-02.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（3/6）](/images/lessons/python-algorithm/46-03.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（4/6）](/images/lessons/python-algorithm/46-04.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（5/6）](/images/lessons/python-algorithm/46-05.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（6/6）](/images/lessons/python-algorithm/46-06.jpg)
 
 ---
 
@@ -160,12 +165,11 @@ with ThreadPoolExecutor(max_workers=4) as pool:
 
 ## 九、Python 完整实现
 
-代码位置：`算法/Python/代码/第46课_并发与多线程.py`
+代码位置（本页底部下载卡片可下载）：`第46课_并发与多线程.py`
 
 运行命令：
 
 ```bash
-cd 算法/Python/代码
 python 第46课_并发与多线程.py
 ```
 
@@ -200,7 +204,7 @@ python 第46课_并发与多线程.py
 
 ---
 
-## 十二、本机运行结果（真实输出，逐字核对）
+## 十二、运行结果（真实输出，逐字核对）
 
 环境：Python 3.13.14，退出码 0。
 
@@ -265,7 +269,7 @@ python 第46课_并发与多线程.py
 
 ---
 
-## 十四、常见错误与解决方法（本机实测：3 个全为静默错）
+## 十四、常见错误与解决方法（实测：3 个全为静默错）
 
 | 错误 | 现象（实测） | 原因 | 解决 |
 |---|---|---|---|

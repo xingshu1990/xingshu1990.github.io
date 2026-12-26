@@ -20,7 +20,12 @@ lesson: 40
 
 > **本课图解**（点击可放大）
 
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口](/images/lessons/py-tech-stack/40-http-api.png)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（1/6）](/images/lessons/py-tech-stack/40-http-api-01.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（2/6）](/images/lessons/py-tech-stack/40-http-api-02.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（3/6）](/images/lessons/py-tech-stack/40-http-api-03.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（4/6）](/images/lessons/py-tech-stack/40-http-api-04.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（5/6）](/images/lessons/py-tech-stack/40-http-api-05.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（6/6）](/images/lessons/py-tech-stack/40-http-api-06.jpg)
 
 ---
 
@@ -125,7 +130,7 @@ lesson: 40
 
 ### 新增或改动了什么
 
-- 新增 `code/day40_build.py`：`准备库(db_path=None)` 负责复制 + 切 WAL；`main()` 打印表行数、日志模式、`integrity_check`、目录（表 / 视图 / 索引）与历史最后 3 行。
+- 新增 `day40_build.py`：`准备库(db_path=None)` 负责复制 + 切 WAL；`main()` 打印表行数、日志模式、`integrity_check`、目录（表 / 视图 / 索引）与历史最后 3 行。
 - 复制前先删掉目标库可能残留的 `-wal` / `-shm` 旁路文件，保证每次从干净的 39 号库开始。
 - 其他脚本（并发 / 对账 / 报错 / 自检 / 作业）都调 `准备库("各自的.db")`，各用各的副本，**互不污染主库**。
 
@@ -1207,7 +1212,7 @@ PUT /ask → 405，Allow: GET, POST
 
 ### 验证点（1 分钟）
 
-1. 在 `code/` 目录跑 `python day40_api.py --port 8765`，看到 6 行启动提示（提问 / 历史 / 体检 / 数据库 / 访问日志 / 按 Ctrl+C 停止）。
+1. 在解压后的目录跑 `python day40_api.py --port 8765`，看到 6 行启动提示（提问 / 历史 / 体检 / 数据库 / 访问日志 / 按 Ctrl+C 停止）。
 2. 不关它，另开一个终端跑：
 
 ```text
@@ -1645,7 +1650,7 @@ if __name__ == "__main__":
 
 ### 新增或改动了什么
 
-- 新增 `code/day40_concurrency.py`：先 `assistant34.get_feedback()` 预热反馈模型（避免第一条反馈请求把模型初始化时间算进实验），然后：
+- 新增 `day40_concurrency.py`：先 `assistant34.get_feedback()` 预热反馈模型（避免第一条反馈请求把模型初始化时间算进实验），然后：
   1. 串行 40 条 `POST /ask`（`S001`~`S040`）；
   2. 并发 10 线程 × 4 条 = 40 条（`C001`~`C040`），用 `concurrent.futures.ThreadPoolExecutor`；
   3. 并发 10 线程发同一个 `id=SAME01`；
@@ -3685,9 +3690,9 @@ if FAIL:
 
 本课 Excalidraw 图解（与课文同目录）：
 
-- `编程/Python/课程/第40课_给留言小助手接上HTTP_API_图解.excalidraw`（源文件，可编辑）
-- `编程/Python/课程/第40课_给留言小助手接上HTTP_API_图解.png`（预览原图）
-- `编程/Python/课程/第40课_给留言小助手接上HTTP_API_图解.jpg`（邮件正文内联用，6 块竖排 1200px，quality=92）
+- `第40课_给留言小助手接上HTTP_API_图解.excalidraw`（源文件，可编辑）
+- `第40课_给留言小助手接上HTTP_API_图解.png`（预览原图）
+- `第40课_给留言小助手接上HTTP_API_图解.jpg`（邮件正文内联用，6 块竖排 1200px，quality=92）
 
 **视觉论点**：给留言小助手接 <mark class="term-hl">HTTP API</mark>，不是重写一个系统，而是给已有的 `handle()` 和 SQLite 账本开三个窗口——`POST /ask` 递一句话、`GET /history` 翻账本、`GET /stats` 看体检牌；外壳只管协议（方法/JSON/字节长度/状态码），里子只管业务（校验/落库/查询/统计），两层之间用「每请求独立连接 + WAL + UPSERT 幂等」顶住并发。实测：5 条 `/ask` 全 200、历史 19→24、同 id 重发仍 24；并发 10 线程 40 条全 200、历史 99 行、同 id 只多 1 行；对账 17 项全一致；21 个坑；自检 70/70、作业复核 29/29。
 
@@ -3717,7 +3722,6 @@ if FAIL:
 ### 一键复跑顺序（约 35 秒）
 
 ```text
-cd code
 python day40_build.py
 python day40_service.py
 python day40_client.py

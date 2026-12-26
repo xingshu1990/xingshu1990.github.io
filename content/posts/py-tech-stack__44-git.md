@@ -3,7 +3,7 @@ title: "第44课｜Git 协作进阶：Pull Request、分支保护与标签发布
 url: "/py-tech-stack/44-git/"
 slug: "44-git"
 date: 2026-12-23T00:00:03+08:00
-description: "一句话说清本课的「最小可验证闭环」 在 code/ 目录运行 python day44_mini.py：看到「直接推 main 被钩子拒绝（remote: 分支保护拒绝：main 只接受 PR 合并提交…）」→「提 PR…"
+description: "一句话说清本课的「最小可验证闭环」 运行 python day44_mini.py：看到「直接推 main 被钩子拒绝（remote: 分支保护拒绝：main 只接受 PR 合并提交…）」→「提 PR…"
 categories:
   - Python技术栈
 tags:
@@ -20,13 +20,18 @@ lesson: 44
 
 > **本课图解**（点击可放大）
 
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「](/images/lessons/py-tech-stack/44-git.png)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（1/6）](/images/lessons/py-tech-stack/44-git-01.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（2/6）](/images/lessons/py-tech-stack/44-git-02.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（3/6）](/images/lessons/py-tech-stack/44-git-03.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（4/6）](/images/lessons/py-tech-stack/44-git-04.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（5/6）](/images/lessons/py-tech-stack/44-git-05.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（6/6）](/images/lessons/py-tech-stack/44-git-06.jpg)
 
 ---
 
 ## 一句话说清本课的「最小可验证闭环」
 
-在 `code/` 目录运行 `python day44_mini.py`：看到「直接推 main 被钩子拒绝（`remote: 分支保护拒绝：main 只接受 PR 合并提交…`）」→「提 <mark class="term-hl">PR</mark> 把 `feature/导出` 推到 `refs/pull/1/head`」→「0 票合并被拒」→「老李评审通过 + CI `Ran 2 tests … OK`」→「合并提交 `Merge PR #1` 推上 main」→「附注标签 `v1.1.0` 推送成功，`git describe --tags` 输出 `v1.1.0`」。这条链跑通，本课闭环就通了。
+运行 `python day44_mini.py`（脚本见本页底部下载卡片）：看到「直接推 main 被钩子拒绝（`remote: 分支保护拒绝：main 只接受 PR 合并提交…`）」→「提 <mark class="term-hl">PR</mark> 把 `feature/导出` 推到 `refs/pull/1/head`」→「0 票合并被拒」→「老李评审通过 + CI `Ran 2 tests … OK`」→「合并提交 `Merge PR #1` 推上 main」→「附注标签 `v1.1.0` 推送成功，`git describe --tags` 输出 `v1.1.0`」。这条链跑通，本课闭环就通了。
 
 上一课（第 43 课）我们把本地仓库连到了「云端」：`push`、`pull`、`clone`、远程分支、冲突。但那时候 `main` 是**谁都能直接推**的——你本人在 main 上改一行、`git push` 就上去了。现实里的团队不是这样：`main` 是发布线，直接改会把别人的活顶掉，没测试的代码也会跟着上线。
 
@@ -856,7 +861,7 @@ hint: Updates were rejected because the tip of your current branch is behind
 
 ## 代码拆解：单文件最小闭环 `day44_mini.py`（可直接运行）
 
-前面每一站都依赖 `day44_common.py` 等模块。为了让你**拿一个文件就能跑通全链**，这里给一份自包含的 `code/day44_mini.py`：内置钩子、建裸仓库、装钩子、直接推被拒、提 PR、四道闸门、CI、合并、打标签，一次跑完。实跑输出见文末。
+前面每一站都依赖 `day44_common.py` 等模块。为了让你**拿一个文件就能跑通全链**，这里给一份自包含的 `day44_mini.py`：内置钩子、建裸仓库、装钩子、直接推被拒、提 PR、四道闸门、CI、合并、打标签，一次跑完。实跑输出见文末。
 
 ```python
 # -*- coding: utf-8 -*-

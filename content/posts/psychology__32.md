@@ -14,7 +14,11 @@ lesson: 32
 
 > **本课图解**（点击可放大）
 
-![心理学第32课｜议价：为什么先开口的人，常把价格定在了那里](/images/lessons/psychology/32.png)
+![心理学第32课｜议价：为什么先开口的人，常把价格定在了那里（1/5）](/images/lessons/psychology/32-01.jpg)
+![心理学第32课｜议价：为什么先开口的人，常把价格定在了那里（2/5）](/images/lessons/psychology/32-02.jpg)
+![心理学第32课｜议价：为什么先开口的人，常把价格定在了那里（3/5）](/images/lessons/psychology/32-03.jpg)
+![心理学第32课｜议价：为什么先开口的人，常把价格定在了那里（4/5）](/images/lessons/psychology/32-04.jpg)
+![心理学第32课｜议价：为什么先开口的人，常把价格定在了那里（5/5）](/images/lessons/psychology/32-05.jpg)
 
 ---
 

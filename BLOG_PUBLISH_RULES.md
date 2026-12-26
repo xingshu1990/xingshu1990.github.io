@@ -43,13 +43,38 @@ lesson: 48
 要点：
 - `title` 用 `第N课｜主题` 格式，与现有文章一致；`lesson` 必须为纯整数（排序依赖它）。
 - `description` 里不要出现 `---`，否则会截断 front matter。
-- 正文首行放图解引用，图片文件需先复制到 `static/images/lessons/<系列目录>/<slug>.png`。
+- 正文首行放图解引用，图片文件需先复制到 `static/images/lessons/<系列目录>/<slug>.png`，再按第 3 节切成 6 片竖排 JPEG 并把首行替换为 6 行引用。
 - 保留课程 Markdown 的所有围栏代码块闭合完整；行内代码/公式原样保留。
 - 不要包含文末 `seo-internal-links`、`code-downloads` 等博客自动追加模块。
 
-## 3. 复制图解与（可选）源码
+### 2.1 正文出处清洗（发布前必做，2026-12-26 起）
+
+课程 Markdown 是写给本地工作区看的，含读者拿不到的本地路径与「本机」表述。写入博客文章前必须改写成读者可用的出处：
+
+| 原文（本地工作区表述） | 博客正文改成 |
+|---|---|
+| `` `算法/Python/代码/第NN课_xxx.py` ``、`` `编程/Python/课程/...` `` 等本地路径前缀 | 去掉路径前缀，只留文件名；并在句中写「（本页底部下载卡片可下载）」 |
+| `cd 算法/Python/代码` / `cd "E:/WorkBuddy AI/..."` 等命令块首行 | 删除该行；命令块只剩 `python 第NN课_xxx.py` |
+| `` `code/dayNN_xxx.py` ``、`在 code/ 目录运行` | 去掉 `code/` 前缀，改成「运行 `python dayNN_xxx.py`（脚本见本页底部下载卡片）」 |
+| `本机实测` / `本机运行结果` / `本机实跑` | `实测` / `运行结果` / `实跑` |
+| `完整源码见附件 .py` | `完整源码见本页底部下载卡片` |
+| `` `lessons/_outNN_xxx.txt` `` 等本地输出文件 | 删除该路径引用（「（输出存到 …）」整段删） |
+| `E:/WorkBuddy AI/...`、`C:/Users/Administrator/...` 等绝对路径 | 不得出现在正文（示例输出里的除外，需保留原样） |
+
+- 只改正文与 front matter，**不改代码块内的代码本体**（仅删 `cd` 到本地目录的行）。
+- 发布前自检：文章正文中不得出现 `算法/Python/代码`、`编程/Python/`、`本机运行`、`本机实测`、`见附件`。
+
+## 3. 复制图解并切成竖排切片（必做）
 
 - 把本次生成的 `第NN课_主题_图解.png` 复制为 `D:\hugo\blog\static\images\lessons\<系列目录>\<slug>.png`（如 `psychology/50.png`）。若文件名已存在，不得覆盖。
+- **首图必须切成竖排多片 JPEG**（整张 Excalidraw 巨图像素动辄 6000 万，iPhone 会被系统降采样，点击放大后模糊）。复制完 PNG 后立刻执行：
+
+```bash
+python /d/hugo/blog/tools/slice_images.py --post /d/hugo/blog/content/posts/<文件名>.md
+```
+
+脚本行为：按横向空白带把首图切成最多 6 片、每片裁掉右侧空白、缩到 2000px 宽、JPEG quality 92，输出到同目录 `<slug>-01.jpg` … `<slug>-06.jpg`；并把文章首行 `![标题](.../<slug>.png)` 替换为 6 行 `![标题（1/6）](.../<slug>-01.jpg)` 等。原 PNG 保留不动（供分享卡片 image 字段使用）。
+- 切片后文章里应出现 6 行（或脚本输出的片数）`/images/lessons/.../<slug>-NN.jpg` 引用；未出现则说明切片失败，按失败处理并在报告中写明。
 - 源码打包下载（`data/downloads.json` + `static/downloads/py-tech-stack/`）由人工按需补充，定时任务不强制生成，避免出错。
 
 ## 4. 提交并推送上线

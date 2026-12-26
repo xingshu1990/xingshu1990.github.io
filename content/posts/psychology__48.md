@@ -15,7 +15,11 @@ lesson: 48
 
 > **本课图解**（点击可放大）
 
-![第 48 课 ｜ 评估模式：为什么同一个东西，单看和摆在一起看，你会给出完全相反](/images/lessons/psychology/48.png)
+![第 48 课 ｜ 评估模式：为什么同一个东西，单看和摆在一起看，你会给出完全相反（1/5）](/images/lessons/psychology/48-01.jpg)
+![第 48 课 ｜ 评估模式：为什么同一个东西，单看和摆在一起看，你会给出完全相反（2/5）](/images/lessons/psychology/48-02.jpg)
+![第 48 课 ｜ 评估模式：为什么同一个东西，单看和摆在一起看，你会给出完全相反（3/5）](/images/lessons/psychology/48-03.jpg)
+![第 48 课 ｜ 评估模式：为什么同一个东西，单看和摆在一起看，你会给出完全相反（4/5）](/images/lessons/psychology/48-04.jpg)
+![第 48 课 ｜ 评估模式：为什么同一个东西，单看和摆在一起看，你会给出完全相反（5/5）](/images/lessons/psychology/48-05.jpg)
 
 ---
 

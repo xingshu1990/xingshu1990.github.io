@@ -16,7 +16,11 @@ lesson: 33
 
 > **本课图解**（点击可放大）
 
-![第 33 课 把项目变成服务：异常、日志与网页接口](/images/lessons/py-tech-stack/33.png)
+![第 33 课 把项目变成服务：异常、日志与网页接口（1/5）](/images/lessons/py-tech-stack/33-01.jpg)
+![第 33 课 把项目变成服务：异常、日志与网页接口（2/5）](/images/lessons/py-tech-stack/33-02.jpg)
+![第 33 课 把项目变成服务：异常、日志与网页接口（3/5）](/images/lessons/py-tech-stack/33-03.jpg)
+![第 33 课 把项目变成服务：异常、日志与网页接口（4/5）](/images/lessons/py-tech-stack/33-04.jpg)
+![第 33 课 把项目变成服务：异常、日志与网页接口（5/5）](/images/lessons/py-tech-stack/33-05.jpg)
 
 ---
 
@@ -65,7 +69,7 @@ python day32_assistant.py --ask "番茄还有货吗？"
 | 3 | 翻遍 `code/` 目录 | 没有任何日志文件 | 出过什么事，查不到 |
 | 4 | `python -m pip freeze` 数行数 | `53` 行 | 所有项目共用一个环境，53 个包互相牵连 |
 
-第 2 条不是编的，是本机实测：
+第 2 条不是编的，是实测：
 
 ```text
 >>> import day32_assistant as A
@@ -139,7 +143,7 @@ AttributeError: 'int' object has no attribute 'strip'
 
 ### 1.3 实跑：8 段异常实验（约 5 分钟）
 
-下面这段完整代码可以直接复制到 `code/day33_errors_basics.py` 运行（本机已实跑，输出紧跟在后面）。每段的关键行都写了中文注释：
+下面这段完整代码可以直接复制到 `day33_errors_basics.py` 运行（本机已实跑，输出紧跟在后面）。每段的关键行都写了中文注释：
 
 ```python
 # -*- coding: utf-8 -*-
@@ -316,7 +320,7 @@ if __name__ == "__main__":
     demo_bare_except()
 ```
 
-本机真实输出（Python 3.13.14）：
+真实输出（Python 3.13.14）：
 
 ```text
 【1】不出错时：try → else → finally
@@ -382,7 +386,7 @@ if __name__ == "__main__":
 | `AttributeError` | attribute 属性 | 这个东西身上没有这个功能 | `(123).strip()` |
 | `IndexError` | index 下标 | 列表没那么长 | `[1,2][5]` |
 
-本机实测的真实消息（抄下来，以后见到就认识）：
+实测的真实消息（抄下来，以后见到就认识）：
 
 ```text
 把文字转数字 → ValueError: invalid literal for int() with base 10: 'abc'
@@ -612,7 +616,7 @@ if __name__ == "__main__":
     demo_print_vs_log()
 ```
 
-本机真实输出（`python -u day33_logging_basics.py 2>&1`；文件里的时间戳打码成了 `HH:MM:SS`）：
+真实输出（`python -u day33_logging_basics.py 2>&1`；文件里的时间戳打码成了 `HH:MM:SS`）：
 
 ```text
 【1】什么都不配置：只有 WARNING 及以上才打出来（默认门槛 WARNING=30）
@@ -697,7 +701,7 @@ ERROR:root:我是 ERROR，默认能看到
 
 ### 3.3 实跑：从空环境到装一个包（约 5 分钟）
 
-以下命令在临时目录里执行（不把几千个环境文件塞进 `code/`），本机真实输出：
+以下命令在临时目录里执行（不把几千个环境文件塞进 `code/`），真实输出：
 
 ```text
 $ python -m venv .venv
@@ -753,7 +757,7 @@ six==1.17.0
 
 为什么是空的？因为第 32 课的小助手和第 33 课的服务，用的全是 Python **标准库**（`json`、`logging`、`http.server`、`urllib`、`math`、`fractions`）——装好 Python 就自带，不需要额外安装。**空清单是正确状态，不是漏写**。等以后用到第三方库（比如 `numpy`、`python-docx`、`openpyxl`），`pip freeze` 会把它们连同版本号一起写进去。
 
-### 3.6 本机实测说明（如实记录）
+### 3.6 实测说明（如实记录）
 
 - 本机在新建的 `.venv` 里执行 `pip install six` **成功**（走本机缓存的 wheel：`six-1.17.0`），随后 `pip freeze` 输出 `six==1.17.0`。
 - 不同机器、不同网络可能失败。失败时先看报错：连不上/超时就换镜像源 `-i https://pypi.tuna.tsinghua.edu.cn/simple`，公司网络被拦就找管理员。**本课不依赖任何第三方包，装不上也不影响上课。**
@@ -1001,7 +1005,7 @@ if __name__ == "__main__":
 python day33_service.py
 ```
 
-本机真实输出：
+真实输出：
 
 ```text
 [W0001] ok=True  code=OK         route=task     reply=查库存(番茄)=番茄 还剩 十份
@@ -1476,7 +1480,7 @@ if __name__ == "__main__":
 python day33_server.py --port 8765
 ```
 
-本机真实输出：
+真实输出：
 
 ```text
 社区团购小助手 · 网页服务已启动
@@ -1494,7 +1498,7 @@ python day33_server.py --port 8765
 python day33_client.py --port 8765 --raw "番茄还有货吗？"
 ```
 
-本机真实输出（`rid` 是当时那次跑的第 6 单；`elapsed_ms` 每次都不一样，只看数量级）：
+真实输出（`rid` 是当时那次跑的第 6 单；`elapsed_ms` 每次都不一样，只看数量级）：
 
 ```text
 HTTP 200  application/json; charset=utf-8
@@ -1541,7 +1545,7 @@ HTTP 200  application/json; charset=utf-8
 2. **`Content-Length` 用 `len(body)`（bytes 的长度）**：`body` 已经是 `.encode("utf-8")` 之后的字节串，所以 `len(body)` 就是字节数。如果对字符串取 `len`，中文会少算。
 3. **405 要带 `Allow` 头**：告诉对方「这个地址允许什么方法」，这是 HTTP 的礼貌（本课实测 `GET /api/chat` 返回 `Allow: POST`）。
 4. **`log_message` 被我们覆盖成 `pass`**：`http.server` 默认会往屏幕打一行 `127.0.0.1 - - [时间] "POST /api/chat HTTP/1.1" 200 -`，格式老、不能分级；我们关掉它，改用自己的 `access.info(...)`，和另一本账同一个格式。
-5. **`ChatHTTPServer.allow_reuse_address = False`**：Windows 上默认的 `SO_REUSEADDR` 允许「两个服务绑同一个端口还不报错」（本机实测确实能绑上，等于悄悄抢客）。关掉之后，端口被占就直接报 `WinError 10048`，问题第一时间暴露。
+5. **`ChatHTTPServer.allow_reuse_address = False`**：Windows 上默认的 `SO_REUSEADDR` 允许「两个服务绑同一个端口还不报错」（实测确实能绑上，等于悄悄抢客）。关掉之后，端口被占就直接报 `WinError 10048`，问题第一时间暴露。
 6. **`ThreadingHTTPServer`**：每来一个请求开一个线程处理，所以一个慢请求不会把后面的人全堵住（第 7 步用 5 线程 × 3 次实测）。
 7. **`_crash()` 是 HTTP 层的最后一道兜底**：万一处理请求的代码本身有 bug（比如网页文件被删了），也要回一个 500 JSON，而不是让连接裸奔。
 8. **`make_server()` 把「造服务器」和「开始接客」分开**：测试时用 `port=0` 让系统挑空闲端口、`serve_forever()` 放后台线程，就能在一台机器上同时起好几个服务互不干扰。
@@ -1741,7 +1745,7 @@ if __name__ == "__main__":
 python day33_client.py --port 8765
 ```
 
-本机真实输出：
+真实输出：
 
 ```text
 [01] GET  /api/health → HTTP 200  service=day33-chat requests=0 errors=0
@@ -1846,7 +1850,7 @@ python day33_client.py --port 8765
 | F 并发 | 2 | 5 线程 × 3 次全 200、15 单全计入 |
 | G 客户端 | 1 | 客户端把 404 当普通响应返回 |
 
-本机真实输出（Python 3.13.14）：
+真实输出（Python 3.13.14）：
 
 ```text
 == A. 异常语法 ==
@@ -2067,7 +2071,7 @@ if __name__ == "__main__":
     pit8()
 ```
 
-本机真实输出：
+真实输出：
 
 ```text
 坑 1｜把数字当消息传给 handle()：AttributeError
@@ -2266,7 +2270,7 @@ if __name__ == "__main__":
     sec8_capacity()
 ```
 
-本机真实输出：
+真实输出：
 
 ```text
 【1】HTTP 状态码：百位 = 家族
@@ -2376,7 +2380,7 @@ if __name__ == "__main__":
 
 ### 11.4 实测 19 条消息：为什么 P95 等于最大值
 
-本机实测（每次跑都不一样，只看数量级）：19 条里平均 1.05 ms、中位 0.08 ms、P95 15.84 ms、最大 15.84 ms。
+实测（每次跑都不一样，只看数量级）：19 条里平均 1.05 ms、中位 0.08 ms、P95 15.84 ms、最大 15.84 ms。
 
 - 平均 1.05 ms 是中位 0.08 ms 的 13 倍——因为 19 条里有一条反馈留言要 15.84 ms，把平均拉高了。
 - P95 位置 = `ceil(0.95 × 19) = ceil(18.05) = 19` → 第 19 个 = 最大值。**样本少于 20 个时，P95 必然就是最大值**——这是小样本的数学事实，不是程序错。想要 P95 有意义，样本至少几十条。
@@ -2532,7 +2536,7 @@ if __name__ == "__main__":
 
 ### 作业 3｜动手 + 思考：把 `MAX_BODY` 改成 10
 
-1. 打开 `code/day33_server.py`，把 `MAX_BODY = 4096` 改成 `MAX_BODY = 10`，保存。
+1. 打开 `day33_server.py`，把 `MAX_BODY = 4096` 改成 `MAX_BODY = 10`，保存。
 2. 重新起服务，用客户端发「番茄还有货吗？」（或者用 `--raw "番茄还有货吗？"`）。
 3. 观察状态码和 `code`；再改回 `4096`。
 4. 回答问题：为什么是 413 而不是 400？为什么 7 个字会占 21 字节？请求体一共多少字节？
@@ -2547,7 +2551,7 @@ if __name__ == "__main__":
 - **413** 是「内容太大」（Payload Too Large）：请求本身格式完全合法，只是超过了上限；**400** 是「格式不对」（空消息、不是 JSON、缺字段）。两者都是 4xx，但含义不同。
 - 7 个汉字 × 3 字节 = 21 字节；整个请求体是 `{"text":"番茄还有货吗？"}`，前后 12 个英文符号 + 21 字节 = **33 字节**（所以报错里写的是 33，不是 21）。
 
-### 作业复核（本机真实输出）
+### 作业复核（真实输出）
 
 ```text
 python _hw33_check.py
@@ -2634,7 +2638,7 @@ python _hw33_check.py
 
 起服务时报 `OSError: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。` 怎么办？为什么本课的 `ChatHTTPServer` 要显式写 `allow_reuse_address = False`？
 
-**答**：端口已被占用。修法：换端口（`--port 8766`）、关掉占着端口的旧服务窗口、或者测试时用 `--port 0` 让系统挑空闲端口。显式关掉 `allow_reuse_address` 是因为 Windows 上的 `SO_REUSEADDR` 语义与 Linux 不同：默认 `1` 时第二个服务**能绑上同一个端口还不报错**（本机实测确实能绑），等于悄悄抢流量；关掉后冲突立刻报 `10048`，问题第一时间暴露。
+**答**：端口已被占用。修法：换端口（`--port 8766`）、关掉占着端口的旧服务窗口、或者测试时用 `--port 0` 让系统挑空闲端口。显式关掉 `allow_reuse_address` 是因为 Windows 上的 `SO_REUSEADDR` 语义与 Linux 不同：默认 `1` 时第二个服务**能绑上同一个端口还不报错**（实测确实能绑），等于悄悄抢流量；关掉后冲突立刻报 `10048`，问题第一时间暴露。
 
 ### 第 8 题（报错排查 C）
 

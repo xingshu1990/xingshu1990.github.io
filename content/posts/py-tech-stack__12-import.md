@@ -395,7 +395,7 @@ pip install requests
 
 **结果**：Python 找到的是**你自己那个** `random.py`，不是标准库的。
 
-**真实报错**（本机实测）：
+**真实报错**（实测）：
 
 ```
 我是你自己写的 random.py，不是标准库那个
@@ -413,19 +413,19 @@ AttributeError: module 'random' has no attribute 'randint'
 
 ### 坑 2：`os.listdir()` 给的名字打不开文件
 
-**真实报错**（本机实测）：
+**真实报错**（实测）：
 
 ```
 FileNotFoundError: [Errno 2] No such file or directory: '  DSC0001.JPG'
 ```
 
-**为什么**：`listdir` 只给你 `'  DSC0001.JPG'` 这个**名字**，没给你 `照片/  DSC0001.JPG` 这个**路径**。程序站在 `code/` 目录下找一个叫 `  DSC0001.JPG` 的文件——当然找不到，它在 `照片/` 里。
+**为什么**：`listdir` 只给你 `'  DSC0001.JPG'` 这个**名字**，没给你 `照片/  DSC0001.JPG` 这个**路径**。程序站在解压后的目录下找一个叫 `  DSC0001.JPG` 的文件——当然找不到，它在 `照片/` 里。
 
 **解法**：`os.path.join(文件夹, 名字)`。
 
 ### 坑 3：在错误的目录运行脚本
 
-**真实报错**（本机实测，在 `code/` 的上一级运行 `code/day12_rename.py`）：
+**真实报错**（实测，在 `code/` 的上一级运行 `day12_rename.py`）：
 
 ```
 FileNotFoundError: [WinError 3] 系统找不到指定的路径。: '照片'
@@ -860,7 +860,7 @@ for name in sorted(os.listdir(FOLDER)):
 
 **必做 1：跑通全流程（约 10 分钟）**
 
-1. 进 `code` 目录，运行 `python day12.py`，对照文中输出逐段核对。
+1. 进 `code` 目录，运行 `python day12.py`（脚本见本页底部下载卡片），对照文中输出逐段核对。
 2. 运行 `python day12_make_photos.py`（造乱名文件）。
 3. 运行 `python day12_rename.py` —— 应该看到**预览表**，文件没变。
 4. 把 `PREVIEW = True` 改成 `PREVIEW = False`，再跑一次 —— 应该看到"成功 12 个"。
@@ -1112,4 +1112,4 @@ D. `random.seed(42)` 之后，每次运行得到的随机数都一样
 
 ---
 
-> **学习提示**：本课代码全部在 `code/` 目录，已在本机 Python 3.10 实跑验证，文中每一段输出都是真实输出（唯一例外是"现在时刻"那一行，每次运行都不同）。
+> **学习提示**：本课代码全部在解压后的目录，已在本机 Python 3.10 实跑验证，文中每一段输出都是真实输出（唯一例外是"现在时刻"那一行，每次运行都不同）。
