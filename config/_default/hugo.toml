@@ -94,8 +94,6 @@ copyright = "2026 行书"
       lightTheme = "github-light"
       darkTheme = "github-dark"
 
-  [params.cdn]
-    data = "jsdelivr"
 
 [[menus.main]]
   identifier = "home"
