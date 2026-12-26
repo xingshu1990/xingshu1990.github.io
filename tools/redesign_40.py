@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
-"""按用户反馈重排第40课两张图解切片：
-1) 40-02：把右侧第三块卡片移到第一块下方，消除大片右侧留白，再等比放大内容；
-2) 40-03：加高橙/绿两条色柱，把右侧「数字+秒」改为白色放进色柱内，再等比放大内容。
-输出仍为 WebP q82 + 1200px -sm 版本，图片宽度不变。
-注意：本环境 numpy 与 libwebp 解码器冲突，故全程只用 PIL。
+"""按用户反馈重排第40课两张图解切片（纯 PIL，避免 numpy 与 libwebp 冲突）：
+1) 40-02：三块卡片 + 逐层演示改为双栏，消除右侧大留白；
+2) 40-03：加高橙/绿两条柱并把「数字+秒」改白放进柱内，缩短柱长后重绘卡片边框并等比放大，
+   在宽度不变的前提下显著放大图中文字。
 """
 import os
 from PIL import Image, ImageChops, ImageDraw
@@ -12,6 +11,8 @@ DIR = r"D:\hugo\blog\static\images\lessons\python-algorithm"
 Q = 82
 BG = (246, 250, 253)
 BORDER = (51, 51, 51)
+ORANGE = (229, 165, 0)
+GREEN = (74, 158, 75)
 
 
 def save_both(im, name):
@@ -25,7 +26,6 @@ def save_both(im, name):
 
 
 def recolor_to_white(crop):
-    """把深色文字抠成白色文字（保留透明背景）。"""
     diff = ImageChops.difference(crop, Image.new("RGB", crop.size, BG)).convert("L")
     alpha = diff.point(lambda v: min(255, max(0, (v - 25) * 3)))
     out = Image.new("RGBA", crop.size, (255, 255, 255, 255))
@@ -34,34 +34,39 @@ def recolor_to_white(crop):
 
 
 def redesign_40_03():
-    im = Image.open(os.path.join(DIR, "40-03.webp")).convert("RGB")
+    """重绘 40-03：色柱加高、数字内置白色、缩短色柱并放大图中文字。"""
+    orig = r"D:\hugo\_40-03-orig.webp"
+    src = orig if os.path.exists(orig) else os.path.join(DIR, "40-03.webp")
+    im = Image.open(src).convert("RGB")
     W, H = im.size  # 1770 x 704
     t1 = recolor_to_white(im.crop((1592, 168, 1715, 192)))
     t2 = recolor_to_white(im.crop((498, 218, 621, 242)))
-    canvas = im.copy()
+    CW, CH = 1250, 520
+    canvas = Image.new("RGB", (CW, CH), BG)
+    # 原样搬入所有文字行（保留原字体清晰度）
+    def paste(x0, y0, x1, y1, dx, dy):
+        canvas.paste(im.crop((x0, y0, x1, y1)), (dx, dy))
+    paste(40, 14, 700, 50, 40, 20)      # 标题
+    paste(40, 68, 800, 95, 40, 72)      # 题设
+    paste(40, 125, 320, 152, 40, 125)   # 一次实测
+    paste(78, 168, 370, 195, 78, 173)   # 回溯枚举
+    paste(78, 216, 330, 243, 78, 237)   # BFS 跑 100 次
+    paste(40, 287, 900, 312, 40, 300)   # 带权图
+    paste(40, 334, 700, 360, 40, 345)   # Dijkstra 红字
+    paste(40, 380, 900, 406, 40, 390)   # Dijkstra 每轮
+    paste(40, 430, 1100, 456, 40, 438)  # 判断口诀
     d = ImageDraw.Draw(canvas)
-    d.rectangle((380, 158, 1740, 218), fill=BG)
-    d.rectangle((380, 215, 660, 285), fill=BG)
-    ORANGE = (229, 165, 0)
-    GREEN = (74, 158, 75)
-    sq_o = im.crop((44, 170, 74, 198))
-    sq_g = im.crop((43, 219, 73, 247))
-    d.rectangle((403, 164, 1576, 214), fill=ORANGE)
-    d.rectangle((403, 228, 640, 278), fill=GREEN)
-    canvas.paste(sq_o, (44, 165))
-    canvas.paste(sq_g, (43, 229))
-    canvas.paste(t1, (1576 - t1.width - 12, 179), t1)
-    canvas.paste(t2, (640 - t2.width - 12, 243), t2)
-    # 折叠右侧空白后等比放大回原宽度（不导入 numpy）
-    a = canvas.convert("RGB")
-    px = a.load()
-    # 找 x=1580..1760 是否是纯背景，直接折叠 140px 并整体放大
-    FOLD = 140
-    c = Image.new("RGB", (W - FOLD, H), BG)
-    c.paste(a.crop((0, 0, 1580, H)), (0, 0))
-    c.paste(a.crop((1580 + FOLD, 0, W, H)), (1580, 0))
-    c = c.resize((W, max(1, round(H * W / (W - FOLD)))), Image.LANCZOS)
-    print("40-03", (W, H), "->", c.size)
+    # 加高色柱 + 缩短长度
+    O_END, G_END = 1180, 545
+    d.rectangle((44, 164, 74, 214), fill=ORANGE)
+    d.rectangle((44, 228, 74, 278), fill=GREEN)
+    d.rectangle((403, 164, O_END, 214), fill=ORANGE)
+    d.rectangle((403, 228, G_END, 278), fill=GREEN)
+    canvas.paste(t1, (O_END - t1.width - 12, 179), t1)
+    canvas.paste(t2, (G_END - t2.width - 12, 243), t2)
+    d.rounded_rectangle((12, 5, CW - 14, CH - 5), radius=50, outline=BORDER, width=3)
+    c = canvas.resize((W, max(1, round(CH * W / CW))), Image.LANCZOS)
+    print("40-03", (W, H), "->", c.size, "scale", round(W / CW, 3))
     return save_both(c, "40-03")
 
 
@@ -75,8 +80,7 @@ def redesign_40_02():
     box3 = im.crop((1280, 75, 1873, 161))
     header = im.crop((40, 8, 1200, 68))
     bullets = im.crop((43, 175, 760, 710))
-    NEW_W = 1430
-    NEW_H = 700
+    NEW_W, NEW_H = 1430, 700
     canvas = Image.new("RGB", (NEW_W, NEW_H), card_bg)
     canvas.paste(header, (40, 15))
     canvas.paste(bullets, (43, 100))
@@ -86,7 +90,7 @@ def redesign_40_02():
     d = ImageDraw.Draw(canvas)
     d.rounded_rectangle((12, 5, NEW_W - 14, NEW_H - 40), radius=50, outline=BORDER, width=3)
     c = canvas.resize((W, max(1, round(NEW_H * W / NEW_W))), Image.LANCZOS)
-    print("40-02", (W, H), "->", c.size, "bg", card_bg)
+    print("40-02", (W, H), "->", c.size)
     return save_both(c, "40-02")
 
 
