@@ -340,24 +340,24 @@ html[data-theme-mode="dark"] .single .content mark.term-hl {
 /* 11. iPhone 竖屏：压缩 Cookie 提示条高度，避免遮挡首屏正文 */
 @media (max-width: 414px) and (orientation: portrait) {
   .cc-window.cc-banner {
-    padding: 8px 12px;
-    font-size: 13px;
-    line-height: 1.4;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
   }
   .cc-window .cc-message {
-    margin-bottom: 6px;
+    margin-bottom: 6px !important;
   }
   .cc-window.cc-banner .cc-compliance {
-    flex: 0 0 auto;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
   }
   .cc-window.cc-banner .cc-btn {
-    padding: 5px 14px;
-    min-width: 0;
+    padding: 5px 14px !important;
+    min-width: 0 !important;
   }
   .cc-window.cc-banner .cc-link {
-    padding: 0 6px;
+    padding: 0 6px !important;
   }
 }
