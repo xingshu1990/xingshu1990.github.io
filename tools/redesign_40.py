@@ -33,17 +33,32 @@ def recolor_to_white(crop):
     return out
 
 
-def redesign_40_03():
-    """重绘 40-03：色柱加高、数字内置白色、缩短色柱并放大图中文字。"""
+def fit_gap(line_heights, y_start, max_bottom, base_gap=22, min_gap=12):
+    """若按 base_gap 排布会超出卡片高度，则逐步缩小行间距至 min_gap。"""
+    n = len(line_heights)
+    for gap in range(base_gap, min_gap - 1, -1):
+        y = y_start
+        for h in line_heights:
+            y += h
+        bottom = y_start + sum(line_heights) + gap * (n - 1)
+        if bottom <= max_bottom:
+            return gap, bottom
+    return min_gap, y_start + sum(line_heights) + min_gap * (n - 1)
+
+
+def redesign_40_03(o_end=1180, g_end=545, target_h=None):
+    """重绘 40-03：色柱加高、数字内置白色、缩短色柱并放大图中文字；
+    若目标高度固定导致文字排不下，自动缩小行间距，不截断、不溢出卡片。
+    """
     orig = r"D:\hugo\_40-03-orig.webp"
     src = orig if os.path.exists(orig) else os.path.join(DIR, "40-03.webp")
     im = Image.open(src).convert("RGB")
     W, H = im.size  # 1770 x 704
     t1 = recolor_to_white(im.crop((1592, 168, 1715, 192)))
     t2 = recolor_to_white(im.crop((498, 218, 621, 242)))
-    CW, CH = 1250, 520
+    CW = o_end + 70
+    CH = round(target_h * CW / W) if target_h else 520
     canvas = Image.new("RGB", (CW, CH), BG)
-    # 原样搬入所有文字行（保留原字体清晰度）
     def paste(x0, y0, x1, y1, dx, dy):
         canvas.paste(im.crop((x0, y0, x1, y1)), (dx, dy))
     paste(40, 14, 700, 50, 40, 20)      # 标题
@@ -51,22 +66,25 @@ def redesign_40_03():
     paste(40, 125, 320, 152, 40, 125)   # 一次实测
     paste(78, 168, 370, 195, 78, 173)   # 回溯枚举
     paste(78, 216, 330, 243, 78, 237)   # BFS 跑 100 次
-    paste(40, 287, 900, 312, 40, 300)   # 带权图
-    paste(40, 334, 700, 360, 40, 345)   # Dijkstra 红字
-    paste(40, 380, 900, 406, 40, 390)   # Dijkstra 每轮
-    paste(40, 430, 1100, 456, 40, 438)  # 判断口诀
     d = ImageDraw.Draw(canvas)
-    # 加高色柱 + 缩短长度
-    O_END, G_END = 1180, 545
     d.rectangle((44, 164, 74, 214), fill=ORANGE)
     d.rectangle((44, 228, 74, 278), fill=GREEN)
-    d.rectangle((403, 164, O_END, 214), fill=ORANGE)
-    d.rectangle((403, 228, G_END, 278), fill=GREEN)
-    canvas.paste(t1, (O_END - t1.width - 12, 179), t1)
-    canvas.paste(t2, (G_END - t2.width - 12, 243), t2)
+    d.rectangle((403, 164, o_end, 214), fill=ORANGE)
+    d.rectangle((403, 228, g_end, 278), fill=GREEN)
+    canvas.paste(t1, (o_end - t1.width - 12, 179), t1)
+    canvas.paste(t2, (g_end - t2.width - 12, 243), t2)
+    # 正文四行：若放大后超出卡片高度，自动压缩行间距
+    body = [(40, 287, 900, 312), (40, 334, 700, 360),
+            (40, 380, 900, 406), (40, 430, 1100, 456)]
+    heights = [y1 - y0 for _, y0, _, y1 in body]
+    gap, bottom = fit_gap(heights, 300, CH - 40)
+    y = 300
+    for (x0, y0, x1, y1), h in zip(body, heights):
+        paste(x0, y0, x1, y1, 40, y)
+        y += h + gap
     d.rounded_rectangle((12, 5, CW - 14, CH - 5), radius=50, outline=BORDER, width=3)
     c = canvas.resize((W, max(1, round(CH * W / CW))), Image.LANCZOS)
-    print("40-03", (W, H), "->", c.size, "scale", round(W / CW, 3))
+    print("40-03", (W, H), "->", c.size, "scale", round(W / CW, 3), "gap", gap, "bottom", bottom)
     return save_both(c, "40-03")
 
 
