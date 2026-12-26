@@ -12,17 +12,6 @@ tags:
 lesson: 39
 ---
 
-> **本课图解**（点击可放大）
-
-![第39课 动态规划：记住算过的结果，不重复计算（1/6）](/images/lessons/python-algorithm/39-01.jpg)
-![第39课 动态规划：记住算过的结果，不重复计算（2/6）](/images/lessons/python-algorithm/39-02.jpg)
-![第39课 动态规划：记住算过的结果，不重复计算（3/6）](/images/lessons/python-algorithm/39-03.jpg)
-![第39课 动态规划：记住算过的结果，不重复计算（4/6）](/images/lessons/python-algorithm/39-04.jpg)
-![第39课 动态规划：记住算过的结果，不重复计算（5/6）](/images/lessons/python-algorithm/39-05.jpg)
-![第39课 动态规划：记住算过的结果，不重复计算（6/6）](/images/lessons/python-algorithm/39-06.jpg)
-
----
-
 > 本课定位：第三阶段「常见算法与设计思想」[第 16 课](/python-algorithm/16/)。承接[第35课](/python-algorithm/35/)[递归](/python-algorithm/35/)、[第38课](/python-algorithm/38/)贪心。
 > 一句话：**动态规划 = 把算过的结果记进一张表，后面直接查表，用空间换时间，换到全局最优。**
 > 学员背景：零基础、数学较弱——本课只用列表、[函数](/python-algorithm/06/)、[循环](/python-algorithm/05/)、if，不引入新语法。
@@ -37,6 +26,8 @@ lesson: 39
 
 ## 二、本课知识地图
 
+![第39课 动态规划：记住算过的结果，不重复计算（1/6）](/images/lessons/python-algorithm/39-01.jpg)
+
 | 已学知识 | 本课怎么用 |
 |---|---|
 | 第35课递归 | 递归会重复算同一个子问题 → 动态规划把它记下来 |
@@ -46,6 +37,8 @@ lesson: 39
 | min、if | 状态转移时取最优、判断边界 |
 
 ## 三、生活化引入：爬楼梯 + 怪面值找零
+
+![第39课 动态规划：记住算过的结果，不重复计算（2/6）](/images/lessons/python-algorithm/39-02.jpg)
 
 **场景一：爬楼梯。** 10 级台阶，一次只能上 1 级或 2 级，一共几种走法？
 先别急着数。想想走到第 10 级的最后一步：要么从第 9 级上 1 级，要么从第 8 级上 2 级。
@@ -72,6 +65,8 @@ lesson: 39
 **动态规划怎么解决？** 从最小的格子开始，每个格子只算一次，算完存进表。后面谁要用，直接查表。
 
 ## 五、Python 完整实现（爬楼梯）
+
+![第39课 动态规划：记住算过的结果，不重复计算（3/6）](/images/lessons/python-algorithm/39-03.jpg)
 
 ```python
 def climb_dp(n):
@@ -111,6 +106,8 @@ def climb_dp(n):
 10 级台阶答案是 89 种，与递归版结果一致（程序里已用 `climb_recursive(10)` 核对为 True）。
 
 ## 七、复杂度分析
+
+![第39课 动态规划：记住算过的结果，不重复计算（4/6）](/images/lessons/python-algorithm/39-04.jpg)
 
 | 方法 | [时间复杂度](/python-algorithm/15/) | [空间复杂度](/python-algorithm/42/) | 原因 |
 |---|---|---|---|
@@ -163,6 +160,8 @@ def min_coins(amount, coins):
 
 ## 九、运行结果汇总
 
+![第39课 动态规划：记住算过的结果，不重复计算（5/6）](/images/lessons/python-algorithm/39-05.jpg)
+
 执行命令：`cd 算法/Python/代码 && python 第39课_动态规划.py`（退出码 0）
 
 关键输出：
@@ -186,6 +185,8 @@ def min_coins(amount, coins):
 - **字符串编辑距离**：把一个词改成另一个词的最少操作次数（了解即可，后续再讲）。
 
 ## 十一、常见错误与解决方法（实测）
+
+![第39课 动态规划：记住算过的结果，不重复计算（6/6）](/images/lessons/python-algorithm/39-06.jpg)
 
 | 错误 | 实测结果 | 原因 | 正确做法 |
 |---|---|---|---|

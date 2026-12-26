@@ -12,17 +12,6 @@ tags:
 lesson: 38
 ---
 
-> **本课图解**（点击可放大）
-
-![第 38 课：贪心算法（1/6）](/images/lessons/python-algorithm/38-01.jpg)
-![第 38 课：贪心算法（2/6）](/images/lessons/python-algorithm/38-02.jpg)
-![第 38 课：贪心算法（3/6）](/images/lessons/python-algorithm/38-03.jpg)
-![第 38 课：贪心算法（4/6）](/images/lessons/python-algorithm/38-04.jpg)
-![第 38 课：贪心算法（5/6）](/images/lessons/python-algorithm/38-05.jpg)
-![第 38 课：贪心算法（6/6）](/images/lessons/python-algorithm/38-06.jpg)
-
----
-
 > 第三阶段 · 常见算法与设计思想
 > 生活引入：收银找零 / 一天里排最多讲座
 > 核心一句话：贪心就是「每一步都挑当前看起来最好的」，不回头、不推翻；它快，但不一定对——局部最优能否凑成全局最优，要看问题本身有没有「贪心性质」
@@ -49,6 +38,8 @@ lesson: 38
 
 ## 二、本课知识地图
 
+![第 38 课：贪心算法（1/6）](/images/lessons/python-algorithm/38-01.jpg)
+
 ```
 生活场景：收银找零 / 一天排最多讲座
         │
@@ -70,6 +61,8 @@ lesson: 38
 ---
 
 ## 三、生活化引入：收银找零与排讲座
+
+![第 38 课：贪心算法（2/6）](/images/lessons/python-algorithm/38-02.jpg)
 
 **找零**：客人买 47 元的东西，付给你一张 100 元。你不会随便抓一把零钱给他，而是每张都挑「不超过还欠他的钱里，面值最大的那张」——先给两张 20，再给一张 5，最后给两张 1。每一步都拿当前能拿的最大那张，这就是贪心。
 
@@ -102,6 +95,8 @@ lesson: 38
 
 ## 五、Python 完整实现：贪心找零
 
+![第 38 课：贪心算法（3/6）](/images/lessons/python-algorithm/38-03.jpg)
+
 问题：收银台有面值 `[1, 5, 10, 20]`（故意打乱顺序），给客人找 47 元，怎么用最少的张数？
 
 ```python
@@ -117,11 +112,9 @@ def make_change(amount, coins):
             rest -= n * c                  # 扣掉已经找掉的
     return result, rest
 
-
 def coin_count(change):
     """数一数一共用了几张钞票"""
     return sum(n for _, n in change)
-
 
 change, rest = make_change(47, [1, 5, 10, 20])
 print(change, coin_count(change), rest)   # [(20, 2), (5, 1), (1, 2)] 5 0
@@ -200,6 +193,8 @@ def max_lectures_brute(acts):
 
 ## 七、复杂度分析
 
+![第 38 课：贪心算法（4/6）](/images/lessons/python-algorithm/38-04.jpg)
+
 | 问题 | 贪心做法 | 时间复杂度 | 暴力对照 |
 |---|---|---|---|
 | 找零钱 | 排序面值 O(m log m) + 遍历 O(m) | O(m log m)（m 是面值种数，很小） | — |
@@ -252,6 +247,8 @@ def max_lectures_brute(acts):
 
 ## 九、贪心翻车：局部最优不等于全局最优
 
+![第 38 课：贪心算法（5/6）](/images/lessons/python-algorithm/38-05.jpg)
+
 这是本课最重要的一课。**反例**：面值 `[1, 3, 4]`，找 6 元。
 
 贪心的做法：先拿最大的 4（剩 2），再拿两张 1——共 3 张。
@@ -279,6 +276,8 @@ def max_lectures_brute(acts):
 ---
 
 ## 十一、常见错误与解决方法
+
+![第 38 课：贪心算法（6/6）](/images/lessons/python-algorithm/38-06.jpg)
 
 三个错误都用 `compile()` 传独立 globals 分案例独立实跑过，输出逐字核对，**全部是静默错——退出码 0，不报错但结果错**：
 

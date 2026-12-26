@@ -12,8 +12,6 @@ tags:
 lesson: 24
 ---
 
-> **本课图解**（点击可放大）
-
 ![第24课 堆与优先队列（1/1）](/images/lessons/python-algorithm/24-01.jpg)
 
 ---

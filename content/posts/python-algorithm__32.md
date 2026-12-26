@@ -12,17 +12,6 @@ tags:
 lesson: 32
 ---
 
-> **本课图解**（点击可放大）
-
-![第 32 课：归并排序（1/6）](/images/lessons/python-algorithm/32-01.jpg)
-![第 32 课：归并排序（2/6）](/images/lessons/python-algorithm/32-02.jpg)
-![第 32 课：归并排序（3/6）](/images/lessons/python-algorithm/32-03.jpg)
-![第 32 课：归并排序（4/6）](/images/lessons/python-algorithm/32-04.jpg)
-![第 32 课：归并排序（5/6）](/images/lessons/python-algorithm/32-05.jpg)
-![第 32 课：归并排序（6/6）](/images/lessons/python-algorithm/32-06.jpg)
-
----
-
 > 本课定位：第三阶段「常见算法与设计思想」[第 7 课](/python-algorithm/07/)。归并排序是第二种 O(n log n) 分治排序——先一路拆到单个，再两两合并排好。它稳定、不怕有序也不怕逆序，正好补上上一课[快速排序](/python-algorithm/31/)的两大短板。
 > 只需用到已学的：列表切片、`if/while`、[递归](/python-algorithm/35/)（[第 22 课](/python-algorithm/22/)）、[二分查找](/python-algorithm/27/)（[第 27 课](/python-algorithm/27/)）。
 
@@ -36,6 +25,8 @@ lesson: 32
 
 ## 二、本课知识地图
 
+![第 32 课：归并排序（1/6）](/images/lessons/python-algorithm/32-01.jpg)
+
 | 知识点 | 一句话 |
 |---|---|
 | 分治 | 大问题拆成小问题，各个解决再合起来 |
@@ -46,6 +37,8 @@ lesson: 32
 | [空间复杂度](/python-algorithm/42/) | 合并要借用新列表 = O(n) |
 
 ## 三、生活化引入：合并两排排好队的队伍
+
+![第 32 课：归并排序（2/6）](/images/lessons/python-algorithm/32-02.jpg)
 
 食堂开饭，两列队伍都按身高从矮到高排好了。现在要并成一列。怎么做最快？
 
@@ -65,6 +58,8 @@ lesson: 32
 **术语解释 · 稳定排序**：如果两个元素大小相同，排序后它们的先后顺序和排序前一致，就叫稳定。比如同是 10 元的「柠檬水A」排在「柠檬水B」前面，排完还得是 A 在前。归并排序是稳定的。
 
 ## 五、Python 完整实现
+
+![第 32 课：归并排序（3/6）](/images/lessons/python-algorithm/32-03.jpg)
 
 ### 5.1 合并函数 merge
 
@@ -128,6 +123,8 @@ def merge_sort_price(items, counter):
 
 ## 七、复杂度分析
 
+![第 32 课：归并排序（4/6）](/images/lessons/python-algorithm/32-04.jpg)
+
 | 项 | 结论 | 理由 |
 |---|---|---|
 | 最好 / 最坏 / 平均时间 | 都是 O(n log n) | 不管什么顺序，都要拆 log n 层、每层合 n 个元素 |
@@ -162,6 +159,8 @@ def merge_sort_price(items, counter):
 
 ## 九、实际应用场景
 
+![第 32 课：归并排序（5/6）](/images/lessons/python-algorithm/32-05.jpg)
+
 - **需要稳定排序时**：先按价格排、再按时间排，稳定排序能保留上一轮的次序（比如同价商品维持上架顺序）。
 - **数据规模大且顺序不确定**：归并最坏也是 O(n log n)，表现可预期，不像快排有退化风险。
 - **外部排序**：数据大到内存装不下时，先分段读入排序再归并，归并的「合并有序段」正是核心思路（本课只作了解）。
@@ -182,6 +181,8 @@ def merge_sort_price(items, counter):
 **一句话选择**：追求稳定、顺序未知、怕退化 → 归并；内存紧、数据随机、追求常数快 → 快排。
 
 ## 十一、常见错误与解决方法
+
+![第 32 课：归并排序（6/6）](/images/lessons/python-algorithm/32-06.jpg)
 
 以下三个错误均已用最小脚本实测（结果逐字核对）：
 

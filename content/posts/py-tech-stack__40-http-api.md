@@ -21,11 +21,6 @@ lesson: 40
 > **本课图解**（点击可放大）
 
 ![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（1/6）](/images/lessons/py-tech-stack/40-http-api-01.jpg)
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（2/6）](/images/lessons/py-tech-stack/40-http-api-02.jpg)
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（3/6）](/images/lessons/py-tech-stack/40-http-api-03.jpg)
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（4/6）](/images/lessons/py-tech-stack/40-http-api-04.jpg)
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（5/6）](/images/lessons/py-tech-stack/40-http-api-05.jpg)
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（6/6）](/images/lessons/py-tech-stack/40-http-api-06.jpg)
 
 ---
 
@@ -36,6 +31,8 @@ lesson: 40
 **先跑 `python day40_build.py` 看到 `留言库40.db`（19 条助手历史，journal_mode = wal）；再跑 `python day40_client.py` 看到 5 条 `POST /ask` 全部 `[200]`、`GET /history?limit=3` 返回 `total=24`、`GET /stats` 返回 `留言：总数 40 ｜ 回复 10 ｜ 未回复 30 ｜ 提及退款 8 ｜ 平均 17.40 字`。** 这三个数字一出来，闭环就跑通了——后面的并发、对账、手算、21 个坑、70 条自检，全是往这个闭环上加护栏。
 
 ## 生活化引入：办事员一直住在办公室里，今天给他开三个窗口
+
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（2/6）](/images/lessons/py-tech-stack/40-http-api-02.jpg)
 
 小区团购的团长有个「小助手」：你递一句话给它，它告诉你去哪条专线（办事 / 反馈 / 反问 / 闲聊）、给出回复、顺手把这次服务记进账本。
 
@@ -157,7 +154,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "留言库39.db")
 DB = os.path.join(HERE, "留言库40.db")
 
-
 def 准备库(db_path=None):
     """把 留言库39.db 复制成一份全新的库并切到 WAL；默认 留言库40.db，返回目标路径。"""
     dest = db_path or DB
@@ -174,7 +170,6 @@ def 准备库(db_path=None):
     conn.execute("PRAGMA busy_timeout = 5000")    # 别的连接正在写时，最多等 5000 毫秒
     conn.close()
     return dest
-
 
 def main():
     准备库()
@@ -202,7 +197,6 @@ def main():
             "SELECT 消息编号, 路由, 意图, 情感, 步骤数, 工具 FROM 助手历史 ORDER BY 消息编号 DESC LIMIT 3"):
         print(" ", r)
     conn.close()
-
 
 if __name__ == "__main__":
     main()
@@ -307,6 +301,8 @@ python day40_build.py
 
 ## 第 2 站：业务层 `day40_service.py`——把「调小助手 + 写库 + 查库 + 统计」收进一个类（约 12 分钟）
 
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（3/6）](/images/lessons/py-tech-stack/40-http-api-03.jpg)
+
 ### 这一步解决什么问题
 
 如果没有这一层，`day40_api.py` 里就会同时出现：读 JSON、校验 text、调 `handle()`、拼 SQL、算统计、拼错误 JSON……所有事挤在一个文件里，**协议和业务缠在一起**。以后想换个 HTTP 框架（比如第 35 课的 Flask / FastAPI），或者想在命令行直接调业务，就得把代码拆开重抄一遍。
@@ -367,7 +363,6 @@ UPSERT = """
 历史最大条数 = 50
 关键词最长 = 50
 
-
 class APIError(Exception):
     """预料之中的错：带 HTTP 状态码 + 给程序看的 code + 给人看的中文说明"""
 
@@ -376,7 +371,6 @@ class APIError(Exception):
         self.http_status = http_status
         self.code = code
         self.message = message
-
 
 def _行转记录(r):
     """数据库一行 → API 返回的一条（字段名用英文，方便外部程序读）。"""
@@ -393,7 +387,6 @@ def _行转记录(r):
         "elapsed_ms": d["耗时毫秒"],
         "written_at": d["写入时间"],
     }
-
 
 class 助手服务:
     """把「小助手 + 留言库 + 历史表」包成一个线程安全的服务对象。"""
@@ -597,7 +590,6 @@ class 助手服务:
                 "tools_total": sum(tools.values()),
             },
         }
-
 
 if __name__ == "__main__":
     # 直接跑：不经过 HTTP，先看看业务层本身能不能干活（方便排错时缩小范围）
@@ -882,7 +874,6 @@ ACCESS_LOG = os.path.join(HERE, "服务访问40.log")
 
 access = logging.getLogger("day40.http")
 
-
 def setup_access_log(path):
     """访问日志：时间 | 级别 | 记录器 | 方法 路径 -> 状态码 id=… 耗时ms"""
     access.setLevel(logging.INFO)
@@ -898,7 +889,6 @@ def setup_access_log(path):
         "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
         "%Y-%m-%d %H:%M:%S"))
     access.addHandler(fh)
-
 
 class APIHandler(BaseHTTPRequestHandler):
     server_version = "Day40API/1.0"
@@ -1057,11 +1047,9 @@ class APIHandler(BaseHTTPRequestHandler):
         except Exception:
             pass
 
-
 class APIHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = False     # Windows 坑：被占端口直接报错，别悄悄绑两个
-
 
 def make_server(host="127.0.0.1", port=8765, service=None, access_log=None):
     """造一个服务器对象（还没开始接客）。port=0 表示让系统挑空闲端口。"""
@@ -1071,7 +1059,6 @@ def make_server(host="127.0.0.1", port=8765, service=None, access_log=None):
     httpd = APIHTTPServer((host, port), handler_cls)
     httpd.service = svc
     return httpd
-
 
 def main():
     ap = argparse.ArgumentParser(description="社区团购小助手 · 留言 API")
@@ -1102,7 +1089,6 @@ def main():
     finally:
         httpd.server_close()
         print("已停止")
-
 
 if __name__ == "__main__":
     main()
@@ -1284,7 +1270,6 @@ from day40_service import 助手服务
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_JSON = os.path.join(HERE, "数据40.json")
 
-
 def 发请求(port, method, path, payload=None, raw=None, headers=None):
     """发一条 HTTP 请求 → (状态码, 响应字典)。4xx/5xx 也当正常结果返回，不抛异常。"""
     url = "http://127.0.0.1:%d%s" % (port, path)
@@ -1305,7 +1290,6 @@ def 发请求(port, method, path, payload=None, raw=None, headers=None):
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))
 
-
 def 缺ContentLength请求(port):
     """用裸 socket 发一个「没有 Content-Length」的 POST /ask，验证 411。"""
     s = socket.create_connection(("127.0.0.1", port), timeout=10)
@@ -1324,7 +1308,6 @@ def 缺ContentLength请求(port):
     status = int(head.split("\r\n")[0].split()[1])
     return status, json.loads(body)
 
-
 def 起服务(db, log_path):
     svc = 助手服务(db, service_name="day40-api")
     httpd = API.make_server("127.0.0.1", 0, service=svc, access_log=log_path)
@@ -1332,7 +1315,6 @@ def 起服务(db, log_path):
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
     t.start()
     return httpd, port, svc
-
 
 def main():
     db = day40_build.准备库()
@@ -1478,7 +1460,6 @@ def main():
     with open(DATA_JSON, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     print("\n已写出：%s" % os.path.basename(DATA_JSON))
-
 
 if __name__ == "__main__":
     main()
@@ -1644,6 +1625,8 @@ if __name__ == "__main__":
 
 ## 第 5 站：并发实测 `day40_concurrency.py`——10 个线程同时问，会不会写坏库？（约 8 分钟）
 
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（4/6）](/images/lessons/py-tech-stack/40-http-api-04.jpg)
+
 ### 这一步解决什么问题
 
 第 3 站用了 `ThreadingHTTPServer`，意思是「多个请求可以同时进来」。但 SQLite 同一时刻只允许一个写者，Python 又有 GIL（全局解释器锁）。**并发进来会不会报 `database is locked`？会不会丢数？吞吐会不会涨 10 倍？** 不靠嘴说，实测。
@@ -1695,7 +1678,6 @@ TEXTS = [
     "送到小区要运费吗？",
 ]
 
-
 def 发(port, mid, text):
     data = json.dumps({"text": text, "id": mid}, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request("http://127.0.0.1:%d/ask" % port, data=data, method="POST")
@@ -1706,11 +1688,9 @@ def 发(port, mid, text):
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))
 
-
 def 查历史总数(port):
     with urllib.request.urlopen("http://127.0.0.1:%d/history?limit=1" % port, timeout=20) as r:
         return json.loads(r.read().decode("utf-8"))["total"]
-
 
 def main():
     db = day40_build.准备库(os.path.join(HERE, "并发40.db"))
@@ -1787,7 +1767,6 @@ def main():
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     print("\n已写出：%s" % os.path.basename(OUT_JSON))
-
 
 if __name__ == "__main__":
     main()
@@ -1902,11 +1881,9 @@ from day39_history import 历史仓库
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_JSON = os.path.join(HERE, "对账40.json")
 
-
 def 取(port, path):
     with urllib.request.urlopen("http://127.0.0.1:%d%s" % (port, path), timeout=15) as r:
         return json.loads(r.read().decode("utf-8"))
-
 
 def main():
     db = day40_build.准备库(os.path.join(HERE, "对账40.db"))
@@ -1974,7 +1951,6 @@ def main():
     finally:
         httpd.shutdown()
         httpd.server_close()
-
 
 if __name__ == "__main__":
     main()
@@ -2074,13 +2050,11 @@ OUT = os.path.join(HERE, "手算40.json")
 
 segs = []
 
-
 def seg(title, lines):
     segs.append({"title": title, "lines": lines})
     print("\n【%d】%s" % (len(segs), title))
     for ln in lines:
         print("  " + ln)
-
 
 def main():
     print("=" * 72)
@@ -2192,7 +2166,6 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"segments": segs}, f, ensure_ascii=False, indent=2)
     print("\n已写出：%s（共 %d 段）" % (os.path.basename(OUT), len(segs)))
-
 
 if __name__ == "__main__":
     main()
@@ -2416,6 +2389,8 @@ T001 用 1 个工具（查库存）+ T002 用 3 个工具（查价格/查库存/
 
 ## 第 8 站：21 个坑 `day40_errors.py`——每个都现场复现真实报错（约 10 分钟）
 
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（5/6）](/images/lessons/py-tech-stack/40-http-api-05.jpg)
+
 ### 这一步解决什么问题
 
 接口的坑分两类：**一类会报错**（红字，好查）；**一类不报错但结果错**（最危险，报表看着正常，数字是歪的）。这一站把本课最容易踩的 21 个坑全部真实跑一遍，每个都打印「异常类型 + 原文 + 改法」。
@@ -2448,7 +2423,6 @@ from day40_service import 助手服务
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-
 def 请求(port, method, path, payload=None, raw=None):
     data = raw if raw is not None else (
         json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None)
@@ -2460,7 +2434,6 @@ def 请求(port, method, path, payload=None, raw=None):
             return r.status, json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))
-
 
 def 裸请求(port, head_text, body_bytes=b""):
     s = socket.create_connection(("127.0.0.1", port), timeout=10)
@@ -2477,7 +2450,6 @@ def 裸请求(port, head_text, body_bytes=b""):
     raw = b"".join(chunks).decode("utf-8", "replace")
     head, _, body = raw.partition("\r\n\r\n")
     return int(head.split("\r\n")[0].split()[1]), json.loads(body)
-
 
 def main():
     db = day40_build.准备库(os.path.join(HERE, "报错40.db"))
@@ -2632,7 +2604,6 @@ def main():
         httpd.server_close()
 
     print("\n共复现 %d 个坑。" % n)
-
 
 if __name__ == "__main__":
     main()
@@ -2796,7 +2767,6 @@ DB = os.path.join(HERE, "自检40.db")
 PASS = 0
 FAIL = []
 
-
 def check(cond, label):
     global PASS
     if cond:
@@ -2805,7 +2775,6 @@ def check(cond, label):
     else:
         FAIL.append(label)
         print("  [FAIL] %s" % label)
-
 
 def 请求(port, method, path, payload=None, raw=None):
     data = raw if raw is not None else (
@@ -2818,7 +2787,6 @@ def 请求(port, method, path, payload=None, raw=None):
             return r.status, json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))
-
 
 def 裸缺长度(port):
     s = socket.create_connection(("127.0.0.1", port), timeout=10)
@@ -2835,7 +2803,6 @@ def 裸缺长度(port):
     raw = b"".join(chunks).decode("utf-8", "replace")
     head, _, body = raw.partition("\r\n\r\n")
     return int(head.split("\r\n")[0].split()[1]), json.loads(body)
-
 
 def main():
     print("=" * 74)
@@ -3020,7 +2987,6 @@ def main():
     if FAIL:
         print("未通过：", FAIL)
     print("=" * 74)
-
 
 if __name__ == "__main__":
     main()
@@ -3300,7 +3266,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "作业40.db")
 OUT = os.path.join(HERE, "作业结果40.json")
 
-
 def 请求(port, method, path, payload=None, raw=None):
     data = raw if raw is not None else (
         json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None)
@@ -3312,7 +3277,6 @@ def 请求(port, method, path, payload=None, raw=None):
             return r.status, json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))
-
 
 def main():
     db = day40_build.准备库(DB)
@@ -3422,7 +3386,6 @@ def main():
     print("  题 5 幂等：", R["q5_idempotent"])
     print("  题 6 手算：", R["q6_handcalc"])
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -3456,7 +3419,6 @@ R = json.load(open(os.path.join(HERE, "作业结果40.json"), encoding="utf-8"))
 PASS = 0
 FAIL = []
 
-
 def check(cond, label):
     global PASS
     if cond:
@@ -3465,7 +3427,6 @@ def check(cond, label):
     else:
         FAIL.append(label)
         print("  [FAIL] %s" % label)
-
 
 print("=" * 70)
 print("第 40 课作业复核：给留言小助手接上 HTTP API")
@@ -3687,6 +3648,8 @@ if FAIL:
 ---
 
 ## 本课图解
+
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（6/6）](/images/lessons/py-tech-stack/40-http-api-06.jpg)
 
 本课 Excalidraw 图解（与课文同目录）：
 

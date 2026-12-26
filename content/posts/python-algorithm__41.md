@@ -12,17 +12,6 @@ tags:
 lesson: 41
 ---
 
-> **本课图解**（点击可放大）
-
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（1/6）](/images/lessons/python-algorithm/41-01.jpg)
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（2/6）](/images/lessons/python-algorithm/41-02.jpg)
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（3/6）](/images/lessons/python-algorithm/41-03.jpg)
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（4/6）](/images/lessons/python-algorithm/41-04.jpg)
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（5/6）](/images/lessons/python-algorithm/41-05.jpg)
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（6/6）](/images/lessons/python-algorithm/41-06.jpg)
-
----
-
 > 本课定位：第三阶段「常见算法与设计思想」收官课（[第 18 课](/python-algorithm/18/)）。承接[第08课](/python-algorithm/08/)[字符串处理](/python-algorithm/08/)、[第17课](/python-algorithm/17/)[字符串](/python-algorithm/17/)（数据结构视角）、[第26课](/python-algorithm/26/)[线性查找](/python-algorithm/26/)、[第27课](/python-algorithm/27/)[二分查找](/python-algorithm/27/)思想、[第34课](/python-algorithm/34/)[滑动窗口](/python-algorithm/34/)。
 > 一句话：**朴素匹配 BF 把短词对齐长文每个位置逐个比（简单但会反复白比）；KMP 靠一张前缀表 lps，失配时让短词多滑几位、主串指针永不回头（稳稳 O(n+m)）。**
 > 学员背景：零基础、数学较弱——本课只用字符串、列表、切片、for/while、if、[函数](/python-algorithm/06/)、len、time，不引入新语法。
@@ -38,6 +27,8 @@ lesson: 41
 
 ## 二、本课知识地图
 
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（1/6）](/images/lessons/python-algorithm/41-01.jpg)
+
 | 已学知识 | 本课怎么用 |
 |---|---|
 | 第08课字符串处理 / 下标与切片 | 用 `text[i+j]` 取字符、`text[i:i+m]` 看对齐片段、下标从 0 数 |
@@ -46,6 +37,8 @@ lesson: 41
 | 第15课时间复杂度 | 对比 BF 最坏 O(n×m) 与 KMP 稳定 O(n+m)，看比较次数而非只看耗时 |
 
 ## 三、生活化引入：文章里找关键词（Ctrl+F 背后在干嘛）
+
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（2/6）](/images/lessons/python-algorithm/41-02.jpg)
 
 **场景**：你有一篇通知「今日发货通知：上午发货三单……」，想快速知道「发货」二字第一次出现在第几个字。编辑器里按 Ctrl+F 一秒定位，程序是怎么做到的？
 
@@ -112,6 +105,8 @@ KMP（三个发明人 Knuth、Morris、Pratt 的名字缩写）的想法是：
 > 这个「退到 `lps[length-1]`、i 不动」的套路，和 KMP 主循环失配时「`j = lps[j-1]`、i 不动」是同一个思想，只是作用对象一个是构建前缀表、一个是匹配主串。
 
 ## 五、Python 完整实现（BF + 前缀表 + KMP）
+
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（3/6）](/images/lessons/python-algorithm/41-03.jpg)
 
 **朴素匹配 BF：**
 
@@ -209,6 +204,8 @@ def find_all(text, pat):
 
 ## 七、逐起点 / 逐字符演示（真实运行节选）
 
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（4/6）](/images/lessons/python-algorithm/41-04.jpg)
+
 **BF 逐起点**（`text=ABABDABACDABABCABAB`，`pat=ABABCABAB`）：
 
 ```text
@@ -253,6 +250,8 @@ KMP: 下标 3960，字符比较 7961 次，耗时 0.000621 秒
 
 ## 九、运行结果汇总
 
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（5/6）](/images/lessons/python-algorithm/41-05.jpg)
+
 执行命令：`cd 算法/Python/代码 && python 第41课_常见字符串匹配算法.py`（退出码 0）
 
 ```text
@@ -276,6 +275,8 @@ KMP: 下标 3960，字符比较 7961 次，耗时 0.000621 秒
 - **Python 内置 `str.find` / `in`**：标准库已封装高效实现（内部用了更快的算法），本课学的是它背后的原理，日常可直接用内置，但面试和算法场景要能手写。
 
 ## 十一、常见错误与解决方法（实测）
+
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（6/6）](/images/lessons/python-algorithm/41-06.jpg)
 
 | 错误 | 实测结果 | 原因 | 正确做法 |
 |---|---|---|---|

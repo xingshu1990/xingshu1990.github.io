@@ -20,11 +20,6 @@ lesson: 35
 > **本课图解**（点击可放大）
 
 ![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（1/6）](/images/lessons/py-tech-stack/35-web-01.jpg)
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（2/6）](/images/lessons/py-tech-stack/35-web-02.jpg)
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（3/6）](/images/lessons/py-tech-stack/35-web-03.jpg)
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（4/6）](/images/lessons/py-tech-stack/35-web-04.jpg)
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（5/6）](/images/lessons/py-tech-stack/35-web-05.jpg)
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（6/6）](/images/lessons/py-tech-stack/35-web-06.jpg)
 
 ---
 
@@ -49,6 +44,8 @@ lesson: 35
 ---
 
 ## 一、生活化引入：私房菜想上便利店货架，得补齐三样东西
+
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（2/6）](/images/lessons/py-tech-stack/35-web-02.jpg)
 
 老王在小区里做私房菜，邻居在微信上喊一声"来份红烧肉"，老王现做现送——这叫**能跑**。
 有一天便利店想让老王供货，店长问了三句话，老王一样都答不上来：
@@ -105,6 +102,8 @@ lesson: 35
 ---
 
 ## 三、实战案例①：给 assistant34 补交付三件套
+
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（3/6）](/images/lessons/py-tech-stack/35-web-03.jpg)
 
 ### 3.1 `code/pyproject.toml` —— 项目的身份证 + 安装说明书
 
@@ -454,7 +453,6 @@ USAGE = """社区团购小助手 assistant34 {ver}
   python -m assistant34.server --port 8765                起网页 + JSON 接口
 """.format(ver=__version__)
 
-
 def main(argv=None):
     """命令行入口：返回退出码（0 成功 / 1 业务失败 / 2 用法错误），不直接 sys.exit"""
     argv = list(sys.argv[1:] if argv is None else argv)
@@ -480,7 +478,6 @@ def main(argv=None):
     print("不认识的参数：%s\n" % argv[0])
     print(USAGE, end="")
     return 2
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
@@ -530,7 +527,6 @@ $ python -m assistant34 乱写
 ```
 
 > 看最后一段：`python -m assistant34 乱写` 返回退出码 2，同时打印用法。**退出码是给脚本/流水线看的**（它们不读中文提示，只看 0/非 0），提示语是给人看的——两样都要有。
-
 
 ---
 
@@ -721,10 +717,8 @@ ROOT = HERE
 PYPROJECT = os.path.join(ROOT, "pyproject.toml")
 DIST = os.path.join(ROOT, "dist")
 
-
 def human(n):
     return "%d 字节" % n
-
 
 def main():
     print("=" * 72)
@@ -820,7 +814,6 @@ def main():
     for m in legacy:
         print("  %-20s %s" % (m, "在" if any(n.endswith("/" + m) for n in names) else "不在"))
     print("→ wheel 里只有 assistant34 与它的 tests；老模块不在包里（所以非可编辑安装会 import 失败）")
-
 
 if __name__ == "__main__":
     main()
@@ -985,11 +978,9 @@ import assistant34
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PYPROJECT = os.path.join(ROOT, "pyproject.toml")
 
-
 def load_pyproject():
     with open(PYPROJECT, "rb") as f:          # tomllib 只收二进制模式打开的文件
         return tomllib.load(f)
-
 
 class TestDelivery(unittest.TestCase):
     """交付一致性：文件之间不能互相打架"""
@@ -1046,7 +1037,6 @@ class TestDelivery(unittest.TestCase):
                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(r.stdout.strip(), "assistant34 2.1.0")
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
@@ -1109,10 +1099,11 @@ $ python -m unittest assistant34.tests.test_delivery -v
 - 单独跑 `test_delivery`：`Ran 7 tests in 0.244s / OK`；
 - 注意 `test_07` 里起了一个子进程，所以 `test_delivery` 比纯函数的 `test_config` 慢一些——**测试耗时里也藏着"它到底测了什么"的线索**。
 
-
 ---
 
 ## 六、实战案例③：同一份 `ChatService`，三种 HTTP 门面同台对照
+
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（4/6）](/images/lessons/py-tech-stack/35-web-04.jpg)
 
 ### 6.1 先问一个问题：标准库门面里，多少行是在"替框架干活"？
 
@@ -1157,7 +1148,6 @@ except ImportError:
 
 from assistant34.config import Config
 from assistant34.service import ChatService
-
 
 def create_app(config=None, service=None):
     """工厂函数：给一份配置和一份服务，造出一个 Flask 应用（测试时可注入假 handler）"""
@@ -1217,7 +1207,6 @@ def create_app(config=None, service=None):
 
     return app
 
-
 if __name__ == "__main__":
     port = 8766
     if "--port" in sys.argv:
@@ -1273,11 +1262,9 @@ from assistant34 import __version__
 from assistant34.config import Config
 from assistant34.service import ChatService
 
-
 class ChatIn(BaseModel):
     """请求体模型：FastAPI 会拿它做校验，也会拿它生成 /docs 里的接口说明"""
     text: str
-
 
 def create_app(config=None, service=None):
     cfg = config if config is not None else Config()
@@ -1327,7 +1314,6 @@ def create_app(config=None, service=None):
 
     return app
 
-
 def create_raw_app(config=None, service=None):
     """对照组：不注册任何 exception_handler 的裸 FastAPI，用来看「框架默认长什么样」"""
     cfg = config if config is not None else Config()
@@ -1341,7 +1327,6 @@ def create_raw_app(config=None, service=None):
         return JSONResponse(status_code=status, content=result)
 
     return app
-
 
 if __name__ == "__main__":
     import uvicorn
@@ -1423,7 +1408,6 @@ CASES = [
 ]
 COMPARE_KEYS = ("ok", "code", "route", "intent", "reply", "error")
 
-
 def http(method, port, path, payload=None, timeout=15):
     url = "http://127.0.0.1:%d%s" % (port, path)
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
@@ -1443,18 +1427,15 @@ def http(method, port, path, payload=None, timeout=15):
         body = {"_raw": raw[:200]}
     return status, body
 
-
 def cfg_for(tag, td):
     return Config(port=0, log_path=os.path.join(td, "%s_biz.log" % tag),
                   access_log=os.path.join(td, "%s_acc.log" % tag))
-
 
 def start_stdlib(cfg, svc):
     httpd = make_server(cfg, service=svc)
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, port, lambda: httpd.shutdown()
-
 
 def start_flask(app):
     from werkzeug.serving import make_server as wz_make_server
@@ -1463,7 +1444,6 @@ def start_flask(app):
     port = srv.server_port
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, port, srv.shutdown
-
 
 def start_fastapi(app):
     import uvicorn
@@ -1482,11 +1462,9 @@ def start_fastapi(app):
         time.sleep(0.15)
     return server, port, stop
 
-
 def sig(body):
     """契约签名：只取契约字段（忽略 rid / elapsed_ms 等每次都变的值）"""
     return {k: body.get(k) for k in COMPARE_KEYS if k in body}
-
 
 def closure(names):
     """声明依赖的传递闭包（不评估环境标记，只按 Requires-Dist 往下追）"""
@@ -1510,13 +1488,11 @@ def closure(names):
             stack.append(name.strip())
     return sorted(seen)
 
-
 def measure_import_ms(code):
     """新开子进程测 import 耗时（进程冷启动，排除缓存影响）"""
     t0 = time.perf_counter()
     r = subprocess.run([sys.executable, "-c", code], cwd=HERE, capture_output=True, text=True, timeout=60)
     return round((time.perf_counter() - t0) * 1000, 1), r.returncode, (r.stdout + r.stderr).strip()[:120]
-
 
 def main():
     td = tempfile.mkdtemp(prefix="day35_")
@@ -1654,7 +1630,6 @@ def main():
     print("\n三层一致性：状态码 %d / %d ｜ 核心契约（状态码+code+业务结果）%d / %d ｜ 含 error 文案逐字 %d / %d"
           % (status_ok, len(CASES), core_ok, len(CASES), exact, len(CASES)))
     print("已写出：交付数据35.json")
-
 
 if __name__ == "__main__":
     main()
@@ -1823,7 +1798,6 @@ if __name__ == "__main__":
 | 本项目的 v2.1.0 交付 | **保持标准库门面为主，Flask/FastAPI 只作可选对照** | `pyproject.dependencies = []` 是卖点；对照脚本放 `requirements-web.txt`，不装不影响主程序与 69 个测试 |
 
 **一句话：框架卖的是"省事"，不是"更快"；你付的是"依赖 + 契约翻译"。** 本项目 9 条请求的实测里，三个门面耗时都在 1 毫秒上下，真正拉开差距的是依赖数（0 vs 8 vs 12）、冷启动（210 vs 683 vs 879 毫秒）和"要不要写异常处理器把错误格式掰回来"。
-
 
 ---
 
@@ -2024,14 +1998,11 @@ from fractions import Fraction
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "交付数据35.json"), encoding="utf-8"))
 
-
 def line(ch="-"):
     print(ch * 74)
 
-
 def pct(a, b):
     return 100.0 * a / b
-
 
 print("=" * 74)
 print("① 语义化版本（SemVer）：2.1.0 读作 主版本.次版本.修订号")
@@ -2254,10 +2225,11 @@ print("              逐字文案 2 条（再多 07 GET：405 的提示语是门
               逐字文案 2 条（再多 07 GET：405 的提示语是门面自己写的）
 ```
 
-
 ---
 
 ## 九、11 个真实坑：全部本机复现（`day35_errors.py`）
+
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（5/6）](/images/lessons/py-tech-stack/35-web-05.jpg)
 
 > 下面每一条都不是"听说"，是 `python day35_errors.py` 在本机跑出来的原文。坑 5–8 会自动调用隔离 venv（`code/.venv35`）里的 Python 复现。
 
@@ -2289,18 +2261,15 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 VENV_PY = os.path.join(HERE, ".venv35", "Scripts", "python.exe")
 
-
 def run(cmd, cwd=HERE, timeout=90):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=timeout)
     out = (r.stdout or "") + (r.stderr or "")
     return r.returncode, out.strip()
 
-
 def last_error(text, n=3):
     lines = [ln for ln in text.splitlines() if ln.strip()]
     return "\n".join("    " + ln for ln in lines[-n:])
-
 
 def venv_py(code):
     """用隔离 venv 的 python 跑一小段代码（没有 venv 就返回 None）"""
@@ -2308,7 +2277,6 @@ def venv_py(code):
         return None
     rc, out = run([VENV_PY, "-W", "ignore", "-c", code], cwd=HERE)
     return rc, out
-
 
 print("=" * 74)
 print("第 35 课 · 交付与轻量 Web 框架对照：11 个真实坑")
@@ -2555,7 +2523,6 @@ LESSONS = os.path.join(os.path.dirname(HERE), "lessons")
 PASS = 0
 FAIL = []
 
-
 def check(cond, label):
     global PASS
     if cond:
@@ -2565,12 +2532,10 @@ def check(cond, label):
         FAIL.append(label)
         print("  [FAIL] %s" % label)
 
-
 def run(cmd, cwd=ROOT, timeout=180):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=timeout)
     return r.returncode, (r.stdout or "") + (r.stderr or "")
-
 
 def main():
     import assistant34
@@ -2716,7 +2681,6 @@ def main():
             print("  - " + f)
         sys.exit(1)
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -2753,7 +2717,6 @@ PJ = os.path.join(ROOT, "pyproject.toml")
 PASS = 0
 FAIL = []
 
-
 def check(cond, label, extra=""):
     global PASS
     if cond:
@@ -2763,12 +2726,10 @@ def check(cond, label, extra=""):
         FAIL.append(label)
         print("  [FAIL] %s %s" % (label, extra))
 
-
 def run(cmd, cwd=ROOT, timeout=180, env=None):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=timeout, env=env)
     return r.returncode, (r.stdout or "") + (r.stderr or "")
-
 
 print("=" * 74)
 print("第 35 课作业复核")
@@ -3069,6 +3030,8 @@ distribution 发行名 / package 导入包 / metadata 元数据 / build-system �
 ---
 
 ## 十四、本课图解与下一站
+
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（6/6）](/images/lessons/py-tech-stack/35-web-06.jpg)
 
 **图解文件（与课程同目录）：**
 

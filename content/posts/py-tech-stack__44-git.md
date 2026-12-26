@@ -21,11 +21,6 @@ lesson: 44
 > **本课图解**（点击可放大）
 
 ![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（1/6）](/images/lessons/py-tech-stack/44-git-01.jpg)
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（2/6）](/images/lessons/py-tech-stack/44-git-02.jpg)
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（3/6）](/images/lessons/py-tech-stack/44-git-03.jpg)
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（4/6）](/images/lessons/py-tech-stack/44-git-04.jpg)
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（5/6）](/images/lessons/py-tech-stack/44-git-05.jpg)
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（6/6）](/images/lessons/py-tech-stack/44-git-06.jpg)
 
 ---
 
@@ -118,6 +113,8 @@ Git 里对应的三样东西：
 
 ## 第 1 站：分支保护钩子——给 main 装一扇只认「PR 合并提交」的门
 
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（2/6）](/images/lessons/py-tech-stack/44-git-02.jpg)
+
 ### 这一步解决什么问题
 
 上一课 `git push origin main` 直接就上去了。要让「直接推」失败、让「PR 合并」成功，必须在远程仓库落地之前拦住它。Git 给服务端留了三个钩子，最合适的是 `pre-receive`：**每一次 push，远程在更新任何引用之前运行它；标准输入逐行给「旧指纹 新指纹 引用名」，退出码 0 放行、非 0 整次推送拒绝。**
@@ -146,17 +143,14 @@ import sys
 
 零 = "0" * 40                                        # 全 0 指纹表示「引用不存在」（新建或删除）
 
-
 def 跑(*参数):                                        # 在钩子当前目录（裸仓库）里执行 git，返回 (退出码, 输出)
     r = subprocess.run(["git", *参数], capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     return r.returncode, (r.stdout + r.stderr).strip()
 
-
 def 拒绝(原因):                                       # 打印原因并以非 0 退出 → git 显示 remote: 分支保护拒绝：…
     print("分支保护拒绝：" + 原因)
     sys.exit(1)
-
 
 for 行 in sys.stdin:                                  # 标准输入每一行：旧指纹 新指纹 引用名（一次 push 可能多行）
     旧, 新, 引用 = 行.split()
@@ -229,6 +223,8 @@ v1.0.0 对象类型： tag ｜ HEAD： 59f5c12
 ---
 
 ## 第 2 站：Pull Request 最小闭环——一张单从提出到合并
+
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（3/6）](/images/lessons/py-tech-stack/44-git-03.jpg)
 
 ### 这一步解决什么问题
 
@@ -363,6 +359,8 @@ PR #2 状态： 已关闭 ｜ 提交： 57cae5b
 ---
 
 ## 第 3 站：标签发布——版本文件先对齐，再打附注标签 v1.1.0
+
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（4/6）](/images/lessons/py-tech-stack/44-git-04.jpg)
 
 ### 这一步解决什么问题
 
@@ -567,6 +565,8 @@ Successfully rebased and updated refs/heads/feature/改版本.
 
 ## 第 5 站：cherry-pick——把 main 上的修复「摘」到维护分支发补丁版
 
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（5/6）](/images/lessons/py-tech-stack/44-git-05.jpg)
+
 ### 这一步解决什么问题
 
 `v1.2.0` 已经上线，客户在用。此时 main 上修了一个 bug（空列表导致除零），但 main 上还堆着下个版本的新功能，不能把整个 main 发出去。正确做法是**开一条维护分支 `release/1.2`（从 `v1.2.0` 标签开出），只把那个修复提交摘过来**，升 `版本.txt` 到 1.2.1，打 `v1.2.1` 发布。`git cherry-pick <提交>` 干的就是「把某一个提交的改动，在另一个分支上重放一遍」。
@@ -752,6 +752,8 @@ PR #1：09:10 提交 → 09:15 合并 = 5 分钟；PR #3：09:40 提交 → 09:5
 
 ## 第 8 站：13 个坑现场复现（11 个报错 + 2 个静默）
 
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（6/6）](/images/lessons/py-tech-stack/44-git-06.jpg)
+
 `day44_errors.py` 在独立目录 `code/git报错44/` 里重建了一套「报错远程44.git（同款钩子）+ 报错学员44 + 报错机器人44」，把 13 个坑逐个踩一遍，写进 `报错44.json`。**报错坑**有非 0 退出码和提示；**静默坑**退出码 0、屏幕一片祥和，但结果已经错了——这种坑最贵。
 
 | 编号 | 坑 | 类型 | 退出码 | 关键输出 |
@@ -908,7 +910,6 @@ for 行 in sys.stdin:
         if 跑("cat-file", "-t", 新)[1] != "tag": 拒("发布标签必须是附注标签（git tag -a）：" + 名)
 '''
 
-
 def 跑(仓库, *参数, 允许失败=False):
     """在指定仓库执行 git 命令，返回 (退出码, 输出)；固定 utf-8 编码与固定提交时间。"""
     环境 = os.environ.copy()
@@ -922,16 +923,13 @@ def 跑(仓库, *参数, 允许失败=False):
         raise RuntimeError("git 失败：%s\n%s" % (" ".join(参数), 输出))
     return r.returncode, 输出
 
-
 def 写(仓库, 名, 内容):
     路径 = os.path.join(仓库, 名)
     with open(路径, "w", encoding="utf-8", newline="\n") as f:
         f.write(内容)
 
-
 def 步骤(标题):
     print("\n== " + 标题 + " ==")
-
 
 # ---------- 2. 重建目录：裸仓库 + 钩子 + 学员仓库 ----------
 if os.path.exists(根):
@@ -961,11 +959,9 @@ with open(os.path.join(远程, "hooks", "pre-receive"), "w", encoding="utf-8", n
 写(本地, "test_留言工具.py", '''import unittest
 from 留言工具 import 平均字数
 
-
 class 测试(unittest.TestCase):
     def test_平均字数(self):
         self.assertEqual(平均字数(["快递太慢了", "包装很好"]), 4.5)
-
 
 if __name__ == "__main__":
     unittest.main()
@@ -1018,7 +1014,6 @@ print("PR #1 指向提交：", PR头)
 
 评审 = []                                            # 每张票：{"评审人":..., "有效":...}
 
-
 def 合并(评审们, ci通过):
     """四道闸门：有非作者通过票 → CI 通过 → 不落后 main → 无冲突。"""
     if not any(x["有效"] for x in 评审们):
@@ -1033,7 +1028,6 @@ def 合并(评审们, ci通过):
     跑(机器人, "reset", "--hard", "origin/main")
     跑(机器人, "merge", "--no-ff", "--no-edit", "refs/remotes/origin/pr/1", "-m", "Merge PR #1: 增加导出文本函数")
     return 跑(机器人, "push", "origin", "main")[1]
-
 
 try:
     合并(评审, False)

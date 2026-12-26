@@ -12,16 +12,6 @@ tags:
 lesson: 43
 ---
 
-> **本课图解**（点击可放大）
-
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（1/5）](/images/lessons/python-algorithm/43-01.jpg)
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（2/5）](/images/lessons/python-algorithm/43-02.jpg)
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（3/5）](/images/lessons/python-algorithm/43-03.jpg)
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（4/5）](/images/lessons/python-algorithm/43-04.jpg)
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（5/5）](/images/lessons/python-algorithm/43-05.jpg)
-
----
-
 > 第四阶段 · 算法优化与综合应用 · [第 2 课](/python-algorithm/02/)
 > 承接[第 42 课](/python-algorithm/42/)（先估阶数、再实测）、[第 41 课](/python-algorithm/41/)（BF vs KMP 实测差距）。
 > 本课把[第 42 课](/python-algorithm/42/)的方法论正式用于优化实践，走一遍「找瓶颈 → 换结构 → 减重复 → 保正确」的完整流程。
@@ -37,6 +27,8 @@ lesson: 43
 
 ## 二、本课知识地图
 
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（1/5）](/images/lessons/python-algorithm/43-01.jpg)
+
 | 模块 | 解决什么问题 | 关键结论 |
 |---|---|---|
 | 找瓶颈 | 优化该从哪下手 | 先分段计时 / cProfile 定位，别凭感觉 |
@@ -47,6 +39,8 @@ lesson: 43
 | 实测优先 | 想当然的优化真更快吗 | 少一次遍历未必快，以实测为准 |
 
 ## 三、生活化引入：奶茶店出餐慢，该先改哪一步
+
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（2/5）](/images/lessons/python-algorithm/43-02.jpg)
 
 第 42 课我们学会「先估阶数、再实测」。这节课把它用到真刀真枪的优化上。
 
@@ -113,6 +107,8 @@ lesson: 43
 
 ## 七、核心知识四：优化手段二 —— 减少重复计算（缓存 / 记忆化）
 
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（3/5）](/images/lessons/python-algorithm/43-03.jpg)
+
 场景：对同一份数据反复查「前 k 个数的和」。朴素做法是每次都从头加一遍，查 q 次就做 q 遍。
 
 优化：第一次算完把答案存进字典 `cache`，下次再查同一个 k 直接取。
@@ -168,6 +164,8 @@ C 号称「一次过」，理论上比 B 少扫一遍字典，实测却比 B **�
 
 ## 十、Python 完整实现
 
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（4/5）](/images/lessons/python-algorithm/43-04.jpg)
+
 代码文件（本页底部下载卡片可下载）：`第43课_算法性能优化.py`
 
 运行命令：
@@ -188,7 +186,6 @@ def bench(fn, repeat=5):
         dt = time.perf_counter() - t0
         best = dt if best is None else min(best, dt)
     return best
-
 
 def count_by_set(items):
     """借 set 记住见过谁：查重 O(1)，整体 O(n)。"""
@@ -232,6 +229,8 @@ def count_by_set(items):
 5. **上线前自检**：优化后必须跑一遍原有测试用例，确认结果没被改坏，再看性能是否真的提升。
 
 ## 十四、常见错误与解决方法（实测）
+
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（5/5）](/images/lessons/python-algorithm/43-05.jpg)
 
 **错误 1（崩溃，退出码 1）：把字符串当下标做减法**
 

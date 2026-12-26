@@ -14,6 +14,7 @@ image: "/images/lessons/py-tech-stack/46-git-advanced.png"
 draft: false
 lesson: 46
 ---
+
 <!-- evidence-json-note -->
 > **关于文中的 JSON 文件名说明**：文中出现的 `二分46.json`、`作业复核46.json` 这类「中文实验名 + 课号 + `.json`」文件（如「二分46.json」即本课第 46 课二分查找实验的记录文件），是课程配套脚本在作者电脑上实跑时自动保存的**运行结果记录快照**，正文里的实测输出数字就摘录自这些记录，用来保证结果可核对。
 >
@@ -22,11 +23,6 @@ lesson: 46
 > **本课图解**（点击可放大）
 
 ![第46课 Git 协作进阶 全图解（1/6）](/images/lessons/py-tech-stack/46-git-advanced-01.jpg)
-![第46课 Git 协作进阶 全图解（2/6）](/images/lessons/py-tech-stack/46-git-advanced-02.jpg)
-![第46课 Git 协作进阶 全图解（3/6）](/images/lessons/py-tech-stack/46-git-advanced-03.jpg)
-![第46课 Git 协作进阶 全图解（4/6）](/images/lessons/py-tech-stack/46-git-advanced-04.jpg)
-![第46课 Git 协作进阶 全图解（5/6）](/images/lessons/py-tech-stack/46-git-advanced-05.jpg)
-![第46课 Git 协作进阶 全图解（6/6）](/images/lessons/py-tech-stack/46-git-advanced-06.jpg)
 
 ---
 ## 0. 先说这节课解决什么（生活化引入）
@@ -69,6 +65,8 @@ lesson: 46
 ---
 
 ## 2. 第一站：git bisect——用二分法抓出「哪一步引入的 bug」
+
+![第46课 Git 协作进阶 全图解（2/6）](/images/lessons/py-tech-stack/46-git-advanced-02.jpg)
 
 ### 2.1 问题驱动：为什么不用 `git log` 一个个翻？
 
@@ -119,8 +117,6 @@ assert 折后价(200, 0.8) == 160.0   # 八折应为 160.0
 
   第3步 候选=6cd9351 测试退出码=0 标记=good | 94f042510ab22349a30af1d65e34dfe0d7ff5f3e is the first 'bad' commit
 ```
-
-
 
 `git bisect log`（定位后、`reset` 前导出，完整记录每一步怎么判断）：
 
@@ -178,12 +174,10 @@ import day46_common as C
 
 C.sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-
 def 跑测试(仓库):
     r = subprocess.run([sys.executable, "测试.py"], cwd=仓库,
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     return r.returncode, (r.stdout + r.stderr).strip()
-
 
 def 主线():
     C.清空演示目录()
@@ -284,7 +278,6 @@ def 主线():
     print("自动 bisect 首坏:", 自动首坏, "| 返回码:", rc)
     print("证据:", p)
 
-
 if __name__ == "__main__":
     主线()
 ```
@@ -300,6 +293,8 @@ if __name__ == "__main__":
 ---
 
 ## 3. 第二站：git worktree——同一个仓库同时开几个「房间」
+
+![第46课 Git 协作进阶 全图解（3/6）](/images/lessons/py-tech-stack/46-git-advanced-03.jpg)
 
 ### 3.1 问题驱动：不改完手头的活怎么去修紧急 bug？
 
@@ -350,7 +345,6 @@ import sys
 import day46_common as C
 
 C.sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
 
 def 主线():
     C.清空演示目录()
@@ -446,7 +440,6 @@ def 主线():
     print("合并提交:", 合并提交, "|", 两父.strip(), "| 主目录测试:", 主目录测试)
     print("证据:", p)
 
-
 if __name__ == "__main__":
     主线()
 ```
@@ -462,6 +455,8 @@ if __name__ == "__main__":
 ---
 
 ## 4. 第三站：git submodule——把另一个仓库当「书签」嵌进来
+
+![第46课 Git 协作进阶 全图解（4/6）](/images/lessons/py-tech-stack/46-git-advanced-04.jpg)
 
 ### 4.1 问题驱动：公共代码被很多项目用，怎么不改一次复印十次？
 
@@ -513,7 +508,6 @@ import sys
 import day46_common as C
 
 C.sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
 
 def 主线():
     C.清空演示目录()
@@ -612,7 +606,6 @@ def 主线():
     print("git rm 后 .gitmodules 残留:", gitmodules_残留)
     print("证据:", p)
 
-
 if __name__ == "__main__":
     主线()
 ```
@@ -628,6 +621,8 @@ if __name__ == "__main__":
 ---
 
 ## 5. 第四站：git reflog——删错之后的「保安监控录像」
+
+![第46课 Git 协作进阶 全图解（5/6）](/images/lessons/py-tech-stack/46-git-advanced-05.jpg)
 
 ### 5.1 问题驱动：`reset --hard` 手滑了，还能反悔吗？
 
@@ -674,7 +669,6 @@ import sys
 import day46_common as C
 
 C.sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
 
 def 主线():
     C.清空演示目录()
@@ -757,7 +751,6 @@ def 主线():
           "| 对象仍在(退出码):", rc_find, "| fsck dangling:", 证据["reflog过期"]["fsck_dangling"].replace("\n", " / "))
     print("证据:", p)
 
-
 if __name__ == "__main__":
     主线()
 ```
@@ -772,6 +765,8 @@ if __name__ == "__main__":
 ---
 
 ## 6. Python 四封装类：把四件工具做成可复用代码
+
+![第46课 Git 协作进阶 全图解（6/6）](/images/lessons/py-tech-stack/46-git-advanced-06.jpg)
 
 前面四站都是命令行，这一站把它们包成 Python 类，方便放进自己的脚本。`day46_tool.py` 实跑输出：
 
@@ -802,7 +797,6 @@ import day46_common as C
 
 C.sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-
 class 二分定位器:
     """把「找第一个坏提交」封装成一条命令。"""
 
@@ -819,7 +813,6 @@ class 二分定位器:
         C.git(self.仓库, "bisect", "reset")
         return {"退出码": rc, "首个坏提交": 指纹, "步数": len([x for x in out.splitlines() if x.startswith("running ")]),
                 "bisect_log末行": 日志.strip().splitlines()[-1] if 日志.strip() else ""}
-
 
 class 多工作区管理:
     """把「同时开几个房间干活」封装成 Python 方法。"""
@@ -843,7 +836,6 @@ class 多工作区管理:
         _, out = C.git(self.仓库, "worktree", "prune")
         return out.strip()
 
-
 class 子模块封装:
     """把「把别人的仓库当书签嵌进来」封装成 Python 方法。"""
 
@@ -864,7 +856,6 @@ class 子模块封装:
         parts = out.strip().split()
         return {"模式": parts[0], "指纹": parts[1], "路径": parts[3]} if len(parts) >= 4 else {"原始": out.strip()}
 
-
 class Reflog救援:
     """把「保安监控录像」封装成 Python 方法。"""
 
@@ -883,7 +874,6 @@ class Reflog救援:
         C.git(self.仓库, "branch", 分支名, 指纹)
         _, out = C.git(self.仓库, "rev-parse", "--short", 分支名)
         return {"分支": 分支名, "指向": out.strip()}
-
 
 def 主线():
     C.清空演示目录()
@@ -964,7 +954,6 @@ def 主线():
     print("reflog 被丢:", 之前, "| 对象还在:", 对象在, "| 找回:", 找回)
     print("协作日志46.md:", len(log_text), "字符 /", len(log_text.splitlines()), "行")
 
-
 if __name__ == "__main__":
     主线()
 ```
@@ -999,8 +988,6 @@ if __name__ == "__main__":
 
 ⑩ 证据条目合计：提交 12 + 二分步 3 + 其余站 25 = 40 → 40
 ```
-
-
 
 **怎么自己算**：
 
@@ -1041,7 +1028,6 @@ if __name__ == "__main__":
 | 12 | 静默 | `git reset --hard HEAD~2 后 git status` | 工作区「nothing to commit, working tree clean」，看不出刚丢了 2 个提交 | 0 | 靠 git reflog 看 HEAD 移动记录，或 reflog 首行「reset: moving to HEAD~2」自查。 |
 
 | 13 | 静默 | `git rm libs/公共库 后检查 .gitmodules` | .gitmodules 仍残留（True），子模块里是 detached HEAD | 0 | 手工删 .gitmodules 对应段并 commit；子模块内改代码前先 git checkout -b 新分支。 |
-
 
 **三个静默坑单独强调**（它们都不会报错，只能靠自查动作发现）：
 

@@ -12,17 +12,6 @@ tags:
 lesson: 33
 ---
 
-> **本课图解**（点击可放大）
-
-![第 33 课：双指针（1/6）](/images/lessons/python-algorithm/33-01.jpg)
-![第 33 课：双指针（2/6）](/images/lessons/python-algorithm/33-02.jpg)
-![第 33 课：双指针（3/6）](/images/lessons/python-algorithm/33-03.jpg)
-![第 33 课：双指针（4/6）](/images/lessons/python-algorithm/33-04.jpg)
-![第 33 课：双指针（5/6）](/images/lessons/python-algorithm/33-05.jpg)
-![第 33 课：双指针（6/6）](/images/lessons/python-algorithm/33-06.jpg)
-
----
-
 > 第三阶段 · 常见算法与设计思想
 > 生活引入：奶茶店「凑单」——从排好价的菜单里找两杯，价格刚好凑成预算
 > 核心一句话：用两个「手指」在有序列表上一趟扫描，把暴力 O(n²) 降到 O(n)
@@ -48,6 +37,8 @@ lesson: 33
 
 ## 二、本课知识地图
 
+![第 33 课：双指针（1/6）](/images/lessons/python-algorithm/33-01.jpg)
+
 ```
 生活场景：菜单凑单（价格已排好）
         │
@@ -71,6 +62,8 @@ lesson: 33
 ---
 
 ## 三、生活化引入：奶茶店凑单
+
+![第 33 课：双指针（2/6）](/images/lessons/python-algorithm/33-02.jpg)
 
 菜单按价格从低到高排好：`[8, 10, 12, 15, 16, 18, 20]`。顾客说：「我预算 28 元，想买两杯刚好花完。」
 
@@ -114,6 +107,8 @@ lesson: 33
 ---
 
 ## 五、Python 完整实现
+
+![第 33 课：双指针（3/6）](/images/lessons/python-algorithm/33-03.jpg)
 
 代码在 `第33课_双指针.py`，共 6 段。先看两个核心[函数](/python-algorithm/06/)：
 
@@ -190,6 +185,8 @@ python 第33课_双指针.py
 
 ## 七、复杂度分析
 
+![第 33 课：双指针（4/6）](/images/lessons/python-algorithm/33-04.jpg)
+
 | 算法 | 时间（平均/最坏） | 空间 | 说明 |
 |---|---|---|---|
 | 暴力法 | O(n²) / O(n²) | O(1) | 两层和，最坏 n(n-1)/2 次比较 |
@@ -201,6 +198,8 @@ python 第33课_双指针.py
 ---
 
 ## 八、运行结果
+
+![第 33 课：双指针（5/6）](/images/lessons/python-algorithm/33-05.jpg)
 
 `python 第33课_双指针.py` 实跑退出码 0，关键输出（逐字核对）：
 
@@ -245,6 +244,8 @@ python 第33课_双指针.py
 ---
 
 ## 十、常见错误与解决方法
+
+![第 33 课：双指针（6/6）](/images/lessons/python-algorithm/33-06.jpg)
 
 三个错误都实测过，**都是逻辑错：程序不崩、退出码 0，但答案错**：
 

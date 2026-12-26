@@ -12,17 +12,6 @@ tags:
 lesson: 40
 ---
 
-> **本课图解**（点击可放大）
-
-![第40课 最短路径算法：在地图上找最短的路（1/6）](/images/lessons/python-algorithm/40-01.jpg)
-![第40课 最短路径算法：在地图上找最短的路（2/6）](/images/lessons/python-algorithm/40-02.jpg)
-![第40课 最短路径算法：在地图上找最短的路（3/6）](/images/lessons/python-algorithm/40-03.jpg)
-![第40课 最短路径算法：在地图上找最短的路（4/6）](/images/lessons/python-algorithm/40-04.jpg)
-![第40课 最短路径算法：在地图上找最短的路（5/6）](/images/lessons/python-algorithm/40-05.jpg)
-![第40课 最短路径算法：在地图上找最短的路（6/6）](/images/lessons/python-algorithm/40-06.jpg)
-
----
-
 > 本课定位：第三阶段「常见算法与设计思想」[第 17 课](/python-algorithm/17/)。承接[第25课](/python-algorithm/25/)图（邻接表）、[第36课](/python-algorithm/36/)[回溯](/python-algorithm/36/)、[第38课](/python-algorithm/38/)贪心、[第39课](/python-algorithm/39/)[动态规划](/python-algorithm/39/)。
 > 一句话：**无权图找最少几条路用 BFS（一层层扩散、先到即最短）；带权图找最快几分钟用 Dijkstra（贪心挑最近点 + 松弛）。**
 > 学员背景：零基础、数学较弱——本课只用字典、列表、[函数](/python-algorithm/06/)、[循环](/python-algorithm/05/)、if、min，不引入新语法。
@@ -37,6 +26,8 @@ lesson: 40
 
 ## 二、本课知识地图
 
+![第40课 最短路径算法：在地图上找最短的路（1/6）](/images/lessons/python-algorithm/40-01.jpg)
+
 | 已学知识 | 本课怎么用 |
 |---|---|
 | 第25课图 / 邻接表 | 用字典存路网 `{店: [能直接到的店]}`；无向图双向都要记 |
@@ -46,6 +37,8 @@ lesson: 40
 | 第39课动态规划 | 都是「记下算过的结果、查表复用」的思路，Dijkstra 记 dist 表 |
 
 ## 三、生活化引入：奶茶店外卖配送
+
+![第40课 最短路径算法：在地图上找最短的路（2/6）](/images/lessons/python-algorithm/40-02.jpg)
 
 **场景**：7 家门店 A~G 之间有路相连，骑手从总店 A 出发送餐。
 
@@ -72,6 +65,8 @@ lesson: 40
 > **记住**：BFS 靠「队列（先进先出）」保证按层扩散；Dijkstra 靠「每轮挑最近 + 松弛」保证带权最短，且**要求边权非负**（有负权会算错，本课末尾了解即可）。
 
 ## 五、Python 完整实现（BFS + Dijkstra）
+
+![第40课 最短路径算法：在地图上找最短的路（3/6）](/images/lessons/python-algorithm/40-03.jpg)
 
 本课把路网边集统一存成 `EDGES`，一次生成无向无权邻接表和带权邻接表：
 
@@ -164,6 +159,8 @@ def restore_path(prev, target):
 
 ## 七、逐层演示：BFS 怎么一层层铺开
 
+![第40课 最短路径算法：在地图上找最短的路（4/6）](/images/lessons/python-algorithm/40-04.jpg)
+
 以 A 为起点，真实运行输出：
 
 ```text
@@ -208,6 +205,8 @@ Dijkstra 绕更多路（5 条边）反而只要 12 分钟
 
 ## 十、运行结果汇总
 
+![第40课 最短路径算法：在地图上找最短的路（5/6）](/images/lessons/python-algorithm/40-05.jpg)
+
 执行命令：`cd 算法/Python/代码 && python 第40课_最短路径算法.py`（退出码 0）
 
 ```text
@@ -230,6 +229,8 @@ Dijkstra 从 A 到各店最快分钟: {'A': 0, 'B': 3, 'C': 2, 'D': 8, 'E': 10, 
 - **社交关系**：「几度人脉」——最少通过几个人认识（无权 BFS）。
 
 ## 十二、常见错误与解决方法（实测）
+
+![第40课 最短路径算法：在地图上找最短的路（6/6）](/images/lessons/python-algorithm/40-06.jpg)
 
 | 错误 | 实测结果 | 原因 | 正确做法 |
 |---|---|---|---|

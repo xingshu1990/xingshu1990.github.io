@@ -14,16 +14,7 @@ image: "/images/lessons/python-algorithm/47-asyncio.png"
 draft: false
 lesson: 47
 ---
-> **本课图解**（点击可放大）
 
-![第47课 异步编程 全流程图解（1/6）](/images/lessons/python-algorithm/47-asyncio-01.jpg)
-![第47课 异步编程 全流程图解（2/6）](/images/lessons/python-algorithm/47-asyncio-02.jpg)
-![第47课 异步编程 全流程图解（3/6）](/images/lessons/python-algorithm/47-asyncio-03.jpg)
-![第47课 异步编程 全流程图解（4/6）](/images/lessons/python-algorithm/47-asyncio-04.jpg)
-![第47课 异步编程 全流程图解（5/6）](/images/lessons/python-algorithm/47-asyncio-05.jpg)
-![第47课 异步编程 全流程图解（6/6）](/images/lessons/python-algorithm/47-asyncio-06.jpg)
-
----
 > **本课定位**：第四阶段[第 6 课](/python-algorithm/06/)。上一课（[第 46 课](/python-algorithm/46/)）我们用 `threading` 开多个线程重叠 I/O 等待，讲清了 GIL 与锁；这一课换一套更轻的发动机——**异步编程（`asyncio`）**：只开 **1 个线程**，靠「遇到等待就切去做别的」同时照看成千上万个任务。课程代码`python`（Python 3.13.14）实跑通过，退出码 0，文中输出均逐字核对真实运行结果。
 
 ---
@@ -44,6 +35,8 @@ lesson: 47
 
 ## 二、本课知识地图与难度分层
 
+![第47课 异步编程 全流程图解（1/6）](/images/lessons/python-algorithm/47-asyncio-01.jpg)
+
 | 层次 | 内容 | 本课要求 |
 |---|---|---|
 | 本课必须掌握 | 协程对象与 `await`、`asyncio.run` 入口、`gather` 顺序、漏 `await` 的后果、`time.sleep` 与 `asyncio.sleep` 区别 | 能独立写小例子并解释输出 |
@@ -55,6 +48,8 @@ lesson: 47
 
 ## 三、生活化引入：一个服务员 vs 八个服务员
 
+![第47课 异步编程 全流程图解（2/6）](/images/lessons/python-algorithm/47-asyncio-02.jpg)
+
 想象一家小餐馆，8 桌客人各点了一份汤，每锅汤都要煮 **30 秒**（这就是「等 I/O」——等网络、等磁盘，人啥也不用干）：
 
 - **串行（1 个服务员死等）**：站在 1 号桌旁边盯 30 秒，端上汤再去 2 号桌盯 30 秒……8 桌下来花了 **约 240 秒**。
@@ -64,6 +59,8 @@ lesson: 47
 > **一句话记住**：多线程是「加人一起等」，异步是「一个人不傻等」。异步的威力来自**重叠等待**，不是把事算得更快。
 
 ## 四、核心知识讲解
+
+![第47课 异步编程 全流程图解（3/6）](/images/lessons/python-algorithm/47-asyncio-03.jpg)
 
 ### 1. 协程（coroutine）：一张「点菜单」
 
@@ -132,6 +129,8 @@ async with sem:          # 领到号牌才进门；号牌发光了就停在 awai
 | 纯 CPU 密集计算 | 受 GIL 限制不提速 | 同样不提速（连切换的由头 `await` 都没有） |
 
 ## 五、Python 完整代码与逐段解析
+
+![第47课 异步编程 全流程图解（4/6）](/images/lessons/python-algorithm/47-asyncio-04.jpg)
 
 完整源代码见本页底部下载卡片：`第47课_异步编程.py`（约 330 行，含详细中文注释），运行命令：
 
@@ -202,6 +201,8 @@ async_res, async_t = asyncio.run(run_async())
 
 ## 七、真实运行结果（Python 3.13.14，退出码 0）
 
+![第47课 异步编程 全流程图解（5/6）](/images/lessons/python-algorithm/47-asyncio-05.jpg)
+
 以下为 `python 第47课_异步编程.py` 的真实输出（内存地址每次运行会变，属正常现象；秒数为本次实测值，重跑会有毫秒级波动）：
 
 ```text
@@ -255,6 +256,8 @@ gather 返回顺序：['甲(0.30s)的数据', '乙(0.10s)的数据', '丙(0.25s)
 **第三方库发现与评估（只作路线参考，本课未安装、未实测）**：标准库 `asyncio` 负责「调度」，真正发 HTTP 请求时标准库 `urllib` 是同步的，社区常用第三方库如 **httpx**（官方仓库 [https://github.com/encode/httpx](https://github.com/encode/httpx)，支持同步/异步双接口）和 **aiohttp**（[https://github.com/aio-libs/aiohttp](https://github.com/aio-libs/aiohttp)）。以后真用到时再按「是否持续维护、最近发布时间、文档与测试、是否支持当前 Python 版本、许可证」逐项核查，别直接照搬宣传。
 
 ## 九、常见错误与解决方法（3 个全部实测复现）
+
+![第47课 异步编程 全流程图解（6/6）](/images/lessons/python-algorithm/47-asyncio-06.jpg)
 
 本课与第 46 课「3 个全静默」不同：**1 个崩溃型 + 2 个静默型**。
 

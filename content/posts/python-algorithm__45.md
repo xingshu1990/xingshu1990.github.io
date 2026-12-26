@@ -12,17 +12,6 @@ tags:
 lesson: 45
 ---
 
-> **本课图解**（点击可放大）
-
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（1/6）](/images/lessons/python-algorithm/45-01.jpg)
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（2/6）](/images/lessons/python-algorithm/45-02.jpg)
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（3/6）](/images/lessons/python-algorithm/45-03.jpg)
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（4/6）](/images/lessons/python-algorithm/45-04.jpg)
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（5/6）](/images/lessons/python-algorithm/45-05.jpg)
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（6/6）](/images/lessons/python-algorithm/45-06.jpg)
-
----
-
 > 第四阶段 · 算法优化与综合应用 · [第 4 课](/python-algorithm/04/)
 > 承接[第 44 课](/python-algorithm/44/)（选 set/dict「以空间换时间」）、[第 43 课](/python-algorithm/43/)（找瓶颈→换结构→减重复）、[第 42 课](/python-algorithm/42/)（先估阶数再实测）。
 > [第 44 课](/python-algorithm/44/)我们为了「快」主动多占内存；本课把这笔账算清楚：**内存到底花在哪、怎么量、怎么省，什么时候又该花。**
@@ -37,6 +26,8 @@ lesson: 45
 6. 避开三个真实错误：生成器按索引崩溃、生成器二次遍历静默得 0、别名未清导致 `del` 静默不释放。
 
 ## 二、本课知识地图
+
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（1/6）](/images/lessons/python-algorithm/45-01.jpg)
 
 | 概念 | 是什么（术语翻译） | 解决什么问题 | 本课工具 |
 |---|---|---|---|
@@ -74,6 +65,8 @@ lesson: 45
 
 ## 五、核心知识二：`tracemalloc` 实测真实内存
 
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（2/6）](/images/lessons/python-algorithm/45-02.jpg)
+
 `tracemalloc` 是 Python 标准库的内存追踪器。固定三步：`start()` 开始 → `get_traced_memory()` 读当前/峰值 → `stop()` 停止。
 
 实测（同样 10 万个整数，单位字节）：
@@ -94,6 +87,8 @@ lesson: 45
 - **峰值 > 当前**：set/dict 建表过程要先扩容再搬运，峰值会比最终占用更高；评估内存要同时看「当前」和「峰值」，只看当前会低估需求。
 
 ## 六、核心知识三：引用计数与 `del`
+
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（3/6）](/images/lessons/python-algorithm/45-03.jpg)
 
 Python 用**引用计数**自动管理内存：每个对象记着「有几个名字指向我」，归零就回收。
 
@@ -181,6 +176,8 @@ with open("access.log", encoding="utf-8") as f:
 
 ## 十、逐段代码解析
 
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（5/6）](/images/lessons/python-algorithm/45-05.jpg)
+
 1. **段 1（对象开销）**：`sys.getsizeof` 量 9 种对象，得出「整数 28 B、空集合 216 B」；再用 `[0]*100000` 与 `list(range(100000))` 骨架同为 800056 B，引出「getsizeof 不含子对象」的陷阱。
 2. **段 2（真实内存）**：`measure()` 函数统一 `start → reset_peak → get_traced_memory → stop` 四步，测 5 种容器，并用 `assert` 核对「生成器 < list/100」「dict > set > list」。
 3. **段 3（引用计数）**：`sys.getrefcount` 逐步观察引用数变化；再用 `alias = big; del big` 的 tracemalloc 实测，证明「别名还在则内存不降」。
@@ -202,6 +199,8 @@ with open("access.log", encoding="utf-8") as f:
 **理论复杂度 ≠ 真实性能**：生成器与列表时间都是 O(n)，但内存差几个数量级；反过来，生成器省内存却不一定更快（第 42 课「理论≠实测」的延续）。优化要先确定瓶颈是**时间**还是**内存**，再选手段。
 
 ## 十二、运行结果（真实输出，逐字核对）
+
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（6/6）](/images/lessons/python-algorithm/45-06.jpg)
 
 ```
 段2 · tracemalloc 实测（10 万个整数）
@@ -228,6 +227,8 @@ with open("access.log", encoding="utf-8") as f:
 - **判断是否该花内存**：高频查询的字典/集合该留就留——别为了省几十 KB 把 O(1) 换成 O(n)（第 44 课的教训）。
 
 ## 十四、常见错误与解决方法（实测：1 崩溃 + 2 静默）
+
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（4/6）](/images/lessons/python-algorithm/45-04.jpg)
 
 | 错误 | 现象 | 原因 | 正解 |
 |---|---|---|---|

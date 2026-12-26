@@ -14,13 +14,7 @@ tags:
 lesson: 33
 ---
 
-> **本课图解**（点击可放大）
-
 ![第 33 课 把项目变成服务：异常、日志与网页接口（1/5）](/images/lessons/py-tech-stack/33-01.jpg)
-![第 33 课 把项目变成服务：异常、日志与网页接口（2/5）](/images/lessons/py-tech-stack/33-02.jpg)
-![第 33 课 把项目变成服务：异常、日志与网页接口（3/5）](/images/lessons/py-tech-stack/33-03.jpg)
-![第 33 课 把项目变成服务：异常、日志与网页接口（4/5）](/images/lessons/py-tech-stack/33-04.jpg)
-![第 33 课 把项目变成服务：异常、日志与网页接口（5/5）](/images/lessons/py-tech-stack/33-05.jpg)
 
 ---
 
@@ -29,6 +23,8 @@ lesson: 33
 ---
 
 ## 一、生活化引入：从「摆摊」到「开店」
+
+![第 33 课 把项目变成服务：异常、日志与网页接口（2/5）](/images/lessons/py-tech-stack/33-02.jpg)
 
 第 32 课结束时，你手里有一台很好用的「机器」：
 
@@ -162,7 +158,6 @@ day33_errors_basics.py —— 第 33 课·第 1 站：异常处理（try / excep
 """
 import json
 
-
 def demo_order_ok():
     print("【1】不出错时：try → else → finally")
     try:
@@ -174,7 +169,6 @@ def demo_order_ok():
         print("  C. else 里：算成功了，x =", x)
     finally:
         print("  D. finally 里：不管成不成功都走这里")
-
 
 def demo_order_fail():
     print("【2】出错时：try → except → finally（else 不执行）")
@@ -188,7 +182,6 @@ def demo_order_fail():
         print("  D. else 里：不会走到这里")
     finally:
         print("  E. finally 里：不管成不成功都走这里")
-
 
 def demo_types():
     print("【3】五种常见异常，长什么样")
@@ -205,7 +198,6 @@ def demo_types():
         except Exception as e:
             print("  %s → %s: %s" % (name, type(e).__name__, e))
 
-
 def demo_subclass():
     print("【4】子类要写在父类前面：JSONDecodeError 是 ValueError 的儿子")
     print("  issubclass(JSONDecodeError, ValueError) =",
@@ -220,7 +212,6 @@ def demo_subclass():
         json.loads("{bad")
     except json.JSONDecodeError as e:    # 子类写前面，才抓得精确
         print("  子类 except JSONDecodeError 写在前面 → 精确抓到", type(e).__name__)
-
 
 def demo_raise():
     print("【5】raise：自己主动抛异常，把不合理挡在门口")
@@ -239,7 +230,6 @@ def demo_raise():
             print("  输入 %r → %s: %s" % (bad, type(e).__name__, e))
     print("  输入 30 → 返回", check_age(30))
 
-
 class ServiceError(Exception):
     """服务层自己的异常：除了消息，还多带两个字段（错误码、HTTP 状态码）"""
 
@@ -248,7 +238,6 @@ class ServiceError(Exception):
         self.code = code                 # 给程序看：EMPTY_TEXT / TOO_LONG ...
         self.message = message           # 给人看：中文说明
         self.http_status = http_status   # 给 HTTP 层看：400 / 413 ...
-
 
 def demo_custom():
     print("【6】自定义异常：给错误起名字，带上给程序看的错误码")
@@ -259,7 +248,6 @@ def demo_custom():
     e2 = ServiceError("TOO_LONG", "消息太长", 413)
     print("  isinstance(e2, Exception) =", isinstance(e2, Exception))
     print("  str(e2) =", str(e2))
-
 
 def demo_chain():
     print("【7】异常链 raise ... from ...：保留「真凶」")
@@ -275,7 +263,6 @@ def demo_chain():
     except ValueError as e:
         print("  外层：%s: %s" % (type(e).__name__, e))
         print("  真凶：%s: %s" % (type(e.__cause__).__name__, e.__cause__))
-
 
 def demo_bare_except():
     print("【8】裸 except 的危害：把真 bug 也吞了")
@@ -307,7 +294,6 @@ def demo_bare_except():
     except NameError as e:
         print("  不吞的话能看到：NameError:", e)
     print("  被吞的话只会看到：", swallow_all(buggy), "← 没人知道代码里有拼写错误")
-
 
 if __name__ == "__main__":
     demo_order_ok()
@@ -520,13 +506,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOG_PATH = os.path.join(HERE, "日志实验.log")
 
-
 def demo_default():
     print("【1】什么都不配置：只有 WARNING 及以上才打出来（默认门槛 WARNING=30）")
     logging.warning("我是 WARNING，默认能看到")
     logging.info("我是 INFO，默认看不到")
     logging.error("我是 ERROR，默认能看到")
-
 
 def demo_debug():
     print("【2】basicConfig 设成 DEBUG(10)：五个级别全出来")
@@ -539,7 +523,6 @@ def demo_debug():
     logging.error("ERROR：出错了，这件事没办成（500 崩溃）")
     logging.critical("CRITICAL：整个服务要挂了")
 
-
 def demo_warning_only():
     print("【3】门槛调到 WARNING(30)：INFO 和 DEBUG 被挡在门外（5 条只剩 3 条）")
     logging.basicConfig(level=logging.WARNING,
@@ -550,7 +533,6 @@ def demo_warning_only():
     logging.warning("WARNING 能出")
     logging.error("ERROR 能出")
     logging.critical("CRITICAL 能出")
-
 
 def demo_file():
     print("【4】写进文件：FileHandler + Formatter（时间已打码成 HH:MM:SS）")
@@ -577,7 +559,6 @@ def demo_file():
         print("  " + line)
     print("  文件里实际有 %d 行，每行都带时间戳（这里打码了）" % len(raw))
 
-
 def demo_propagate():
     print("【5】父子 logger：子记录默认往父记录器「冒泡」")
     parent = logging.getLogger("demo5")
@@ -600,12 +581,10 @@ def demo_propagate():
     parent.removeHandler(h_parent)
     child.removeHandler(h_child)
 
-
 def demo_print_vs_log():
     print("【6】为什么不能一直用 print")
     print("  print：没有级别（关不掉）、没有时间、没有出处、不能同时写文件")
     print("  logging：有级别可开关、有时间、有 logger 名字、能同时打屏幕+写文件")
-
 
 if __name__ == "__main__":
     demo_default()
@@ -779,6 +758,8 @@ six==1.17.0
 
 ## 七、第 4 步：服务层 —— 把 `handle()` 包成「不会崩、会记账」的 `ask()`（约 20 分钟）
 
+![第 33 课 把项目变成服务：异常、日志与网页接口（3/5）](/images/lessons/py-tech-stack/33-03.jpg)
+
 ### 4.1 这一步解决什么问题
 
 第 32 课的 `handle(mid, text)` 有两个毛病：**外面给什么它都敢接**（给个 `123` 就炸），**干完活什么也不记**（没有日志）。但你不能直接去改 `day32_assistant.py`——那是上一课的成品，改了它，第 32 课的 50 项自检、报告数字全得跟着变。
@@ -880,7 +861,6 @@ MAX_TEXT = 200          # 单条消息最多 200 个字符（中文约 600 字�
 
 logger = logging.getLogger("day33.service")
 
-
 class ServiceError(Exception):
     """预料之中的错：带错误码（给程序）+ 中文说明（给人）+ HTTP 状态码"""
 
@@ -889,7 +869,6 @@ class ServiceError(Exception):
         self.code = code
         self.message = message
         self.http_status = http_status
-
 
 class ChatService:
     """一个服务对象管所有请求：校验 → 调 handle → 记账 → 返回统一形状"""
@@ -977,7 +956,6 @@ class ChatService:
                 "avg_ms": round(avg, 2),
                 "max_ms": round(max(self.elapsed), 2) if n else 0.0}
 
-
 def _demo():
     """命令行直接跑：看三种结局（成功 / 被拒 / 太长）"""
     svc = ChatService()
@@ -993,7 +971,6 @@ def _demo():
                 r["rid"], r["code"], r["http_status"], r["error"]))
     s = svc.stats()
     print("统计：requests=%d ok=%d errors=%d" % (s["requests"], s["ok"], s["errors"]))
-
 
 if __name__ == "__main__":
     _demo()
@@ -1183,7 +1160,6 @@ ACCESS_LOG = os.path.join(HERE, "服务访问.log")
 
 access = logging.getLogger("day33.http")
 
-
 def setup_access_log(path=None):
     """访问日志：谁、什么时候、访问了哪个地址、状态码、耗时、请求编号"""
     access.setLevel(logging.INFO)
@@ -1196,7 +1172,6 @@ def setup_access_log(path=None):
         "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
         "%Y-%m-%d %H:%M:%S"))
     access.addHandler(fh)
-
 
 class ChatHandler(BaseHTTPRequestHandler):
     server_version = "Day33Chat/1.0"
@@ -1338,13 +1313,11 @@ class ChatHandler(BaseHTTPRequestHandler):
     def do_PATCH(self):
         self._method_not_allowed()
 
-
 class ChatHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     # Windows 上默认的 SO_REUSEADDR 允许「两个服务绑同一个端口」还不报错（会悄悄抢流量）。
     # 关掉它：端口被占时直接报 WinError 10048，让我们第一时间发现。
     allow_reuse_address = False
-
 
 def make_server(host="127.0.0.1", port=8765, service=None, access_log=None):
     """造一个服务器对象（还没开始接客）。port=0 表示「让系统挑一个空闲端口」。"""
@@ -1354,11 +1327,9 @@ def make_server(host="127.0.0.1", port=8765, service=None, access_log=None):
     httpd = ChatHTTPServer((host, port), handler_cls)
     return httpd
 
-
 def _boom(rid, text):
     """--boom 演示用：不管问什么都抛异常，用来看 500 兜底"""
     raise RuntimeError("模拟后端崩溃（--boom 演示用）")
-
 
 def main():
     ap = argparse.ArgumentParser(description="社区团购小助手 · 网页服务")
@@ -1389,7 +1360,6 @@ def main():
     finally:
         httpd.server_close()
         print("已停止")
-
 
 if __name__ == "__main__":
     main()
@@ -1632,7 +1602,6 @@ import sys
 import urllib.error
 import urllib.request
 
-
 def call(method, url, payload=None, raw=None, timeout=10):
     """发一个请求 → 返回 (状态码, Content-Type, Allow, 响应体文字)。4xx/5xx 不抛，照常返回。"""
     if raw is not None:
@@ -1649,7 +1618,6 @@ def call(method, url, payload=None, raw=None, timeout=10):
             return r.status, r.headers.get("Content-Type", ""), r.headers.get("Allow", ""), r.read().decode("utf-8")
     except urllib.error.HTTPError as e:
         return e.code, e.headers.get("Content-Type", ""), e.headers.get("Allow", ""), e.read().decode("utf-8")
-
 
 def brief(path, status, ctype, allow, body):
     """把响应压成一行，方便肉眼验收（时间类字段不打印，因为每次都不一样）"""
@@ -1671,7 +1639,6 @@ def brief(path, status, ctype, allow, body):
     if path == "/api/stats":
         return "requests=%d ok=%d errors=%d" % (d["requests"], d["ok"], d["errors"])
     return json.dumps(d, ensure_ascii=False)[:80]
-
 
 def run_cases(base):
     cases = [
@@ -1695,7 +1662,6 @@ def run_cases(base):
         print("[%s] %-4s %-11s → HTTP %d  %s" % (no, method, path, status, brief(path, status, ctype, allow, body)))
         print("     Content-Type: %s" % ctype)
 
-
 def run_boom(base):
     status, ctype, allow, body = call("POST", base + "/api/chat", {"text": "随便说点什么"})
     print("[15] POST /api/chat (--boom 模式) → HTTP %d" % status)
@@ -1705,12 +1671,10 @@ def run_boom(base):
     print("[16] 崩溃之后再 GET /api/health → HTTP %d  %s（服务还活着）" % (
         status2, json.loads(body2)))
 
-
 def run_raw(base, text):
     status, ctype, allow, body = call("POST", base + "/api/chat", {"text": text})
     print("HTTP %d  %s" % (status, ctype))
     print(json.dumps(json.loads(body), ensure_ascii=False, indent=2))
-
 
 def main():
     ap = argparse.ArgumentParser(description="第 33 课客户端验收")
@@ -1731,7 +1695,6 @@ def main():
         print("连不上 %s：%s" % (base, e.reason))
         print("请先在另一个终端运行：python day33_server.py --port %d" % args.port)
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main()
@@ -1814,6 +1777,8 @@ python day33_client.py --port 8765
 ---
 
 ## 十、第 7 步：兜底、并发、自检、八个坑（约 20 分钟）
+
+![第 33 课 把项目变成服务：异常、日志与网页接口（4/5）](/images/lessons/py-tech-stack/33-04.jpg)
 
 ### 7.1 `--boom`：后端崩了，服务为什么没死
 
@@ -1938,7 +1903,6 @@ import day32_assistant as A
 import day33_server as SRV
 from day33_service import ChatService
 
-
 def pit1():
     print("坑 1｜把数字当消息传给 handle()：AttributeError")
     try:
@@ -1949,7 +1913,6 @@ def pit1():
     svc = ChatService()
     r = svc.ask(123)
     print("  修法：服务层入口先判类型 → ok=%s code=%s error=%s" % (r["ok"], r["code"], r["error"]))
-
 
 def pit2():
     print("坑 2｜请求体不是 JSON：JSONDecodeError")
@@ -1966,7 +1929,6 @@ def pit2():
         msg = e.msg
     print("  修法：try json.loads → 失败回 400 code=%s error=请求体不是合法 JSON：%s" % (code, msg))
 
-
 def pit3():
     print("坑 3｜请求体是 GBK 字节：UnicodeDecodeError")
     raw = '{"text":"你好"}'.encode("gbk")
@@ -1980,7 +1942,6 @@ def pit3():
     except UnicodeDecodeError as e:
         print("  修法：捕获 UnicodeDecodeError → 回 400 BAD_ENCODING（原因：%s）" % e.reason)
 
-
 def pit4():
     print("坑 4｜端口被占用：OSError [WinError 10048]")
     s1 = SRV.make_server("127.0.0.1", 0)
@@ -1993,7 +1954,6 @@ def pit4():
     print("  原因：这个端口已经被第一个服务占着；本课服务器关了 SO_REUSEADDR，不许悄悄抢")
     print("  修法：换一个端口（--port 8766）或先关掉旧服务；测试时用 --port 0 让系统挑空闲端口")
     s1.server_close()
-
 
 def pit5():
     print("坑 5｜服务没启动：ConnectionRefusedError（包在 URLError 里）")
@@ -2009,7 +1969,6 @@ def pit5():
     print("  原因：客户端敲门，没人应；这个端口上根本没有服务在听")
     print("  修法：先起服务 python day33_server.py --port 8765；客户端连不上时给出这句提示")
 
-
 def pit6():
     print("坑 6｜直接取 obj[\"text\"]：KeyError")
     obj = {"content": "你好"}
@@ -2020,7 +1979,6 @@ def pit6():
     print("  原因：对方发来的 JSON 里没有 text 这个键；直接下标取会抛 KeyError（在 HTTP 层就是 500）")
     ok = isinstance(obj, dict) and "text" in obj
     print("  修法：先判 isinstance(obj, dict) 且 \"text\" in obj → 不满足回 400 BAD_REQUEST（当前 ok=%s）" % ok)
-
 
 def pit7():
     print("坑 7｜裸 except 吞掉拼写错误：不报错但结果是错的")
@@ -2050,7 +2008,6 @@ def pit7():
         print("  原因：%s: %s（totle 没赋值就被 +=，拼写错误变成了 UnboundLocalError）" % (type(e).__name__, e))
     print("  修法：不写裸 except；只抓认识的异常 → sum_fixed() = %d" % sum_fixed())
 
-
 def pit8():
     print("坑 8｜json.dumps 忘了 ensure_ascii=False：中文变 \\uXXXX")
     a = json.dumps({"text": "番茄"})
@@ -2058,7 +2015,6 @@ def pit8():
     print("  现象：默认 → %s（%d 字符 / %d 字节）" % (a, len(a), len(a.encode("utf-8"))))
     print("  修法：加 ensure_ascii=False → %s（%d 字符 / %d 字节）" % (b, len(b), len(b.encode("utf-8"))))
     print("  原因：默认把非 ASCII 转成转义码，机器能读、人看不懂；中文接口一律关掉它")
-
 
 if __name__ == "__main__":
     pit1()
@@ -2157,7 +2113,6 @@ from fractions import Fraction
 import day32_assistant as A
 import day32_data as D
 
-
 def sec1_status():
     print("【1】HTTP 状态码：百位 = 家族")
     names = {1: "1xx 信息（还在处理）", 2: "2xx 成功", 3: "3xx 重定向（换个地址）",
@@ -2165,7 +2120,6 @@ def sec1_status():
     for code in (200, 400, 404, 405, 411, 413, 500):
         fam = code // 100
         print("  %d ÷ 100 取整 = %d → %s" % (code, fam, names[fam]))
-
 
 def sec2_levels():
     print("【2】日志级别：门槛 10 / 20 / 30，五条记录各能不能出")
@@ -2177,7 +2131,6 @@ def sec2_levels():
         passed = sum(1 for _, val in levels if val >= gate)
         print("  门槛 %-11s → %s  （%d/5 条能出）" % (gate_name, " ".join(row), passed))
     print("  规律：级别数值 ≥ 门槛才打出来；默认门槛是 WARNING(30)")
-
 
 def sec3_latency():
     print("【3】耗时统计：一个慢请求的破坏力")
@@ -2201,7 +2154,6 @@ def sec3_latency():
         float(avg / no_max), float(avg), float(no_max), float(median)))
     print("  结论：报性能要报「中位数 + P95 + 最大」，只报平均会被一个慢请求骗")
 
-
 def sec4_real():
     print("【4】实测：第 32 课 19 条消息的真实耗时（本次实测，每次跑都不一样）")
     A.handle("WARM", "热身一句")                               # 预热：第一次调用要加载模型
@@ -2216,7 +2168,6 @@ def sec4_real():
         statistics.mean(vals), statistics.median(vals), s[k - 1], max(vals)))
     print("  最慢的那条是 %.2f ms（反馈专线要分词+NB+TF-IDF+余弦+归堆，比办事线重）" % max(vals))
 
-
 def sec5_utf8():
     print("【5】UTF-8 字节数：汉字 1 个占 3 字节")
     for text in ("abc", "番茄", "番茄还有货吗？"):
@@ -2228,7 +2179,6 @@ def sec5_utf8():
     print("    写错会怎样：服务端按 %d 字节去读，只读到一半 → JSON 截断报错" % len(body))
     print("  4096 字节上限 ≈ %d 个纯汉字（4096 ÷ 3 = %d 余 %d）" % (4096 // 3, 4096 // 3, 4096 % 3))
 
-
 def sec6_port():
     print("【6】端口号：一共 65536 个")
     print("  0 ~ 65535：65535 - 0 + 1 = %d 个" % (65535 - 0 + 1))
@@ -2236,7 +2186,6 @@ def sec6_port():
     print("  1 ~ 1023：知名端口（80 网页 / 443 加密网页），普通用户别占")
     print("  1024 ~ 65535：普通程序随便用（本课默认 8765）")
     print("  1024 以上的个数：65535 - 1024 + 1 = %d 个" % (65535 - 1024 + 1))
-
 
 def sec7_chain():
     print("【7】成功率连乘：每一步都不出错，才能整单成功")
@@ -2249,7 +2198,6 @@ def sec7_chain():
     fail_at_least_once = 1 - Fraction(995, 1000) ** 100
     print("  单次失败率 0.5%%，做 100 次至少失败 1 次 = 1 - 0.6058 = %.2f%%" % (float(fail_at_least_once) * 100))
 
-
 def sec8_capacity():
     print("【8】容量估算：一次 30ms，1 秒能办几单")
     ms = 30
@@ -2257,7 +2205,6 @@ def sec8_capacity():
     print("  10 个线程并发：%d × 10 = %d 单/秒" % (1000 // ms, 1000 // ms * 10))
     print("  100 个人同时来、单线程排队：最后一个人要等 99 × %dms = %.2f 秒" % (ms, 99 * ms / 1000))
     print("  同样 100 人、10 线程：最后一批等 %.2f 秒" % (math.ceil(100 / 10) * ms / 1000 - ms / 1000))
-
 
 if __name__ == "__main__":
     sec1_status()
@@ -2661,6 +2608,8 @@ python _hw33_check.py
 ---
 
 ## 十六、本课小结与下一站
+
+![第 33 课 把项目变成服务：异常、日志与网页接口（5/5）](/images/lessons/py-tech-stack/33-05.jpg)
 
 ### 一张表看完 7 步
 

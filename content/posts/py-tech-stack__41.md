@@ -20,11 +20,6 @@ lesson: 41
 > **本课图解**（点击可放大）
 
 ![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（1/6）](/images/lessons/py-tech-stack/41-01.jpg)
-![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（2/6）](/images/lessons/py-tech-stack/41-02.jpg)
-![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（3/6）](/images/lessons/py-tech-stack/41-03.jpg)
-![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（4/6）](/images/lessons/py-tech-stack/41-04.jpg)
-![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（5/6）](/images/lessons/py-tech-stack/41-05.jpg)
-![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（6/6）](/images/lessons/py-tech-stack/41-06.jpg)
 
 ---
 
@@ -33,6 +28,8 @@ lesson: 41
 运行 `python day41_showcase.py`（脚本见本页底部下载卡片）：看到 5 行 `[n/5] ... OK` 走完，最后两行是 `作品线卡片：作品线41.md（3,283 字符）` 和 `闸门结论：5 / 5 道通过 → 作品线可交付`。这两行出来，闭环就通了；本课其余 9 站都是给这两行字提供证据。
 
 ## 生活化引入：装修完了要「交房验收」，不是把家具堆在门口
+
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（2/6）](/images/lessons/py-tech-stack/41-02.jpg)
 
 第 33–40 课像给一套房子做了 8 次施工：
 
@@ -153,7 +150,6 @@ OUT = os.path.join(HERE, "清单41.json")             # 清单产物
                                     "数据40.json", "并发数据40.json"]),
 ]
 
-
 def 指纹(路径):
     """算文件的 sha256 指纹，只取前 12 位十六进制（48 个二进制位，足够区分文件）。
     注意：必须以二进制模式 'rb' 分块读 —— 文本模式会把 Windows 的 \\r\\n 改成 \\n，指纹就变了。"""
@@ -162,7 +158,6 @@ def 指纹(路径):
         for 块 in iter(lambda: f.read(65536), b""):   # 每次读 64 KB，大文件也不吃内存
             h.update(块)
     return h.hexdigest()[:12]
-
 
 def 读工程配置():
     """读 code/pyproject.toml 里的 [project] 段：发行名、版本、Python 要求、依赖。"""
@@ -176,7 +171,6 @@ def 读工程配置():
         "dependencies": p.get("dependencies", []),
         "scripts": cfg.get("project", {}).get("scripts", {}),
     }
-
 
 def 扫测试文件():
     """扫 assistant34/tests/test_*.py：数每个文件里 def test_ 开头的函数有几条。"""
@@ -192,7 +186,6 @@ def 扫测试文件():
         out.append({"file": 名, "tests": n,
                     "bytes": os.path.getsize(p), "sha12": 指纹(p)})
     return out
-
 
 def main():
     cfg = 读工程配置()
@@ -266,7 +259,6 @@ def main():
     print("  合计：%d 条 ｜ 缺失文件：%d 个" % (test_total, data["missing_total"]))
     print()
     print("已写出：%s" % os.path.basename(OUT))
-
 
 if __name__ == "__main__":
     main()
@@ -347,6 +339,8 @@ if __name__ == "__main__":
 
 ## 第 2 站：测试闸门 `day41_tests.py`——75 条用例一条都不能少（约 8 分钟）
 
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（3/6）](/images/lessons/py-tech-stack/41-03.jpg)
+
 ### 这一步解决什么问题
 
 <mark class="term-hl">作品线</mark>最怕「我改了一行，不知道有没有改坏」。第 34 课写的 75 条 unittest 就是刹车片。这一站用一条子进程命令把 6 个测试文件全跑一遍，并把「Ran 多少条、通过多少、结论是什么、退出码几」解析成 `测试41.json`——后面闸门只认这份证据。
@@ -389,7 +383,6 @@ OUT = os.path.join(HERE, "测试41.json")
 # 子进程命令：discover 自动找 test_*.py；-s 起点目录；-t 顶层目录（决定 import 路径）；-v 逐条列出
 CMD = [sys.executable, "-m", "unittest", "discover",
        "-s", "assistant34/tests", "-t", ".", "-v"]
-
 
 def 解析输出(文本):
     """从 unittest -v 的输出里抠出：总条数、耗时、通过/失败/错误/跳过、每模块条数。"""
@@ -438,7 +431,6 @@ def 解析输出(文本):
             结果["per_module"][当前模块]["skipped"] += 1
     return 结果
 
-
 def main():
     t0 = time.perf_counter()
     r = subprocess.run(CMD, cwd=HERE, capture_output=True, text=True,
@@ -483,7 +475,6 @@ def main():
     print()
     print("已写出：%s" % os.path.basename(OUT))
     sys.exit(0 if all_pass else 1)
-
 
 if __name__ == "__main__":
     main()
@@ -609,7 +600,6 @@ OUT = os.path.join(HERE, "演示41.json")
     ("S005", "你好，在吗？"),
 ]
 
-
 def 请求(port, method, path, payload=None, raw=None):
     """发一个 HTTP 请求，返回 (状态码, 解析后的 dict)；4xx/5xx 也照常解析不抛异常。"""
     if raw is not None:
@@ -626,7 +616,6 @@ def 请求(port, method, path, payload=None, raw=None):
             return r.status, json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:          # 4xx/5xx：urllib 会抛异常，要手动接住
         return e.code, json.loads(e.read().decode("utf-8"))
-
 
 def main():
     db = day40_build.准备库(DB)
@@ -773,7 +762,6 @@ def main():
         httpd.shutdown()                 # 停掉后台接客线程
         httpd.server_close()             # 释放端口
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -908,17 +896,14 @@ OUT = os.path.join(HERE, "闸门41.json")
     "留言库39.db", "留言库40.db", "README.md", "pyproject.toml",
 ]
 
-
 def 读(name):
     return json.load(open(os.path.join(HERE, name), encoding="utf-8"))
-
 
 def 闸门(gid, 名, 检查项):
     """检查项 = [(说明, True/False), ...]；一道闸门里有一条 False 就整道不过。"""
     rows = [{"label": k, "pass": bool(v)} for k, v in 检查项]
     return {"id": gid, "name": 名, "pass": all(r["pass"] for r in rows),
             "passed": sum(1 for r in rows if r["pass"]), "total": len(rows), "items": rows}
-
 
 def main():
     清单 = 读("清单41.json")
@@ -1008,7 +993,6 @@ def main():
     json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("已写出：%s" % os.path.basename(OUT))
     sys.exit(0 if all_pass else 1)
-
 
 if __name__ == "__main__":
     main()
@@ -1110,6 +1094,8 @@ if __name__ == "__main__":
 
 ## 第 5 站：总导演 `day41_showcase.py`——一条命令从零到作品卡（约 12 分钟）
 
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（4/6）](/images/lessons/py-tech-stack/41-04.jpg)
+
 ### 这一步解决什么问题
 
 前 4 站 + 手算要一个个敲太麻烦，而且人容易漏步骤。总导演用一条命令按顺序把 5 个脚本跑完，把 5 份 JSON 证据合成两张东西：`作品线41.md`（给人看的作品卡：一句话介绍、30 秒演示路线、五道闸门、证据数字、手算、耗时、点名册、复跑命令）和 `作品线41.json`（给程序看的：各步耗时与退出码、闸门结论）。
@@ -1152,10 +1138,8 @@ OUT = os.path.join(HERE, "作品线41.json")
     ("手算", "day41_handcalc.py"),
 ]
 
-
 def 读(name):
     return json.load(open(os.path.join(HERE, name), encoding="utf-8"))
-
 
 def main():
     print("=" * 78)
@@ -1318,7 +1302,6 @@ python day41_showcase.py
         print("流程中断：有步骤退出码非 0，未生成作品卡")
     sys.exit(0 if all_ok else 1)
 
-
 if __name__ == "__main__":
     main()
 ````
@@ -1377,7 +1360,6 @@ if __name__ == "__main__":
 
 在 `步骤` 表末尾加一行 `("报告", "day41_report.py")`，把打印里的 `[%d/%d]` 自动变成 6 步；重跑，确认 `[6/6] day41_report.py ... OK` 且作品卡仍生成（验证完改回 5 步，或保留亦可——只要 `len(步骤)` 用对，6 步也能跑）。
 
-
 ---
 
 ## 第 6 站：手算 `day41_handcalc.py`——8 段算式，汇报时不念稿（约 8 分钟）
@@ -1420,10 +1402,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "手算41.json")
 
-
 def 读(name):
     return json.load(open(os.path.join(HERE, name), encoding="utf-8"))
-
 
 def main():
     清单 = 读("清单41.json")
@@ -1530,7 +1510,6 @@ def main():
     print()
     print("已写出：%s" % os.path.basename(OUT))
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -1614,6 +1593,8 @@ if __name__ == "__main__":
 
 ## 第 7 站：13 个坑 `day41_errors.py`——演示现场别翻车（约 12 分钟）
 
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（5/6）](/images/lessons/py-tech-stack/41-05.jpg)
+
 ### 这一步解决什么问题
 
 复盘课最容易变成念 PPT。这一站把跑作品线时真会撞上的 13 个坑逐个现场复现：7 个会抛异常（看类型和原文就能定位），6 个是**静默错**（不抛异常、退出码 0、屏幕全绿，但结论是错的）。每个坑都抓下真实异常类型与原文，再给一句改法。
@@ -1673,10 +1654,8 @@ OUT = os.path.join(HERE, "报错41.json")
 TMP = tempfile.mkdtemp(prefix="day41_err_")        # 所有临时文件放这里，结束统一删
 结果 = []
 
-
 def 记(no, title, kind, got, fix):
     结果.append({"no": no, "title": title, "kind": kind, "got": got, "fix": fix})
-
 
 def main():
     try:
@@ -1830,7 +1809,6 @@ def main():
     print()
     print("共 %d 个坑 ｜ 已写出：%s" % (len(结果), os.path.basename(OUT)))
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -1977,10 +1955,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PASS = 0
 FAIL = []
 
-
 def 读(name):
     return json.load(open(os.path.join(HERE, name), encoding="utf-8"))
-
 
 def check(cond, label):
     global PASS
@@ -1990,7 +1966,6 @@ def check(cond, label):
     else:
         FAIL.append(label)
         print("  [FAIL] %s" % label)
-
 
 def main():
     print("=" * 74)
@@ -2113,7 +2088,6 @@ def main():
         for f in FAIL:
             print("  - " + f)
     print("=" * 74)
-
 
 if __name__ == "__main__":
     main()
@@ -2278,7 +2252,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "作业41.db")
 OUT = os.path.join(HERE, "作业结果41.json")
 
-
 def 请求(port, method, path, payload=None, raw=None):
     if raw is not None:
         data = raw
@@ -2294,7 +2267,6 @@ def 请求(port, method, path, payload=None, raw=None):
             return r.status, json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))
-
 
 def main():
     # ---- 题 1：读测试结果 ----
@@ -2413,7 +2385,6 @@ def main():
     print()
     print("已写出：%s" % os.path.basename(OUT))
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -2453,7 +2424,6 @@ R = json.load(open(os.path.join(HERE, "作业结果41.json"), encoding="utf-8"))
 PASS = 0
 FAIL = []
 
-
 def check(cond, label):
     global PASS
     if cond:
@@ -2462,7 +2432,6 @@ def check(cond, label):
     else:
         FAIL.append(label)
         print("  [FAIL] %s" % label)
-
 
 print("=" * 70)
 print("第 41 课作业复核：阶段复盘与作品线")
@@ -2592,10 +2561,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "报告41.md")
 
-
 def 读(name):
     return json.load(open(os.path.join(HERE, name), encoding="utf-8"))
-
 
 def main():
     清单 = 读("清单41.json")
@@ -2715,7 +2682,6 @@ def main():
         闸门["passed"], 闸门["total"], 测试["ran"], 演示["counts"]["sent"],
         len(演示["reconcile"]), len(手算["segments"]), 报错["count"]))
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -2820,6 +2786,8 @@ if __name__ == "__main__":
 ---
 
 ## 本课图解
+
+![第41课｜阶段复盘与作品线：把第 33–40 课串成一条可演示的作品线（6/6）](/images/lessons/py-tech-stack/41-06.jpg)
 
 本课 Excalidraw 图解（与课文同目录）：
 

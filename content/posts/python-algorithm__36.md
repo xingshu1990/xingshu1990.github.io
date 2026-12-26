@@ -12,17 +12,6 @@ tags:
 lesson: 36
 ---
 
-> **本课图解**（点击可放大）
-
-![第 36 课：回溯（1/6）](/images/lessons/python-algorithm/36-01.jpg)
-![第 36 课：回溯（2/6）](/images/lessons/python-algorithm/36-02.jpg)
-![第 36 课：回溯（3/6）](/images/lessons/python-algorithm/36-03.jpg)
-![第 36 课：回溯（4/6）](/images/lessons/python-algorithm/36-04.jpg)
-![第 36 课：回溯（5/6）](/images/lessons/python-algorithm/36-05.jpg)
-![第 36 课：回溯（6/6）](/images/lessons/python-algorithm/36-06.jpg)
-
----
-
 > 第三阶段 · 常见算法与设计思想
 > 生活引入：走迷宫 / 选套餐 / 奶茶店凑单
 > 核心一句话：回溯就是「[递归](/python-algorithm/35/) + 撤销选择」——试探一步，不行就退回来换条路，把所有可能都走一遍
@@ -49,6 +38,8 @@ lesson: 36
 
 ## 二、本课知识地图
 
+![第 36 课：回溯（1/6）](/images/lessons/python-algorithm/36-01.jpg)
+
 ```
 生活场景：走迷宫 / 选套餐 / 凑单
         │
@@ -73,6 +64,8 @@ lesson: 36
 ---
 
 ## 三、生活化引入：走迷宫
+
+![第 36 课：回溯（2/6）](/images/lessons/python-algorithm/36-02.jpg)
 
 走进迷宫，到一个岔路口：先挑一条路往前走；如果走到死胡同（此路不通），就退回到岔路口，换另一条再试。一直试到走出迷宫，或者把所有路都走完。
 
@@ -101,6 +94,8 @@ lesson: 36
 
 ## 五、Python 完整实现：全排列（最经典的回溯模板）
 
+![第 36 课：回溯（3/6）](/images/lessons/python-algorithm/36-03.jpg)
+
 问题：把 3 款饮品 `["珍珠奶茶", "冰美式", "柠檬水"]` 排出所有先后顺序（全排列）。
 
 思路：每一层从「还没排的」里挑一个放进路径，递归排剩下的，回来再撤销。同时用一个计数[变量](/python-algorithm/03/)统计做了多少次选择（试探）。
@@ -109,7 +104,6 @@ lesson: 36
 drinks = ["珍珠奶茶", "冰美式", "柠檬水"]
 
 try_count = 0   # 统计一共做了多少次"选择"（试探）
-
 
 def permute(path, remaining):
     """全排列：path 是已经排好的，remaining 是还没排的"""
@@ -130,7 +124,6 @@ def permute(path, remaining):
         # 3. 撤销选择：这里用的是切片生成新列表，
         #    没有改动原 remaining，所以下一轮自然又从完整的里挑，
         #    等价于"撤销"。
-
 
 permute([], drinks)
 ```
@@ -168,6 +161,8 @@ permute([], drinks)
 ---
 
 ## 七、组合（子集）：每个元素「选 or 不选」
+
+![第 36 课：回溯（4/6）](/images/lessons/python-algorithm/36-04.jpg)
 
 另一类经典问题：从若干饮品里挑出所有可能的套餐（子集），不讲究顺序。
 
@@ -257,6 +252,8 @@ def solve_n_queens(n):
 
 ## 十、运行结果
 
+![第 36 课：回溯（5/6）](/images/lessons/python-algorithm/36-05.jpg)
+
 代码：`第36课_回溯.py`，`python` 实跑，退出码 0。以下输出逐字摘自真实运行结果。
 
 **全排列**（3 款饮品）：排出 6 种，实际做选择（试探）15 次：
@@ -298,6 +295,8 @@ def solve_n_queens(n):
 ---
 
 ## 十二、常见错误与解决方法
+
+![第 36 课：回溯（6/6）](/images/lessons/python-algorithm/36-06.jpg)
 
 三个错误都用 `compile()` 分案例独立实跑过（避免一个语法错误拖垮整份脚本），输出逐字核对：
 

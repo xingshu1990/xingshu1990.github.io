@@ -12,17 +12,6 @@ tags:
 lesson: 34
 ---
 
-> **本课图解**（点击可放大）
-
-![第 34 课：滑动窗口（1/6）](/images/lessons/python-algorithm/34-01.jpg)
-![第 34 课：滑动窗口（2/6）](/images/lessons/python-algorithm/34-02.jpg)
-![第 34 课：滑动窗口（3/6）](/images/lessons/python-algorithm/34-03.jpg)
-![第 34 课：滑动窗口（4/6）](/images/lessons/python-algorithm/34-04.jpg)
-![第 34 课：滑动窗口（5/6）](/images/lessons/python-algorithm/34-05.jpg)
-![第 34 课：滑动窗口（6/6）](/images/lessons/python-algorithm/34-06.jpg)
-
----
-
 > 第三阶段 · 常见算法与设计思想
 > 生活引入：奶茶店——连续 k 天营业额、最长一段不重复口味订单、最短一段达标营业额
 > 核心一句话：两个指针当窗户的左右框，框住一段连续区间，右框往右扩、左框往右收，一趟 O(n) 解决"最长/最短连续区间"
@@ -48,6 +37,8 @@ lesson: 34
 
 ## 二、本课知识地图
 
+![第 34 课：滑动窗口（1/6）](/images/lessons/python-algorithm/34-01.jpg)
+
 ```
 生活场景：奶茶店订单流（按时间排成一列）
         │
@@ -69,6 +60,8 @@ lesson: 34
 ---
 
 ## 三、生活化引入：奶茶店的三类问题
+
+![第 34 课：滑动窗口（2/6）](/images/lessons/python-algorithm/34-02.jpg)
 
 把一天的订单按时间排成一列：`珍珠奶茶、冰美式、柠檬水、冰美式…`。老板常问三类问题：
 
@@ -109,6 +102,8 @@ left=2, right=4 -> 窗口 ['柠檬水', '热可可', '抹茶拿铁']
 ---
 
 ## 五、核心知识二：固定长度窗口（连续 k 天营业额）
+
+![第 34 课：滑动窗口（3/6）](/images/lessons/python-algorithm/34-03.jpg)
 
 ### 1. 暴力做法为什么慢
 
@@ -204,6 +199,8 @@ def longest_unique_window(items):
 
 ## 七、核心知识四：可变窗口求最短（最短达标营业额）
 
+![第 34 课：滑动窗口（4/6）](/images/lessons/python-algorithm/34-04.jpg)
+
 ### 1. 问题
 
 每单金额 `[5, 8, 4, 12, 6, 9, 3]`，找**最少连续几单，金额加起来 ≥ 20**。
@@ -282,6 +279,8 @@ def min_len_reaching_target(amounts, target):
 
 ## 九、边界情况
 
+![第 34 课：滑动窗口（5/6）](/images/lessons/python-algorithm/34-05.jpg)
+
 窗口算法最容易在边界翻车。本课统一处理：
 
 ```
@@ -310,6 +309,8 @@ def min_len_reaching_target(amounts, target):
 ---
 
 ## 十一、常见错误与解决方法
+
+![第 34 课：滑动窗口（6/6）](/images/lessons/python-algorithm/34-06.jpg)
 
 ### 错误 1：固定窗口 range 上界写成 `len+1`，多滑一格越界
 

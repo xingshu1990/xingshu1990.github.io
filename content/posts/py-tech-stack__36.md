@@ -20,11 +20,6 @@ lesson: 36
 > **本课图解**（点击可放大）
 
 ![第36课｜把项目打成可独立分发的包：工程化收官（1/6）](/images/lessons/py-tech-stack/36-01.jpg)
-![第36课｜把项目打成可独立分发的包：工程化收官（2/6）](/images/lessons/py-tech-stack/36-02.jpg)
-![第36课｜把项目打成可独立分发的包：工程化收官（3/6）](/images/lessons/py-tech-stack/36-03.jpg)
-![第36课｜把项目打成可独立分发的包：工程化收官（4/6）](/images/lessons/py-tech-stack/36-04.jpg)
-![第36课｜把项目打成可独立分发的包：工程化收官（5/6）](/images/lessons/py-tech-stack/36-05.jpg)
-![第36课｜把项目打成可独立分发的包：工程化收官（6/6）](/images/lessons/py-tech-stack/36-06.jpg)
 
 ---
 
@@ -37,6 +32,8 @@ lesson: 36
 ---
 
 ## 一、生活化引入：能开火的厨房，不等于能寄走的厨房
+
+![第36课｜把项目打成可独立分发的包：工程化收官（2/6）](/images/lessons/py-tech-stack/36-02.jpg)
 
 你开了家小馆子，菜做得不错。
 
@@ -221,7 +218,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.join(HERE, "assistant34")
 PKG_NAME = "assistant34"
 
-
 def package_py_files(pkg_dir):
     """列出包内所有 .py 文件（跳过 __pycache__），返回绝对路径列表。"""
     out = []
@@ -232,12 +228,10 @@ def package_py_files(pkg_dir):
                 out.append(os.path.join(root, f))
     return sorted(out)
 
-
 def local_module_path(name):
     """顶层名字 name 如果在 code/ 下有 name.py，就返回路径；否则 None。"""
     p = os.path.join(HERE, name + ".py")
     return p if os.path.isfile(p) else None
-
 
 def parse_imports(path):
     """
@@ -261,7 +255,6 @@ def parse_imports(path):
                 abs_top.append(node.module.split(".")[0])
     return rel, abs_top
 
-
 # ---------- 数据文件：两种「运行时读取」写法 ----------
 # 写法 A：path = path or os.path.join(HERE, "停用词.txt")
 PAT_A = re.compile(r'path\s+or\s+os\.path\.join\(HERE,\s*"([^"]+)"\)')
@@ -269,7 +262,6 @@ PAT_A = re.compile(r'path\s+or\s+os\.path\.join\(HERE,\s*"([^"]+)"\)')
 PAT_B = re.compile(r'^(NOTE_DIR|CORPUS)\s*=\s*os\.path\.join\(HERE,\s*"([^"]+)"\)', re.M)
 # 其他 HERE 拼接（多半是 __main__ 演示里写输出文件，不参与运行时读取）
 PAT_ANY = re.compile(r'os\.path\.join\(HERE,\s*"([^"]+)"\)')
-
 
 def scan_runtime_assets(mod_paths):
     """从闭包模块源码里找运行时读取的数据文件，返回去重后的资产名列表。"""
@@ -286,7 +278,6 @@ def scan_runtime_assets(mod_paths):
             uniq.append(x)
     return uniq
 
-
 def scan_other_here_refs(mod_paths):
     """找出「不是运行时读取」的 HERE 拼接，返回 [(模块, 文件名), ...]。"""
     out = []
@@ -300,7 +291,6 @@ def scan_other_here_refs(mod_paths):
                 out.append((os.path.basename(p), name))
     return out
 
-
 def asset_size(name):
     """文件返回字节数；目录返回 (文件数, 总字节)。"""
     p = os.path.join(HERE, name)
@@ -312,7 +302,6 @@ def asset_size(name):
             n += 1
             total += os.path.getsize(os.path.join(root, f))
     return n, total
-
 
 def compute_closure():
     """
@@ -350,7 +339,6 @@ def compute_closure():
                     queue.append(x)
         closure[name] = sorted(set(deps))
     return pkg_files, direct, closure
-
 
 def main():
     pkg_files, direct, closure = compute_closure()
@@ -407,7 +395,6 @@ def main():
         print("   包外本地依赖：0 个（包外老模块已全部搬进包内）")
         print("   包内 legacy 模块：%d 个；包内 assets 文件：%d 个" % (len(legacy_py), n_assets))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
@@ -516,6 +503,8 @@ if __name__ == "__main__":
 
 ## 七、第 3 步：搬家脚本——27 个模块进 `legacy/`，54 行导入改相对（约 20 分钟）
 
+![第36课｜把项目打成可独立分发的包：工程化收官（3/6）](/images/lessons/py-tech-stack/36-03.jpg)
+
 **这一步解决什么问题**：27 个模块躺在 `code/` 顶层，装进 wheel 后没人能 `import day30_data`。要把它们变成包的一部分，必须同时做两件事：**搬位置**（放进 `assistant34/legacy/`）和**改称呼**（文件里的 `import day30_data` 改成 `from . import day30_data`）。
 
 **新增或改动什么**：新增 `day36_migrate.py`。它不手工复制，而是调 `day36_scan_closure.compute_closure()` 拿到同一份闭包清单，然后：
@@ -572,7 +561,6 @@ ASSETS = os.path.join(PKG, "assets")
 RE_IMPORT_AS = re.compile(r'^(\s*)import (day\d+_\w+)(\s+as\s+\w+)?(\s*#.*)?$')
 RE_FROM = re.compile(r'^(\s*)from (day\d+_\w+) import (.*)$')
 
-
 def rewrite_imports(text):
     """把文本里的 `import dayNN_x` / `from dayNN_x import ...` 改成相对导入，返回 (新文本, 改了几行)。"""
     out, changed = [], 0
@@ -591,7 +579,6 @@ def rewrite_imports(text):
             continue
         out.append(line)
     return "\n".join(out), changed
-
 
 def rewrite_asset_paths(text, assets):
     """把 `os.path.join(HERE, "停用词.txt")` 这类运行时数据路径改成 `asset_path("停用词.txt")`。"""
@@ -613,7 +600,6 @@ def rewrite_asset_paths(text, assets):
             raise RuntimeError("找不到 HERE = os.path.dirname 这一行，无法插入 asset_path 导入")
         text = "\n".join(lines)
     return text, changed
-
 
 def main():
     _pkg_files, _direct, closure = S.compute_closure()
@@ -691,7 +677,6 @@ def main():
     print("五、搬家完成：legacy %d 个模块 + assets %d 项" % (len(modules), len(assets)))
     print("   下一步（手工）：删 __init__.py 的 sys.path 桥接 → 改 router/task/feedback 的导入 → 改测试 → 配 package-data")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
@@ -805,7 +790,6 @@ from importlib.resources import files
 
 _PKG = files("assistant34")          # 指向 assistant34 包根目录（装到哪都跟着走）
 
-
 def asset_path(*parts):
     """返回包内 assets/ 下某个文件或目录的真实路径字符串（跨平台）。"""
     p = _PKG.joinpath("assets")
@@ -909,7 +893,6 @@ python -c "import assistant34; print(assistant34.__version__); print(assistant34
 
 `assistant34/__init__.py` 里搜 `sys.path` 只剩文档字符串里的说明，代码里 0 处；`test_packaging.test_01` 用 AST 永久守着这条。
 
-
 ---
 
 ## 十、第 6 步：拔掉藏在代码里的「项目根」假设（约 15 分钟）
@@ -989,10 +972,8 @@ DEFAULTS = {
 INT_KEYS = ("port", "max_text", "max_body")                # 这三个必须转成整数
 LIMITS = {"port": (0, 65535), "max_text": (1, 100000), "max_body": (1, 10000000)}
 
-
 class ConfigError(ValueError):
     """配置值不合法：给程序员看的明确报错（而不是等运行到一半才炸）"""
-
 
 def parse_cli(argv=None):
     """命令行参数 → 只含「用户显式给了」的配置项（没给的键根本不出现）"""
@@ -1009,7 +990,6 @@ def parse_cli(argv=None):
     ap.add_argument("--page-path", dest="page_path", help="首页 HTML 文件路径")
     ns = ap.parse_args(argv)
     return {k: v for k, v in vars(ns).items() if v is not None}
-
 
 class Config:
     """一份配置 = 8 个实例属性；类属性 DEFAULTS 是出厂设置，谁都不许改它"""
@@ -1249,7 +1229,6 @@ LEGACY_DIR = os.path.join(PKG_DIR, "legacy")
 ASSETS_DIR = os.path.join(PKG_DIR, "assets")
 OLD_MODULE_RE = re.compile(r"^day\d+_\w+$")          # 老模块命名：day16_clean / day30_data ...
 
-
 def all_package_py_files():
     """包内全部 .py（跳过 __pycache__），返回绝对路径列表。"""
     out = []
@@ -1260,13 +1239,11 @@ def all_package_py_files():
                 out.append(os.path.join(root, f))
     return sorted(out)
 
-
 def count_data_rows(path):
     """数 CSV 数据行（去掉表头），返回行数。"""
     with open(path, encoding="utf-8-sig") as f:
         lines = [ln for ln in f.read().splitlines() if ln.strip()]
     return len(lines) - 1
-
 
 class TestPackaging(unittest.TestCase):
     """打包体检：包自己带着全部依赖，不靠项目根目录施舍"""
@@ -1359,7 +1336,6 @@ class TestPackaging(unittest.TestCase):
         self.assertIn("task", r.stdout)
         self.assertIn("查库存(番茄)=番茄 还剩 十份", r.stdout)
 
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 ```
@@ -1405,7 +1381,6 @@ ROOT = os.path.dirname(PKG_DIR)
 PYPROJECT = os.path.join(ROOT, "pyproject.toml")
 SOURCE_TREE = os.path.isfile(PYPROJECT)          # 有 pyproject.toml 就是源码树模式
 DIST_NAME = "shop-assistant"
-
 
 def project_meta():
     """
@@ -1454,7 +1429,6 @@ def project_meta():
         "build_backend": "setuptools.build_meta" if "Generator: setuptools" in wheel_text else wheel_text.strip(),
         "build_requires": ["setuptools (WHEEL Generator)"] if "Generator: setuptools" in wheel_text else [],
     }
-
 
 class TestDelivery(unittest.TestCase):
     """交付一致性：文件之间不能互相打架（源码树与安装态跑同一套断言）"""
@@ -1511,7 +1485,6 @@ class TestDelivery(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(r.stdout.strip(), "assistant34 2.2.0")
 
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 ```
@@ -1541,7 +1514,6 @@ import assistant34
 from assistant34 import data as D
 from assistant34.assistant import evaluate, handle
 from assistant34.legacy import day32_assistant as OLD
-
 
 class TestRegression(unittest.TestCase):
     """新旧对照 + 第 32 课验收数字不变"""
@@ -1606,7 +1578,6 @@ class TestRegression(unittest.TestCase):
         cnt = D.route_counts()
         self.assertEqual((cnt["task"], cnt["feedback"], cnt["clarify"], cnt["chat"]), (8, 8, 1, 2))
 
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 ```
@@ -1649,10 +1620,11 @@ python -m unittest assistant34.tests.test_packaging -v
 # Ran 6 tests ... OK
 ```
 
-
 ---
 
 ## 十二、第 8 步：源码树里跑全量 75 个测试（约 5 分钟）
+
+![第36课｜把项目打成可独立分发的包：工程化收官（4/6）](/images/lessons/py-tech-stack/36-04.jpg)
 
 **这一步解决什么问题**：搬家、改导入、改配置、改测试之后，先在源码树里确认「原来 69 个测试一个没少，新加 6 个也全绿」。源码树模式是主环境（可编辑安装 + 当前目录 `code/`），跑得最快，适合改代码时反复跑。
 
@@ -1748,7 +1720,6 @@ SP = os.path.join(VENV, "Lib", "site-packages")
 OLD_WHL = os.path.join(HERE, "dist", "shop_assistant-2.1.0-py3-none-any.whl")
 OUT_JSON = os.path.join(HERE, "交付数据36.json")
 
-
 def run(cmd, cwd=None, timeout=300):
     """统一跑子进程：强制 UTF-8，返回 (returncode, stdout, stderr)。"""
     env = dict(os.environ)
@@ -1757,18 +1728,15 @@ def run(cmd, cwd=None, timeout=300):
                        encoding="utf-8", errors="replace", timeout=timeout, env=env)
     return r.returncode, r.stdout.strip(), r.stderr.strip()
 
-
 def last_line(text):
     lines = [ln for ln in text.strip().splitlines() if ln.strip()]
     return lines[-1] if lines else ""
-
 
 def find_line(text, keyword):
     for ln in text.splitlines():
         if keyword in ln:
             return ln.strip()
     return ""
-
 
 def main():
     data = {"venv": ".venv36"}
@@ -1876,7 +1844,6 @@ def main():
     print("已写入：%s" % OUT_JSON)
     return 0
 
-
 if __name__ == "__main__":
     sys.exit(main())
 ```
@@ -1968,7 +1935,6 @@ DIST = os.path.join(HERE, "dist")
 NEW_WHL = os.path.join(DIST, "shop_assistant-2.2.0-py3-none-any.whl")
 OLD_WHL = os.path.join(DIST, "shop_assistant-2.1.0-py3-none-any.whl")
 
-
 def classify(name):
     """把一个条目分到 6 类之一，方便统计。"""
     if ".dist-info/" in name:
@@ -1982,7 +1948,6 @@ def classify(name):
     if name.endswith(".py"):
         return "包源码 .py"
     return "其他"
-
 
 def inspect(path):
     """返回统计字典，并打印解剖结果。"""
@@ -2067,7 +2032,6 @@ def inspect(path):
             "wheel_meta": z.read(next(n for n in names if n.endswith(".dist-info/WHEEL"))).decode("utf-8"),
         }
 
-
 def main():
     compare = "--compare" in sys.argv
     print("=" * 78)
@@ -2100,7 +2064,6 @@ def main():
         print("   多出来的字节主要花在：27 个老模块 + 17 个 assets 文件 + 1 个新测试文件")
         print("   （测试文件数 %d → %d：新增 test_packaging.py）" % (old["tests"], new["tests"]))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
@@ -2205,7 +2168,6 @@ Tag: py3-none-any
 
 > 记住：**wheel = zip + 约定目录（包文件 + `*.dist-info/`）。** 拿到任何 `.whl`，改后缀为 `.zip` 就能解压看内容；`RECORD` 是它的装箱单，`METADATA` 是身份证（`pip show` 读它），`entry_points.txt` 决定装完多出哪些命令。
 
-
 ---
 
 ## 十五、第 11 步：前后对照、手算与 10 个坑（约 25 分钟）
@@ -2243,7 +2205,6 @@ OLD_WHL = os.path.join(DIST, "shop_assistant-2.1.0-py3-none-any.whl")
 NEW_WHL = os.path.join(DIST, "shop_assistant-2.2.0-py3-none-any.whl")
 DATA_JSON = os.path.join(HERE, "交付数据36.json")
 
-
 def count_py(pkg_dir, sub=None):
     root = os.path.join(pkg_dir, sub) if sub else pkg_dir
     n = 0
@@ -2252,12 +2213,10 @@ def count_py(pkg_dir, sub=None):
         n += sum(1 for f in files if f.endswith(".py"))
     return n
 
-
 def count_files(folder):
     if not os.path.isdir(folder):
         return 0
     return sum(len(fs) for _r, _d, fs in os.walk(folder))
-
 
 def sys_path_lines(pkg_dir):
     """数 __init__.py 里真正操作 sys.path 的代码行数（`sys.path.append(...)` 或 `in sys.path` 判断）。"""
@@ -2271,7 +2230,6 @@ def sys_path_lines(pkg_dir):
             n += 1
     return n
 
-
 def wheel_info(path):
     with zipfile.ZipFile(path) as z:
         infos = z.infolist()
@@ -2281,7 +2239,6 @@ def wheel_info(path):
             "assets": sum(1 for i in infos if "/assets/" in i.filename),
             "legacy": sum(1 for i in infos if "/legacy/" in i.filename and i.filename.endswith(".py")),
         }
-
 
 def main():
     data = json.load(open(DATA_JSON, encoding="utf-8"))
@@ -2318,7 +2275,6 @@ def main():
     print("      代价是 wheel 从 %d 字节胖到 %d 字节（3.18 倍），其中 58.6%% 是老模块源码。" % (
         w_old["wheel"], w_new["wheel"]))
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
@@ -2387,7 +2343,6 @@ WHL_NEW = os.path.join(DIST, "shop_assistant-2.2.0-py3-none-any.whl")
 WHL_OLD = os.path.join(DIST, "shop_assistant-2.1.0-py3-none-any.whl")
 DATA_JSON = os.path.join(HERE, "交付数据36.json")
 
-
 def wheel_stats(path):
     """读 wheel（zip）的条目统计：条目数、原始字节、压缩流字节、整包字节。"""
     with zipfile.ZipFile(path) as z:
@@ -2399,7 +2354,6 @@ def wheel_stats(path):
             "wheel": os.path.getsize(path),
             "cats": {},          # 分类：名字 -> (个数, 原始字节)
         }
-
 
 def main():
     new = wheel_stats(WHL_NEW)
@@ -2507,7 +2461,6 @@ def main():
     print("   如果少打包 1 个 assets 文件，这里会少 1 条 → 测试 test_04 直接亮红灯")
     return 0
 
-
 if __name__ == "__main__":
     raise SystemExit(main())
 ```
@@ -2610,17 +2563,14 @@ VENV = os.path.join(HERE, ".venv36")
 VPY = os.path.join(VENV, "Scripts", "python.exe")
 DATA_JSON = os.path.join(HERE, "交付数据36.json")
 
-
 def run(cmd, cwd=None, timeout=300, encoding="utf-8"):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                        encoding=encoding, errors="replace", timeout=timeout)
     return r.returncode, (r.stdout or "").strip(), (r.stderr or "").strip()
 
-
 def last_line(text):
     lines = [ln for ln in text.splitlines() if ln.strip()]
     return lines[-1] if lines else ""
-
 
 def make_mini_project(root, with_pkg_data):
     """造一个最小项目：minipkg/assets/a.txt + minipkg/assets/sub/b.txt。
@@ -2637,7 +2587,6 @@ def make_mini_project(root, with_pkg_data):
         pp += ['', '[tool.setuptools.package-data]', '"minipkg" = ["assets/*"]']
     open(os.path.join(root, "pyproject.toml"), "w", encoding="utf-8").write("\n".join(pp) + "\n")
 
-
 def build_and_list(root):
     """用 pip wheel 现场打一个轮子，返回 assets 相关条目列表（证明数据有没有进箱）。"""
     rc, out, err = run([sys.executable, "-m", "pip", "wheel", ".", "--no-deps", "-w", "dist"], cwd=root)
@@ -2646,7 +2595,6 @@ def build_and_list(root):
     whl = os.path.join(root, "dist", os.listdir(os.path.join(root, "dist"))[0])
     with zipfile.ZipFile(whl) as z:
         return sorted(n for n in z.namelist() if "assets" in n)
-
 
 def main():
     data = json.load(open(DATA_JSON, encoding="utf-8")) if os.path.isfile(DATA_JSON) else {}
@@ -2778,7 +2726,6 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
     return 0
 
-
 if __name__ == "__main__":
     sys.exit(main())
 ```
@@ -2862,7 +2809,6 @@ if __name__ == "__main__":
 
 坑 9 是写 `test_packaging.py` 时真撞上的：`test_06` 用 `subprocess.run([sys.executable, "-I", "-c", ...], capture_output=True, text=True, encoding="utf-8")`，父进程读取线程按 UTF-8 解码 GBK 字节直接抛 `UnicodeDecodeError`，`r.stdout` 变成 `None`，`assertIn` 报 `TypeError: argument of type 'NoneType' is not iterable`。`-I` 会连 `PYTHONIOENCODING` 一起忽略，所以只能在子进程代码里 `sys.stdout.reconfigure(encoding='utf-8')`。Windows 上写中文子进程测试，这条要记牢。
 
-
 ---
 
 ## 十六、自检与作业复核：把说法变成断言
@@ -2914,10 +2860,8 @@ DATA_JSON = os.path.join(HERE, "交付数据36.json")
 passed = []
 failed = []
 
-
 def check(cond, msg):
     (passed if cond else failed).append(msg)
-
 
 def all_py(folder):
     out = []
@@ -2925,7 +2869,6 @@ def all_py(folder):
         dirs[:] = [d for d in dirs if d != "__pycache__"]
         out += [os.path.join(r, f) for f in files if f.endswith(".py")]
     return sorted(out)
-
 
 def main():
     sys.path.insert(0, HERE)
@@ -3116,7 +3059,6 @@ def main():
         return 1
     return 0
 
-
 if __name__ == "__main__":
     sys.exit(main())
 ```
@@ -3154,10 +3096,8 @@ DATA = os.path.join(HERE, "交付数据36.json")
 
 passed, failed = [], []
 
-
 def check(cond, msg):
     (passed if cond else failed).append(msg)
-
 
 def main():
     # 作业 1：源码树 75 测试 + 扫描器
@@ -3218,7 +3158,6 @@ def main():
         print("  ✗ " + m)
     return 1 if failed else 0
 
-
 if __name__ == "__main__":
     sys.exit(main())
 ```
@@ -3245,6 +3184,8 @@ if __name__ == "__main__":
 ---
 
 ## 十七、完整代码拆解：本课新增与改动了哪些文件
+
+![第36课｜把项目打成可独立分发的包：工程化收官（5/6）](/images/lessons/py-tech-stack/36-05.jpg)
 
 ### 新增文件（10 个脚本 + 1 个模块 + 1 个测试）
 
@@ -3527,7 +3468,6 @@ bash 才是 `export SHOP_PORT=9000`。
 
 把四课串成一句话：**第 33 课让代码「能对外服务」，第 34 课让代码「能被测试守护」，第 35 课让代码「能被安装交付」，第 36 课让代码「离开你家也能活」。** 这就是「<mark class="term-hl">工程化</mark>」四个字的全部内容：不是写更多功能，而是让已有的功能可复现、可验证、可搬运。
 
-
 ---
 
 ## 十九、今日作业（约 60 分钟，6 项，每项都有肉眼可见的验证点）
@@ -3661,6 +3601,8 @@ bash 才是 `export SHOP_PORT=9000`。
 ---
 
 ## 二十四、本课小结与下一站
+
+![第36课｜把项目打成可独立分发的包：工程化收官（6/6）](/images/lessons/py-tech-stack/36-06.jpg)
 
 **这一课你掌握了**：
 

@@ -12,17 +12,6 @@ tags:
 lesson: 28
 ---
 
-> **本课图解**（点击可放大）
-
-![第 28 课 · 冒泡排序（1/6）](/images/lessons/python-algorithm/28-01.jpg)
-![第 28 课 · 冒泡排序（2/6）](/images/lessons/python-algorithm/28-02.jpg)
-![第 28 课 · 冒泡排序（3/6）](/images/lessons/python-algorithm/28-03.jpg)
-![第 28 课 · 冒泡排序（4/6）](/images/lessons/python-algorithm/28-04.jpg)
-![第 28 课 · 冒泡排序（5/6）](/images/lessons/python-algorithm/28-05.jpg)
-![第 28 课 · 冒泡排序（6/6）](/images/lessons/python-algorithm/28-06.jpg)
-
----
-
 > 第三阶段「常见算法与设计思想」[第 3 课](/python-algorithm/03/)。承接[第 26 课](/python-algorithm/26/)[线性查找](/python-algorithm/26/)、[第 27 课](/python-algorithm/27/)[二分查找](/python-algorithm/27/)——二分要求数据「已经有序」，本课学最直观的排序方法，把乱序数据排成有序，给二分提供原料。
 
 ## 一、本课学习目标
@@ -42,6 +31,8 @@ lesson: 28
 
 ## 二、本课知识地图
 
+![第 28 课 · 冒泡排序（1/6）](/images/lessons/python-algorithm/28-01.jpg)
+
 ```
 生活场景：给货架上的奶茶按价格从低到高排
         ↓
@@ -59,6 +50,8 @@ lesson: 28
 ```
 
 ## 三、生活化引入：给奶茶价目牌排队
+
+![第 28 课 · 冒泡排序（2/6）](/images/lessons/python-algorithm/28-02.jpg)
 
 货架上 5 杯奶茶的价格乱着放：`[5, 3, 8, 4, 2]`（单位：十元）。怎么排成从小到大？
 
@@ -144,6 +137,8 @@ items[j], items[j + 1] = items[j + 1], items[j]
 
 ## 五、Python 完整实现
 
+![第 28 课 · 冒泡排序（3/6）](/images/lessons/python-algorithm/28-03.jpg)
+
 完整代码见 `第28课_冒泡排序.py`，共 6 段，此处给出核心函数：
 
 ```python
@@ -224,6 +219,8 @@ def binary_search_by_price(sorted_menu, target):
 - `swapped` 标志：记录本轮是否换过，决定要不要提前收工。
 
 ## 七、复杂度分析
+
+![第 28 课 · 冒泡排序（4/6）](/images/lessons/python-algorithm/28-04.jpg)
 
 | 项 | 值 | 原因 |
 |---|---|---|
@@ -307,6 +304,8 @@ python 第28课_冒泡排序.py
 > 性能数字为一次实测，会随机波动，只看量级差距。
 
 ## 九、实际应用场景
+
+![第 28 课 · 冒泡排序（5/6）](/images/lessons/python-algorithm/28-05.jpg)
 
 1. **教学与小数据排序**：冒泡是最容易看懂的排序，适合理解「交换」这件事本身。
 2. **近乎有序的数据**：加了提前收工标志后，对「基本排好、偶尔有几个错位」的数据很快。
@@ -408,6 +407,8 @@ def broken(a):
 下一课（第 29 课）学**选择排序**：每一轮从剩下的数里挑一个最小的，放到前面。它和冒泡一样是 O(n²)，但交换次数更少。到时把冒泡、选择放在一起对比，看谁「换得少」、谁「更稳」。
 
 ## 附：本课图解视觉论点
+
+![第 28 课 · 冒泡排序（6/6）](/images/lessons/python-algorithm/28-06.jpg)
 
 图解文件：`第28课_冒泡排序_图解.excalidraw`（源文件）与同名 `.png`（预览）。
 

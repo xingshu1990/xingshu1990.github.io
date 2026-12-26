@@ -12,16 +12,6 @@ tags:
 lesson: 23
 ---
 
-> **本课图解**（点击可放大）
-
-![第23课 二叉搜索树（BST）（1/5）](/images/lessons/python-algorithm/23-01.jpg)
-![第23课 二叉搜索树（BST）（2/5）](/images/lessons/python-algorithm/23-02.jpg)
-![第23课 二叉搜索树（BST）（3/5）](/images/lessons/python-algorithm/23-03.jpg)
-![第23课 二叉搜索树（BST）（4/5）](/images/lessons/python-algorithm/23-04.jpg)
-![第23课 二叉搜索树（BST）（5/5）](/images/lessons/python-algorithm/23-05.jpg)
-
----
-
 > 第二阶段 · 数据结构与算法基础
 > 日期：2026-12-17 ｜ 上一课：[第22课](/python-algorithm/22/) [树与二叉树](/python-algorithm/22/) ｜ 下一课：[第24课](/python-algorithm/24/) [堆与优先队列](/python-algorithm/24/)
 > 学员背景：零编程基础、数学与英语较弱，术语首次出现均配生活化解释。
@@ -37,6 +27,8 @@ lesson: 23
 
 ## 本课知识地图
 
+![第23课 二叉搜索树（BST）（1/5）](/images/lessons/python-algorithm/23-01.jpg)
+
 | 说的什么 | 生活对照 | 程序里的名字 |
 |---|---|---|
 | 二叉树加一条大小规矩 | 排队按身高：矮的站左、高的站右 | 二叉搜索树 BST |
@@ -50,6 +42,8 @@ lesson: 23
 ---
 
 ## 一、生活化引入：猜数字为什么那么快
+
+![第23课 二叉搜索树（BST）（2/5）](/images/lessons/python-algorithm/23-02.jpg)
 
 心里想一个 1~16 的数字，让你猜。最笨的办法是从 1 开始一个一个猜，运气差要猜 16 次。聪明的办法是「先猜中间 8」：大了就知道在 9~16，小了就知道在 1~7——**一次就丢掉一半**。再在剩下的一半里猜中间，又丢掉一半。16 个数最多 4~5 次就能猜中。
 
@@ -85,6 +79,8 @@ menu = [(12, "珍珠奶茶"), (8, "柠檬水"), (16, "抹茶拿铁"),
 核对规矩：根 12 的左边是 8、10（都比 12 小），右边是 16、14、13（都比 12 大）；节点 16 的左孩子 14 也比 16 小。层层都守规矩，这就是一棵合法 BST。
 
 ## 三、节点类 + 插入 insert
+
+![第23课 二叉搜索树（BST）（3/5）](/images/lessons/python-algorithm/23-03.jpg)
 
 节点类复用第22课 `TreeNode` 的思路，只是把装的数据拆成「价格 + 饮品名」两份：
 
@@ -177,6 +173,8 @@ def inorder(node, out):
 
 ## 六、复杂度：均衡 O(log n)，退化 O(n)
 
+![第23课 二叉搜索树（BST）（4/5）](/images/lessons/python-algorithm/23-04.jpg)
+
 查找最坏要比几次？答案就是**树的高度**（从第1层走到最深层）。
 
 - 上面那棵价目表树高 **4 层**，所以查任何价格最多比 4 次。
@@ -244,6 +242,8 @@ def price_range(node, low, high, out):
 注意 `out` 列表从函数外面传进来、在函数里往里加（第22课 `collect_leaves` 的用法）：多个递归分支共用同一个结果列表，比每次返回新列表更省事。
 
 ## 八、常见错误与解决方法
+
+![第23课 二叉搜索树（BST）（5/5）](/images/lessons/python-algorithm/23-05.jpg)
 
 以下三个错误都在本机**实测触发**（退出码 1），报错原文逐字抄录：
 

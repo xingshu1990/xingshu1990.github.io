@@ -12,17 +12,6 @@ tags:
 lesson: 30
 ---
 
-> **本课图解**（点击可放大）
-
-![第30课 · 插入排序（1/6）](/images/lessons/python-algorithm/30-01.jpg)
-![第30课 · 插入排序（2/6）](/images/lessons/python-algorithm/30-02.jpg)
-![第30课 · 插入排序（3/6）](/images/lessons/python-algorithm/30-03.jpg)
-![第30课 · 插入排序（4/6）](/images/lessons/python-algorithm/30-04.jpg)
-![第30课 · 插入排序（5/6）](/images/lessons/python-algorithm/30-05.jpg)
-![第30课 · 插入排序（6/6）](/images/lessons/python-algorithm/30-06.jpg)
-
----
-
 > 学习路线：Python 编程基础（已完成）→ 数据结构与算法基础（已完成）→ **常见算法与设计思想（第三阶段，进行中）**
 > 学员背景：高中学历 / 零编程基础 / 非计算机行业 / 数学与英语较弱（讲解生活化、术语翻译）。
 > 承接[第 28 课](/python-algorithm/28/)[冒泡排序](/python-algorithm/28/)、[第 29 课](/python-algorithm/29/)[选择排序](/python-algorithm/29/)：三种都是 O(n²)，但插入排序「看数据下菜碟」——数据越接近有序越快，且是稳定排序。本课把三种 O(n²) 排序做个总结对比。
@@ -49,6 +38,8 @@ lesson: 30
 
 ## 二、本课知识地图
 
+![第30课 · 插入排序（1/6）](/images/lessons/python-algorithm/30-01.jpg)
+
 ```
 生活场景：理一手扑克牌，边摸边插
         │
@@ -66,6 +57,8 @@ lesson: 30
 ---
 
 ## 三、生活化引入：理一手扑克牌
+
+![第30课 · 插入排序（2/6）](/images/lessons/python-algorithm/30-02.jpg)
 
 摸牌时你是一张张拿的。每摸到一张新牌，就把它插到手里已经理好的牌堆里合适的位置：比它大的牌往右挪一格腾地方，新牌插进去。手里这摞牌**始终是有序的**。
 
@@ -98,6 +91,8 @@ lesson: 30
 ---
 
 ## 五、Python 完整实现
+
+![第30课 · 插入排序（3/6）](/images/lessons/python-algorithm/30-03.jpg)
 
 ```python
 def insertion_sort(items):
@@ -152,6 +147,8 @@ def insertion_sort(items):
 ---
 
 ## 七、运行结果
+
+![第30课 · 插入排序（4/6）](/images/lessons/python-algorithm/30-04.jpg)
 
 完整代码：`第30课_插入排序.py`
 
@@ -222,6 +219,8 @@ python 第30课_插入排序.py
 
 ## 九、稳定性：为什么插入排序是稳定的
 
+![第30课 · 插入排序（5/6）](/images/lessons/python-algorithm/30-05.jpg)
+
 **稳定排序**是什么：如果两条数据在关键值上相同（比如两杯都是 10 元），排完之后它们的**先后顺序保持不变**，就叫稳定。
 
 实测（按价格排，只比价格）：
@@ -253,6 +252,8 @@ A 原本在 B 前面，排完 A 仍在 B 前面——顺序没乱。所以**插�
 ---
 
 ## 十一、常见错误与解决方法
+
+![第30课 · 插入排序（6/6）](/images/lessons/python-algorithm/30-06.jpg)
 
 三个错误都实际跑过，报错原文逐字核对：
 

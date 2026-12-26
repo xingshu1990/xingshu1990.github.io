@@ -21,11 +21,6 @@ lesson: 34
 > **本课图解**（点击可放大）
 
 ![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（1/6）](/images/lessons/py-tech-stack/34-unittest-01.jpg)
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（2/6）](/images/lessons/py-tech-stack/34-unittest-02.jpg)
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（3/6）](/images/lessons/py-tech-stack/34-unittest-03.jpg)
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（4/6）](/images/lessons/py-tech-stack/34-unittest-04.jpg)
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（5/6）](/images/lessons/py-tech-stack/34-unittest-05.jpg)
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（6/6）](/images/lessons/py-tech-stack/34-unittest-06.jpg)
 
 ---
 
@@ -34,6 +29,8 @@ lesson: 34
 ---
 
 ## 一、生活化引入：摆摊的扳手 vs 分格工具箱
+
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（2/6）](/images/lessons/py-tech-stack/34-unittest-02.jpg)
 
 想象两个修车师傅：
 
@@ -112,7 +109,6 @@ print("=" * 72)
 print("① 类属性 vs 实例属性：一个共用，一个各管各")
 print("=" * 72)
 
-
 class ChatServiceLite:
     """迷你版服务：只数单子、查长度"""
 
@@ -130,7 +126,6 @@ class ChatServiceLite:
 
     def __repr__(self):                   # 打印对象时显示什么（不给就显示内存地址）
         return "<ChatServiceLite max_text=%d requests=%d>" % (self.max_text, self.requests)
-
 
 a = ChatServiceLite()                     # 图纸 A：上限 200
 b = ChatServiceLite(max_text=5)           # 图纸 B：上限 5
@@ -151,13 +146,11 @@ print("=" * 72)
 print("② 可变类属性陷阱：列表写在 class 里，会被所有实例共享")
 print("=" * 72)
 
-
 class BadBox:
     items = []                            # 危险！列表是类属性，所有实例共用同一个
 
     def add(self, x):
         self.items.append(x)
-
 
 class GoodBox:
     def __init__(self):
@@ -165,7 +158,6 @@ class GoodBox:
 
     def add(self, x):
         self.items.append(x)
-
 
 b1, b2 = BadBox(), BadBox()
 b1.add("苹果")
@@ -179,7 +171,6 @@ print("=" * 72)
 print("③ 继承：子类自动拥有父类的东西，还可以加自己的")
 print("=" * 72)
 
-
 class ServiceError(Exception):
     """继承 Exception：于是它也是一个「异常」，可以被 raise 和 except"""
 
@@ -188,7 +179,6 @@ class ServiceError(Exception):
         self.code = code
         self.message = message
         self.http_status = http_status
-
 
 e = ServiceError("TOO_LONG", "消息太长", 413)
 print("e.code =", e.code, "｜ e.message =", e.message, "｜ e.http_status =", e.http_status)
@@ -205,7 +195,6 @@ print("=" * 72)
 print("④ @classmethod vs @staticmethod")
 print("=" * 72)
 
-
 class Temperature:
     scale = "C"
 
@@ -219,7 +208,6 @@ class Temperature:
     @staticmethod
     def c_to_f(c):                        # 没有 self / cls，纯工具函数
         return c * 9 / 5 + 32
-
 
 t = Temperature.from_fahrenheit(212)      # 用类直接调 classmethod，不用先造对象
 print("212°F →", round(t.deg, 4), "°C")
@@ -356,7 +344,6 @@ print("=" * 72)
 print("① 类属性 vs 实例属性：一个共用，一个各管各")
 print("=" * 72)
 
-
 class ChatServiceLite:
     """迷你版服务：只数单子、查长度"""
 
@@ -374,7 +361,6 @@ class ChatServiceLite:
 
     def __repr__(self):                   # 打印对象时显示什么（不给就显示内存地址）
         return "<ChatServiceLite max_text=%d requests=%d>" % (self.max_text, self.requests)
-
 
 a = ChatServiceLite()                     # 图纸 A：上限 200
 b = ChatServiceLite(max_text=5)           # 图纸 B：上限 5
@@ -395,13 +381,11 @@ print("=" * 72)
 print("② 可变类属性陷阱：列表写在 class 里，会被所有实例共享")
 print("=" * 72)
 
-
 class BadBox:
     items = []                            # 危险！列表是类属性，所有实例共用同一个
 
     def add(self, x):
         self.items.append(x)
-
 
 class GoodBox:
     def __init__(self):
@@ -409,7 +393,6 @@ class GoodBox:
 
     def add(self, x):
         self.items.append(x)
-
 
 b1, b2 = BadBox(), BadBox()
 b1.add("苹果")
@@ -423,7 +406,6 @@ print("=" * 72)
 print("③ 继承：子类自动拥有父类的东西，还可以加自己的")
 print("=" * 72)
 
-
 class ServiceError(Exception):
     """继承 Exception：于是它也是一个「异常」，可以被 raise 和 except"""
 
@@ -432,7 +414,6 @@ class ServiceError(Exception):
         self.code = code
         self.message = message
         self.http_status = http_status
-
 
 e = ServiceError("TOO_LONG", "消息太长", 413)
 print("e.code =", e.code, "｜ e.message =", e.message, "｜ e.http_status =", e.http_status)
@@ -449,7 +430,6 @@ print("=" * 72)
 print("④ @classmethod vs @staticmethod")
 print("=" * 72)
 
-
 class Temperature:
     scale = "C"
 
@@ -463,7 +443,6 @@ class Temperature:
     @staticmethod
     def c_to_f(c):                        # 没有 self / cls，纯工具函数
         return c * 9 / 5 + 32
-
 
 t = Temperature.from_fahrenheit(212)      # 用类直接调 classmethod，不用先造对象
 print("212°F →", round(t.deg, 4), "°C")
@@ -541,6 +520,8 @@ class ConfigError(ValueError):          # 第 34 课：配置值不合法
 ---
 
 ## 三、第 2 站：配置分离——把写死的数字请出代码
+
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（3/6）](/images/lessons/py-tech-stack/34-unittest-03.jpg)
 
 ### 3.1 先看第 33 课的「写死」长什么样
 
@@ -640,10 +621,8 @@ DEFAULTS = {
 INT_KEYS = ("port", "max_text", "max_body")                # 这三个必须转成整数
 LIMITS = {"port": (0, 65535), "max_text": (1, 100000), "max_body": (1, 10000000)}
 
-
 class ConfigError(ValueError):
     """配置值不合法：给程序员看的明确报错（而不是等运行到一半才炸）"""
-
 
 def parse_cli(argv=None):
     """命令行参数 → 只含「用户显式给了」的配置项（没给的键根本不出现）"""
@@ -660,7 +639,6 @@ def parse_cli(argv=None):
     ap.add_argument("--page-path", dest="page_path", help="首页 HTML 文件路径")
     ns = ap.parse_args(argv)
     return {k: v for k, v in vars(ns).items() if v is not None}
-
 
 class Config:
     """一份配置 = 8 个实例属性；类属性 DEFAULTS 是出厂设置，谁都不许改它"""
@@ -1229,6 +1207,8 @@ service.py                   __name__=assistant34.service    __package__=assista
 
 ## 五、第 4 站：用类收拢服务层 `ChatService`
 
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（4/6）](/images/lessons/py-tech-stack/34-unittest-04.jpg)
+
 ### 5.1 第 33 课的 `ChatService` 哪里不够好
 
 第 33 课的 `ChatService` 已经是类了，但它还有三处「写死」：
@@ -1285,7 +1265,6 @@ from .config import Config
 
 logger = logging.getLogger("assistant34.service")
 
-
 class ServiceError(Exception):
     """预料之中的错：带错误码（给程序）+ 中文说明（给人）+ HTTP 状态码"""
 
@@ -1294,7 +1273,6 @@ class ServiceError(Exception):
         self.code = code                   # 给程序看：BAD_TYPE / EMPTY_TEXT / TOO_LONG
         self.message = message             # 给人看：一句中文
         self.http_status = http_status     # 给 HTTP 层看：400 / 413
-
 
 class ChatService:
     """一个服务对象管所有请求：校验 → 调 handle → 记账 → 返回统一形状"""
@@ -1540,7 +1518,6 @@ from .service import ChatService
 
 access = logging.getLogger("assistant34.http")
 
-
 def setup_access_log(path):
     """访问日志：方法、路径、状态码、请求编号、耗时"""
     access.setLevel(logging.INFO)
@@ -1556,7 +1533,6 @@ def setup_access_log(path):
         "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
         "%Y-%m-%d %H:%M:%S"))
     access.addHandler(fh)
-
 
 class ChatHandler(BaseHTTPRequestHandler):
     server_version = "Assistant34/2.0"
@@ -1699,11 +1675,9 @@ class ChatHandler(BaseHTTPRequestHandler):
     def do_PATCH(self):
         self._method_not_allowed()
 
-
 class ChatHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = False      # Windows 端口坑：关掉，被占直接 WinError 10048
-
 
 def make_server(config=None, service=None):
     """造一个服务器对象（还没开始接客）。config.port=0 表示让系统挑空闲端口。"""
@@ -1717,11 +1691,9 @@ def make_server(config=None, service=None):
     httpd.service = svc
     return httpd
 
-
 def _boom(rid, text):
     """--boom 演示用：不管问什么都抛异常，用来看 500 兜底"""
     raise RuntimeError("模拟后端崩溃（--boom 演示用）")
-
 
 def main(argv=None):
     argv = list(os.sys.argv[1:] if argv is None else argv)
@@ -1751,7 +1723,6 @@ def main(argv=None):
     finally:
         httpd.server_close()
         print("已停止")
-
 
 if __name__ == "__main__":
     main()
@@ -1897,7 +1868,6 @@ unittest 是标准库自带的「自动质检流水线」：
 """
 import unittest
 
-
 class TestDemo(unittest.TestCase):
     """演示 5 种结局：通过 / 失败 / 报错 / 跳过 / 子测试"""
 
@@ -1930,7 +1900,6 @@ class TestDemo(unittest.TestCase):
         for text, n in cases:
             with self.subTest(text=text):
                 self.assertEqual(len(text), n)
-
 
 if __name__ == "__main__":
     # exit=False：演示脚本，红字照打但脚本本身正常结束（真实测试别加 exit=False）
@@ -2048,7 +2017,6 @@ import unittest
 
 from assistant34.config import Config, ConfigError, DEFAULTS, ENV_PREFIX, parse_cli
 
-
 class TestConfigDefaults(unittest.TestCase):
     """第 1 组：出厂设置长什么样"""
 
@@ -2086,7 +2054,6 @@ class TestConfigDefaults(unittest.TestCase):
         again = Config(**cfg.as_dict())
         self.assertEqual(cfg.as_dict(), again.as_dict())
 
-
 class TestConfigValidation(unittest.TestCase):
     """第 2 组：不合法的配置要当场报错，不能等运行到一半才炸"""
 
@@ -2121,7 +2088,6 @@ class TestConfigValidation(unittest.TestCase):
         """上限至少是 1：max_text=0 会把所有消息都判太长"""
         with self.assertRaises(ConfigError):
             Config(max_text=0)
-
 
 class TestConfigSources(unittest.TestCase):
     """第 3 组：三层来源的优先级 —— 命令行 > 环境变量 > 默认值"""
@@ -2171,7 +2137,6 @@ class TestConfigSources(unittest.TestCase):
         cfg = Config.from_env(env={"SHOP_PORT": ""})
         self.assertEqual(cfg.port, 8765)
 
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 ```
@@ -2209,16 +2174,13 @@ from assistant34.service import ChatService, ServiceError
 OK_KEYS = {"ok", "rid", "code", "route", "intent", "reply", "elapsed_ms"}
 FAIL_KEYS = {"ok", "rid", "code", "error", "http_status", "elapsed_ms"}
 
-
 def boom_handler(rid, text):
     """假 handler：一被调用就抛异常，用来测 500 兜底"""
     raise RuntimeError("模拟后端崩溃")
 
-
 def echo_handler(rid, text):
     """假 handler：不管说什么都回同一句话，用来测「依赖可替换」"""
     return {"id": rid, "route": "task", "intent": "echo", "reply": "收到：" + text}
-
 
 class TestServiceBase(unittest.TestCase):
     """公共夹具：临时日志 + 独立配置（上限用默认 200）"""
@@ -2239,7 +2201,6 @@ class TestServiceBase(unittest.TestCase):
             lg.removeHandler(h)
             h.close()
         shutil.rmtree(self.tmp, ignore_errors=True)
-
 
 class TestServiceOk(TestServiceBase):
     """第 1 组：正常办成的单子"""
@@ -2272,7 +2233,6 @@ class TestServiceOk(TestServiceBase):
         self.assertTrue(r["ok"])
         self.assertEqual(r["intent"], "echo")
         self.assertEqual(r["reply"], "收到：随便一句话")
-
 
 class TestServiceRejects(TestServiceBase):
     """第 2 组：预料之中的错（ServiceError → 400 / 413）"""
@@ -2321,7 +2281,6 @@ class TestServiceRejects(TestServiceBase):
         self.assertEqual(r_long["code"], "TOO_LONG")
         self.assertEqual(r_long["error"], "消息太长（7 字），上限 5 字")
         self.assertTrue(r_ok["ok"])
-
 
 class TestServiceInternal(TestServiceBase):
     """第 3 组：没预料到的错（Exception → 500 INTERNAL）与记账"""
@@ -2380,7 +2339,6 @@ class TestServiceInternal(TestServiceBase):
         self.svc.ask("番茄还有货吗？")
         self.assertEqual(repr(self.svc), "<ChatService service=assistant34-test max_text=200 requests=1>")
 
-
 class TestServiceError(unittest.TestCase):
     """第 4 组：自定义异常 ServiceError 本身"""
 
@@ -2390,7 +2348,6 @@ class TestServiceError(unittest.TestCase):
         self.assertEqual((e.code, e.message, e.http_status), ("TOO_LONG", "消息太长", 413))
         self.assertEqual(str(e), "消息太长")
         self.assertIsInstance(e, Exception)
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
@@ -2435,7 +2392,6 @@ from assistant34.config import Config
 from assistant34.server import make_server
 from assistant34.service import ChatService
 
-
 def http(method, port, path, payload=None, raw=None, timeout=10):
     """发一个请求 → (状态码, 小写响应头字典, 响应体文字)；4xx/5xx 也当普通响应返回"""
     url = "http://127.0.0.1:%d%s" % (port, path)
@@ -2456,14 +2412,12 @@ def http(method, port, path, payload=None, raw=None, timeout=10):
         h = {k.lower(): v for k, v in e.headers.items()}
         return e.code, h, e.read().decode("utf-8")
 
-
 def start_server(cfg, service=None):
     """起一个后台服务器 → (httpd, 端口)"""
     httpd = make_server(cfg, service=service)
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, port
-
 
 class TestHttp(unittest.TestCase):
     """主服务器：端口 0，上限用默认（max_text=200 / max_body=4096）"""
@@ -2639,7 +2593,6 @@ class TestHttp(unittest.TestCase):
         self.assertEqual(codes, [200] * 15)
         self.assertEqual(self.svc.requests - before, 15)
 
-
 class TestHttpBoom(unittest.TestCase):
     """500 兜底 + 配置改上限：各起一个临时小服务器，用完就关"""
 
@@ -2732,7 +2685,6 @@ class TestHttpBoom(unittest.TestCase):
                       "PUT /api/chat -> 405"):
             self.assertIn(piece, text)
 
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 ```
@@ -2767,7 +2719,6 @@ import assistant34
 import day32_assistant as OLD
 from assistant34 import data as D
 from assistant34.assistant import evaluate, handle
-
 
 class TestRegression(unittest.TestCase):
     """新旧对照 + 第 32 课验收数字不变"""
@@ -2831,7 +2782,6 @@ class TestRegression(unittest.TestCase):
         self.assertEqual(len(D.CLUSTER_NAMES), 6)
         cnt = D.route_counts()
         self.assertEqual((cnt["task"], cnt["feedback"], cnt["clarify"], cnt["chat"]), (8, 8, 1, 2))
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
@@ -3004,6 +2954,8 @@ OK
 
 ## 八、报错排查：包化、类、unittest 的 10 个真实坑
 
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（5/6）](/images/lessons/py-tech-stack/34-unittest-05.jpg)
+
 下面每个坑都真跑了一遍（`day34_errors.py`，子进程或 try/except 捕获真实异常）。先看完整代码：
 
 ```python
@@ -3023,7 +2975,6 @@ import unittest
 CODE_DIR = os.path.dirname(os.path.abspath(__file__))
 HERE_NAME = os.path.basename(os.path.abspath(__file__))
 
-
 def show(title, fn):
     print("=" * 72)
     print(title)
@@ -3033,7 +2984,6 @@ def show(title, fn):
     except Exception as e:
         print("→ %s: %s" % (type(e).__name__, e))
     print()
-
 
 # ---------------------------------------------------------------- 坑 1
 print("坑 1｜顶层脚本里写相对导入 → ImportError: attempted relative import with no known parent package")
@@ -3047,7 +2997,6 @@ print("命令：python bad_rel.py（直接当脚本跑，它不属于任何包�
 print("退出码：", p.returncode)
 print("stderr 最后一行：", p.stderr.strip().split("\n")[-1])
 print()
-
 
 # ---------------------------------------------------------------- 坑 2
 print("坑 2｜包内模块直接当脚本跑 → 同样是相对导入报错；正确姿势是 python -m")
@@ -3064,7 +3013,6 @@ print("对照：python -m assistant34.config → 退出码", p2.returncode,
       "｜第一行：", p2.stdout.strip().split("\n")[0])
 print()
 
-
 # ---------------------------------------------------------------- 坑 3
 print("坑 3｜在错误的目录下 import 包 → ModuleNotFoundError: No module named 'assistant34'")
 parent = os.path.dirname(CODE_DIR)
@@ -3076,15 +3024,12 @@ print("stderr 最后一行：", p.stderr.strip().split("\n")[-1])
 print("原因：Python 只在 sys.path[0]（当前目录）和安装目录里找包，assistant34 在 code/ 里，不在当前目录")
 print()
 
-
 # ---------------------------------------------------------------- 坑 4
 print("坑 4｜方法定义忘了写 self → TypeError（调用时自动把对象塞进第一个参数）")
-
 
 class NoSelf:
     def ask(text):            # 忘了写 self！
         return "OK"
-
 
 try:
     NoSelf().ask("番茄还有货吗？")
@@ -3092,7 +3037,6 @@ except Exception as e:
     print("→ %s: %s" % (type(e).__name__, e))
 print("读法：ask 只收 1 个参数（text），但 a.ask('...') 会自动把 a 当第 1 个参数 → 实际给了 2 个")
 print()
-
 
 # ---------------------------------------------------------------- 坑 5
 print("坑 5｜属性名拼错 → AttributeError（__init__ 里叫 max_text，用的时候写成 max_txt）")
@@ -3113,14 +3057,11 @@ for h in list(logging.getLogger("assistant34.service").handlers):
     h.close()
 print()
 
-
 # ---------------------------------------------------------------- 坑 6
 print("坑 6｜列表写成类属性 → 两个对象共用同一份，数据串了（还不报错，最危险）")
 
-
 class Bad:
     items = []
-
 
 x, y = Bad(), Bad()
 x.items.append("苹果")
@@ -3128,22 +3069,18 @@ print("x.items =", x.items, "｜ y.items =", y.items, "｜ Bad.items =", Bad.ite
 print("修法：在 __init__ 里写 self.items = []，每个对象自己一份")
 print()
 
-
 # ---------------------------------------------------------------- 坑 7
 print("坑 7｜unittest 断言失败的真实长相：AssertionError: 400 != 404")
-
 
 class T(unittest.TestCase):
     def runTest(self):
         self.assertEqual(400, 404)
-
 
 try:
     T().runTest()
 except AssertionError as e:
     print("→ AssertionError:", str(e).replace("\n", " | "))
 print()
-
 
 # ---------------------------------------------------------------- 坑 8
 print("坑 8｜配置项拼错 / 环境变量不是整数 → ConfigError（继承 ValueError，带中文原因）")
@@ -3157,7 +3094,6 @@ for call in (lambda: Config(prot=9000),
     except ConfigError as e:
         print("→ ConfigError:", e)
 print()
-
 
 # ---------------------------------------------------------------- 坑 9
 print("坑 9｜测试文件名不以 test_ 开头 → discover 直接「Ran 0 tests」（不是通过，是根本没找到）")
@@ -3173,7 +3109,6 @@ print("命令：python -m unittest discover -s mytest（里面文件叫 check_de
 print("输出摘要：", " / ".join(l for l in p.stderr.strip().split("\n")[-3:] if l))
 print("规则：unittest 默认只认 test*.py 文件名 + test 开头的方法名")
 print()
-
 
 # ---------------------------------------------------------------- 坑 10
 print("坑 10｜忘了加 unittest.main() 或忘了 discover → 点一下只显示 Ran 0 tests")
@@ -3824,6 +3759,8 @@ NoSelf().ask("番茄还有货吗？")
 ---
 
 ## 十三、英语术语总表（本课）
+
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（6/6）](/images/lessons/py-tech-stack/34-unittest-06.jpg)
 
 | 英文 | 读音提示 | 含义 | 一句话记 |
 |---|---|---|---|

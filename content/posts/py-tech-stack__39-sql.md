@@ -20,11 +20,6 @@ lesson: 39
 > **本课图解**（点击可放大）
 
 ![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（1/6）](/images/lessons/py-tech-stack/39-sql-01.jpg)
-![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（2/6）](/images/lessons/py-tech-stack/39-sql-02.jpg)
-![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（3/6）](/images/lessons/py-tech-stack/39-sql-03.jpg)
-![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（4/6）](/images/lessons/py-tech-stack/39-sql-04.jpg)
-![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（5/6）](/images/lessons/py-tech-stack/39-sql-05.jpg)
-![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（6/6）](/images/lessons/py-tech-stack/39-sql-06.jpg)
 
 ---
 
@@ -207,14 +202,12 @@ REPLIES = [
     ("020", "团长", "收到好评，已记入团长积分。"),
 ]
 
-
 def load_messages():
     rows = []
     with open(CSV_PATH, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             rows.append((r["编号"], r["留言"], r["标签"]))
     return rows
-
 
 def load_assistant_records():
     data = json.load(open(ASSIST_JSON, encoding="utf-8"))
@@ -231,7 +224,6 @@ def load_assistant_records():
             round(avg_ms, 3),
         ))
     return out, data["metrics"]["elapsed_ms"]
-
 
 def main():
     if os.path.exists(DB):
@@ -328,7 +320,6 @@ def main():
     print()
     print("integrity_check =", cur.execute("PRAGMA integrity_check").fetchone()[0])
     conn.close()
-
 
 if __name__ == "__main__":
     main()
@@ -427,11 +418,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(HERE, "标注留言.csv")
 ASSIST_JSON = os.path.join(HERE, "助手记录.json")
 
-
 def load_rows():
     with open(CSV_PATH, encoding="utf-8-sig", newline="") as f:
         return [(r["编号"], r["留言"], r["标签"]) for r in csv.DictReader(f)]
-
 
 def main():
     rows = load_rows()
@@ -502,7 +491,6 @@ def main():
     print("   2) 不能按条件查：想找「反馈且差评」得把 19 条全读进来再写 for + if")
     print("   3) 不能分组统计：按路由、按情感、按工具次数都要自己数")
     print("   4) 没有约束：字段拼错、路由写成 'tsak' 也照样存进去")
-
 
 if __name__ == "__main__":
     main()
@@ -582,6 +570,8 @@ D. 第 32 课小助手记录：JSON 能回答什么、不能回答什么
 
 ## 第 3 站：多列分组——两个维度一起看，一张表变「格子账」（约 14 分钟）
 
+![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（2/6）](/images/lessons/py-tech-stack/39-sql-02.jpg)
+
 ### 这一步解决什么问题
 
 第 38 课的 `GROUP BY 标签` 只把 40 条分成两堆（20 / 20），`GROUP BY 长度档` 只分成两堆（9 / 31）——这两句各看各的，拼不出「差评里长留言有几条、平均多少字」。想知道「差评里长留言是不是更爱提退款」，必须把 **标签 和 长度档 两个维度一起写进 GROUP BY**，40 条被切成 4 个格子：好评-短 18 / 好评-长 2 / 差评-短 13 / 差评-长 7。
@@ -629,7 +619,6 @@ DB = os.path.join(HERE, "留言库39.db")
 
 BUCKET = "CASE WHEN LENGTH(留言) >= 20 THEN '长(>=20字)' ELSE '短(<20字)' END"
 REFUND = "CASE WHEN 留言 LIKE '%退款%' THEN '提及退款' ELSE '未提及' END"
-
 
 def main():
     conn = sqlite3.connect(DB)
@@ -761,7 +750,6 @@ def main():
 
     conn.close()
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -890,6 +878,8 @@ LIMIT   n
 
 ## 第 4 站：窗口函数——每行都保留，旁边多开一扇小窗（约 14 分钟）
 
+![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（3/6）](/images/lessons/py-tech-stack/39-sql-03.jpg)
+
 ### 这一步解决什么问题
 
 GROUP BY 会把很多行「压扁成一行」：20 条差评只剩 2 行汇总，看不到「哪一条排第几」「前几条累计占了多少」。窗口函数（window function）解决的是另一类问题：**每一行都保留，在它旁边多出一列——排名、累计、本组均值、上一条的值**。像体检时每个人都在队伍里，但每个人手上多了一张小条：「你在本组排第 3」「你前面的人累计体重 130 公斤」。
@@ -929,7 +919,6 @@ import sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "留言库39.db")
-
 
 def main():
     conn = sqlite3.connect(DB)
@@ -1053,7 +1042,6 @@ def main():
     print("  读法：LAG 取同一窗口里上一行的值；第一行没有上一行，结果是 NULL（不是 0）。")
 
     conn.close()
-
 
 if __name__ == "__main__":
     main()
@@ -1223,7 +1211,6 @@ import sqlite3
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "留言库39.db")
 
-
 def main():
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
@@ -1352,7 +1339,6 @@ def main():
         print("  %s：%d 条，均值 %.2f，高于均值 %d 条" % (r["标签"], r["条数"], r["均值"], r["高于均值条数"]))
 
     conn.close()
-
 
 if __name__ == "__main__":
     main()
@@ -1490,6 +1476,8 @@ SELECT t.标签, t.条数, ... FROM 标签统计 t ORDER BY t.标签
 
 ## 第 6 站：视图——把常用查询存成名字（约 12 分钟）
 
+![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（4/6）](/images/lessons/py-tech-stack/39-sql-04.jpg)
+
 ### 这一步解决什么问题
 
 第 5 站的 CTE 用完就消失；如果一句查询（比如「留言概览：带字数和是否提及退款」）每天要用十次，每次重写一遍既啰嗦又容易写错。视图（view）就是**给一句 SELECT 起个名字存进数据库目录**：以后 `SELECT * FROM v_留言概览` 就像查一张表，但视图里**不存数据**，每次被查到时才现场执行那句 SELECT。
@@ -1533,7 +1521,6 @@ import sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "留言库39.db")
-
 
 def main():
     size0 = os.path.getsize(DB)
@@ -1649,7 +1636,6 @@ def main():
     print("  最终库大小：%d 字节（初始 %d 字节）" % (os.path.getsize(DB), size0))
 
     conn.close()
-
 
 if __name__ == "__main__":
     main()
@@ -1807,7 +1793,6 @@ import sqlite3
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "留言库39.db")
 
-
 # ======================= 第 1 层：4 个通用函数 =======================
 def 连接(路径=DB):
     """打开连接并统一设置：行工厂用 Row（可按列名取值）+ 打开外键检查。"""
@@ -1816,30 +1801,25 @@ def 连接(路径=DB):
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
-
 def 查多行(conn, sql, 参数=()):
     """查多行：返回 [dict, ...]；参数一律用 ? 占位，绝不拼字符串。"""
     return [dict(r) for r in conn.execute(sql, 参数).fetchall()]
-
 
 def 查一行(conn, sql, 参数=()):
     """查一行：没查到返回 None。"""
     r = conn.execute(sql, 参数).fetchone()
     return dict(r) if r is not None else None
 
-
 def 查一个值(conn, sql, 参数=()):
     """查一个格子（如 COUNT(*)）。"""
     r = conn.execute(sql, 参数).fetchone()
     return r[0] if r is not None else None
-
 
 def 执行(conn, sql, 参数=()):
     """写操作：用 with conn 包住——正常自动 commit，抛异常自动 rollback。返回 (lastrowid, rowcount)。"""
     with conn:
         cur = conn.execute(sql, 参数)
         return cur.lastrowid, cur.rowcount
-
 
 # ======================= 第 2 层：留言仓库类 =======================
 class 留言仓库:
@@ -1906,7 +1886,6 @@ class 留言仓库:
         return 执行(self.conn, "INSERT INTO 回复 (留言编号, 回复人, 内容) VALUES (?, ?, ?)",
                   (留言编号, 回复人, 内容))
 
-
 def main():
     print("=" * 64)
     print("第 1 层：函数版——4 个函数各管一件事")
@@ -1971,7 +1950,6 @@ def main():
         仓.条数()
     except sqlite3.ProgrammingError as e:
         print("  ProgrammingError: %s" % e)
-
 
 if __name__ == "__main__":
     main()
@@ -2078,6 +2056,8 @@ with 留言仓库() as 仓:  ← 连接上下文：进入返回仓，离开调�
 
 ## 第 8 站（项目接入）：给第 32 课留言小助手接上 SQLite 历史记录（约 18 分钟）
 
+![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（5/6）](/images/lessons/py-tech-stack/39-sql-05.jpg)
+
 ### 这一步解决什么问题
 
 第 32 课的小助手 `day32_assistant.handle(mid, text)` 每次处理一条消息返回一条记录 `rec`，批量跑完 19 条后整包写进 `助手记录.json`。这有两个硬伤：
@@ -2142,7 +2122,6 @@ UPSERT = """
         回复 = excluded.回复, 步骤数 = excluded.步骤数, 工具 = excluded.工具,
         耗时毫秒 = excluded.耗时毫秒, 写入时间 = datetime('now', 'localtime')
 """
-
 
 class 历史仓库:
     """小助手历史账本：一条消息一行（主键=消息编号），每跑一批往运行日志追加一行。"""
@@ -2219,7 +2198,6 @@ class 历史仓库:
         return S.查多行(self.conn, "SELECT 运行号, 批次说明, 条数, 总耗时毫秒, 记录时间 "
                                   "FROM 运行日志 ORDER BY 运行号")
 
-
 def 跑一批(仓库, 批次说明):
     """真调用第 32 课的 handle()，逐条计时并写入历史。"""
     recs, times = [], []
@@ -2231,7 +2209,6 @@ def 跑一批(仓库, 批次说明):
         times.append(ms)
     仓库.记一批(recs, times, 批次说明)
     return recs, times
-
 
 def main():
     data = {}
@@ -2397,7 +2374,6 @@ def main():
     open(REPORT, "w", encoding="utf-8").write("\n".join(md) + "\n")
     print()
     print("已写出：%s / %s" % (os.path.basename(REPORT), os.path.basename(DATA_JSON)))
-
 
 if __name__ == "__main__":
     main()
@@ -2573,11 +2549,9 @@ day39_handcalc.py —— 第 39 课·第 9 站：手算 10 段（用 Fraction �
 """
 from fractions import Fraction
 
-
 def pct(fr):
     """把分数变成保留 1 位小数的百分比字符串。"""
     return "%.1f%%" % (float(fr) * 100)
-
 
 def main():
     print("=" * 64)
@@ -2705,7 +2679,6 @@ def main():
     print("  整库是 JSON 的 %.2f 倍（61440 ÷ 22181）——小样本下 SQLite 反而更占地方。" % (db_size / json_size))
     print("  为什么还选它：页是固定的 4096 字节，数据从 19 条涨到 19000 条，库大约线性涨；")
     print("  而 JSON 每次查询都要整包读进内存、每次写入都要整包重写。小数据比体积，大数据比「查得快、改不乱」。")
-
 
 if __name__ == "__main__":
     main()
@@ -2871,7 +2844,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "留言库39.db")
 DB = os.path.join(HERE, "报错39.db")
 
-
 def show(no, title, fn):
     print("-" * 64)
     print("坑 %02d：%s" % (no, title))
@@ -2880,7 +2852,6 @@ def show(no, title, fn):
         print("  → 没报错，结果：%s" % (r,))
     except Exception as e:
         print("  → %s: %s" % (type(e).__name__, e))
-
 
 def main():
     shutil.copyfile(SRC, DB)
@@ -3030,7 +3001,6 @@ def main():
     print("-" * 64)
     print("18 个坑复现完毕（全部在副本 报错39.db 上做，主库 留言库39.db 未受影响）")
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -3153,6 +3123,8 @@ if __name__ == "__main__":
 
 ## 第 11 站：全课自检 + 今日作业（约 6 分钟）
 
+![第39课｜SQL 进阶与项目接入：多列分组、子查询、视图，把查询封装成类，给留言（6/6）](/images/lessons/py-tech-stack/39-sql-06.jpg)
+
 ### 这一步解决什么问题
 
 代码跑出数字不等于数字对。这一站用 `day39_check.py` 的 84 条断言把全课 7 组结论逐条钉死：库结构（10 条）、多列分组（12 条）、窗口函数（10 条）、子查询（12 条）、视图（8 条）、仓库封装（12 条）、小助手历史接入（12 条）。再配 6 道作业（副本 `作业39.db`）和 32 条作业复核。
@@ -3189,7 +3161,6 @@ DATA = os.path.join(HERE, "数据39.json")
 PASS = 0
 FAIL = []
 
-
 def ok(name, cond, detail=""):
     global PASS
     if cond:
@@ -3197,7 +3168,6 @@ def ok(name, cond, detail=""):
     else:
         FAIL.append("%s %s" % (name, detail))
     return cond
-
 
 def main():
     conn = S.连接(DB)
@@ -3415,7 +3385,6 @@ def main():
     if FAIL:
         sys.exit(1)
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -3461,7 +3430,6 @@ UPSERT = """
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(消息编号) DO UPDATE SET 输入 = excluded.输入, 回复 = excluded.回复
 """
-
 
 def main():
     shutil.copyfile(SRC, DB)
@@ -3560,7 +3528,6 @@ def main():
     print("题6 手算：", R["q6"])
     print("已写出：作业结果39.json")
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -3584,14 +3551,12 @@ DB = os.path.join(HERE, "作业39.db")
 PASS = 0
 FAIL = []
 
-
 def ok(name, cond, detail=""):
     global PASS
     if cond:
         PASS += 1
     else:
         FAIL.append("%s %s" % (name, detail))
-
 
 def main():
     R = json.load(open(OUT, encoding="utf-8"))
@@ -3653,7 +3618,6 @@ def main():
     print("作业复核：%d / %d 项通过" % (PASS, total))
     if FAIL:
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main()

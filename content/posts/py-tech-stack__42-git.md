@@ -21,11 +21,6 @@ lesson: 42
 > **本课图解**（点击可放大）
 
 ![第42课｜Git 入门：给作品线装上「时间机器」（1/6）](/images/lessons/py-tech-stack/42-git-01.jpg)
-![第42课｜Git 入门：给作品线装上「时间机器」（2/6）](/images/lessons/py-tech-stack/42-git-02.jpg)
-![第42课｜Git 入门：给作品线装上「时间机器」（3/6）](/images/lessons/py-tech-stack/42-git-03.jpg)
-![第42课｜Git 入门：给作品线装上「时间机器」（4/6）](/images/lessons/py-tech-stack/42-git-04.jpg)
-![第42课｜Git 入门：给作品线装上「时间机器」（5/6）](/images/lessons/py-tech-stack/42-git-05.jpg)
-![第42课｜Git 入门：给作品线装上「时间机器」（6/6）](/images/lessons/py-tech-stack/42-git-06.jpg)
 
 ---
 
@@ -85,6 +80,8 @@ lesson: 42
 | 机动 | 复跑、改一处看反应 | — | 重跑输出逐字相同 | 4 |
 
 ## 整体图：一台时间机器，三层抽屉，五条出口
+
+![第42课｜Git 入门：给作品线装上「时间机器」（2/6）](/images/lessons/py-tech-stack/42-git-02.jpg)
 
 ```text
 工作区（你正在改的文件：作品线.py / README.md / 待办.txt）
@@ -162,14 +159,12 @@ except Exception:
 作者邮箱 = "student@example.local"
 基准时间 = "2026-12-22T09:00:00+08:00"
 
-
 def 重建仓库(路径=演示仓库):
     """只删掉指定的演示仓库目录，再建一个空文件夹。"""
     if os.path.exists(路径):
         shutil.rmtree(路径)
     os.makedirs(路径)
     return 路径
-
 
 def 写文件(仓库, 相对路径, 内容):
     """在仓库里写一个 utf-8、LF 换行的文本文件（换行统一，指纹才稳定）。"""
@@ -181,16 +176,13 @@ def 写文件(仓库, 相对路径, 内容):
         f.write(内容)
     return 完整
 
-
 def 读文件(仓库, 相对路径):
     with open(os.path.join(仓库, 相对路径), encoding="utf-8") as f:
         return f.read()
 
-
 def 提交时间(分钟偏移):
     """第 n 次提交用第 n 分钟，保证先后顺序，又完全确定。"""
     return 基准时间[:14] + "%02d:00+08:00" % 分钟偏移
-
 
 def git(仓库, *参数, 时间=None, 允许失败=False, 额外环境=None):
     """在仓库里执行一条 git 命令，返回 (退出码, 输出文本)。
@@ -218,7 +210,6 @@ def git(仓库, *参数, 时间=None, 允许失败=False, 额外环境=None):
         raise RuntimeError("git 失败(%d)：%s\n%s" % (结果.returncode, " ".join(参数), 输出))
     return 结果.returncode, 输出
 
-
 def 初始化(仓库=演示仓库):
     """建仓库 + 写本地配置：身份、关闭自动换行转换、中文文件名不转义。"""
     git(仓库, "init", "-b", "main")
@@ -229,7 +220,6 @@ def 初始化(仓库=演示仓库):
     git(仓库, "config", "commit.gpgsign", "false")
     return 仓库
 
-
 def 确保基础仓库():
     """站 2 之后的脚本都依赖站 1 建好的仓库；不存在就自动补跑一次。"""
     if not os.path.exists(os.path.join(演示仓库, ".git")):
@@ -237,18 +227,15 @@ def 确保基础仓库():
                        capture_output=True, text=True, encoding="utf-8")
     return 演示仓库
 
-
 # 演示仓库的搭建顺序：后一个脚本依赖前一个脚本留下的提交状态
 步骤顺序 = ["day42_loop.py", "day42_diff_restore.py", "day42_revert_reflog.py",
           "day42_history_branch.py", "day42_ignore.py"]
-
 
 def 提交条数(仓库=演示仓库):
     try:
         return len([x for x in git(仓库, "log", "--oneline")[1].splitlines() if x.strip()])
     except Exception:
         return -1
-
 
 def 确保到(脚本名, 期望提交数):
     """当前仓库的提交数不对时，从 day42_loop.py 起把前置脚本静默重跑一遍。"""
@@ -260,7 +247,6 @@ def 确保到(脚本名, 期望提交数):
             if r.returncode != 0:
                 raise RuntimeError("补跑失败：%s\n%s\n%s" % (脚本, r.stdout[-400:], r.stderr[-400:]))
     return 仓库
-
 
 def 标题(文本):
     """打印一个小标题，让每段输出一眼能分清是哪条命令。"""
@@ -384,7 +370,6 @@ V1 = '''# -*- coding: utf-8 -*-
     "快递包装破了，申请退款",
 ]
 
-
 def 体检(列表):
     """返回 (留言数, 平均字数, 提及退款数)。"""
     条数 = len(列表)
@@ -392,7 +377,6 @@ def 体检(列表):
     平均字数 = round(总字数 / 条数, 2)
     退款数 = sum(1 for x in 列表 if "退款" in x)
     return 条数, 平均字数, 退款数
-
 
 if __name__ == "__main__":
     条数, 平均字数, 退款数 = 体检(留言)
@@ -443,7 +427,6 @@ V2 = '''# -*- coding: utf-8 -*-
 
 好评词 = ("好", "不错", "解决了")
 
-
 def 体检(列表):
     """返回 (留言数, 平均字数, 提及退款数, 好评数, 好评率)。"""
     条数 = len(列表)
@@ -453,7 +436,6 @@ def 体检(列表):
     好评数 = sum(1 for x in 列表 if any(w in x for w in 好评词))
     好评率 = round(好评数 / 条数 * 100, 1)
     return 条数, 平均字数, 退款数, 好评数, 好评率
-
 
 if __name__ == "__main__":
     条数, 平均字数, 退款数, 好评数, 好评率 = 体检(留言)
@@ -656,11 +638,9 @@ from day42_common import (git, 写文件, 读文件, 确保到, 演示仓库, �
 仓库 = 确保到("day42_diff_restore.py", 2)
 程序 = os.path.join(仓库, "作品线.py")
 
-
 def 跑程序():
     r = subprocess.run([sys.executable, 程序], capture_output=True, text=True, encoding="utf-8")
     return r.stdout.strip()
-
 
 正确行 = "    平均字数 = round(总字数 / 条数, 2)"
 错误行 = "    平均字数 = 总字数 // 条数"
@@ -828,6 +808,8 @@ index fb33e58..adbe498 100644
 
 ## 第 4 站：已提交的坏版本怎么救 `day42_revert_reflog.py`——revert、reset、reflog（约 10 分钟）
 
+![第42课｜Git 入门：给作品线装上「时间机器」（3/6）](/images/lessons/py-tech-stack/42-git-03.jpg)
+
 ### 这一步解决什么问题
 
 第 3 站的 `restore` 只能救「还没提交」的改动。如果坏版本已经 `commit` 了，甚至已经发给同事了，怎么办？这一站给三条路：
@@ -859,11 +841,9 @@ from day42_common import (git, 写文件, 读文件, 确保到, 演示仓库, �
 
 程序 = os.path.join(仓库, "作品线.py")
 
-
 def 跑程序():
     r = subprocess.run([sys.executable, 程序], capture_output=True, text=True, encoding="utf-8")
     return r.stdout.strip()
-
 
 正确行 = "    平均字数 = round(总字数 / 条数, 2)"
 错误行 = "    平均字数 = 总字数 // 条数"
@@ -1006,8 +986,9 @@ e447bfd v2：增加好评数与好评率
 
 ---
 
-
 ## 第 5 站：翻旧版本与开分支 `day42_history_branch.py`——show、tag、checkout、switch、merge（约 14 分钟）
+
+![第42课｜Git 入门：给作品线装上「时间机器」（4/6）](/images/lessons/py-tech-stack/42-git-04.jpg)
 
 ### 这一步解决什么问题
 
@@ -1038,11 +1019,9 @@ from day42_common import (git, 写文件, 读文件, 确保到, 演示仓库, �
 仓库 = 确保到("day42_history_branch.py", 4)
 程序 = os.path.join(仓库, "作品线.py")
 
-
 def 跑程序():
     r = subprocess.run([sys.executable, 程序], capture_output=True, text=True, encoding="utf-8")
     return r.stdout.strip()
-
 
 # ---------- 站 5：翻旧账 ----------
 标题("1. 现在的历史长什么样（--graph 画线，--decorate 标分支/标签）")
@@ -1570,6 +1549,8 @@ build/
 
 ## 第 7 站：用 Python 封装 git `day42_tool.py`——`Git仓库` 类与自动生成变更日志（约 10 分钟）
 
+![第42课｜Git 入门：给作品线装上「时间机器」（5/6）](/images/lessons/py-tech-stack/42-git-05.jpg)
+
 ### 这一步解决什么问题
 
 前面 6 个站都是在 Python 脚本里零散调用 `git(...)`。这一站把第 8 课（函数）、第 9 课（文件读写）、第 34 课（类）的知识拼起来：
@@ -1600,10 +1581,8 @@ from day42_common import (演示仓库, 本目录, 重建仓库, 写文件, 标�
 
 工具仓库 = os.path.join(本目录, "git工具42")
 
-
 class GitError(RuntimeError):
     """git 命令失败时抛的异常：带上退出码和原始报错，方便排查。"""
-
 
 class Git仓库:
     """把常用的 git 命令包成 8 个方法：初始化 / 状态 / 暂存 / 提交 / 历史 / 差异 / 回退 / 标签。"""
@@ -1665,7 +1644,6 @@ class Git仓库:
     def 被管文件(self):
         return self.运行("ls-files")[1].splitlines()
 
-
 def 生成变更日志(仓库, 输出路径):
     """把 git 历史转成一张 Markdown 表格：指纹 / 日期 / 说明 / 作者。"""
     记录 = 仓库.历史(30)
@@ -1681,7 +1659,6 @@ def 生成变更日志(仓库, 输出路径):
     with open(输出路径, "w", encoding="utf-8", newline="\n") as f:
         f.write(文本)
     return 文本, len(记录), 合并数, 文件数
-
 
 # ======================= 第 1 部分：用类重走一遍最小闭环 =======================
 标题("1. 用 Git仓库 类重建一个小仓库：初始化 → 写文件 → 状态")
@@ -1757,7 +1734,6 @@ index 7da033c..587b21c 100644
 | `e447bfd` | 2026-12-22 | v2：增加好评数与好评率 | 学员 |
 | `54a5bf4` | 2026-12-22 | v1：作品线基础版——留言数、平均字数、提及退款数 | 学员 |
 
-
 ===== 5. 收尾：读回文件确认写进去了 =====
 变更日志42.md：579 字符 ｜ 提交 8 条 ｜ 合并 1 次 ｜ 在管文件 3 个 ｜ 回读一致：True
 ```
@@ -1822,6 +1798,8 @@ return [tuple(行.split("|", 3)) for 行 in 输出.splitlines() if 行.strip()]
 
 ## 第 8 站：手算 8 段 `day42_handcalc.py`——数字自己量、自己算（约 8 分钟）
 
+![第42课｜Git 入门：给作品线装上「时间机器」（6/6）](/images/lessons/py-tech-stack/42-git-06.jpg)
+
 ### 这一步解决什么问题
 
 汇报或面试时，别人问「你这个仓库多大、改了多少行、提交指纹多长」，不能只会说「我跑了个脚本」。这一站把仓库里的 8 组数字**用 Python 量出来并算一遍**，每一步都写出算式，存成 `手算42.json`，后面的自检会读它。
@@ -1847,11 +1825,9 @@ from day42_common import (git, 演示仓库, 本目录, 标题, 确保到)
 仓库 = 确保到("day42_handcalc.py", 8)
 结果 = {}
 
-
 def 记录(键, 值, 说明):
     结果[键] = {"值": 值, "说明": 说明}
     print("  → %s = %s（%s）" % (键, 值, 说明))
-
 
 # ---------- 1. 指纹：40 位十六进制 = 160 位二进制 ----------
 标题("1. 指纹长度：40 位十六进制 = 160 位二进制 = 16^40 种")
@@ -2126,7 +2102,6 @@ v1 → v2 增加 5 行；v2 → 合并后增加 6 行；合计增加 11 行
 
 ---
 
-
 ## 第 9 站：12 个坑 `day42_errors.py`——报错现场一个个复现（约 10 分钟）
 
 ### 这一步解决什么问题
@@ -2156,7 +2131,6 @@ from day42_common import (git, 写文件, 读文件, 重建仓库, 本目录, �
 空目录 = os.path.join(本目录, "git报错42_空目录")
 记录列表 = []
 
-
 def 试(编号, 说明, 仓库, *参数, 额外环境=None, 最多行=6, 保留末尾=False):
     """执行一条「预期会出错」的 git 命令，打印退出码与输出（过长只留头/尾）。"""
     code, out = git(仓库, *参数, 允许失败=True, 额外环境=额外环境)
@@ -2177,7 +2151,6 @@ def 试(编号, 说明, 仓库, *参数, 额外环境=None, 最多行=6, 保留�
     记录列表.append({"编号": 编号, "说明": 说明, "退出码": code,
                      "首行": out.splitlines()[0] if out else "（无输出）"})
     return code, out
-
 
 # ---------- 准备一个干净的小仓库 ----------
 重建仓库(报错仓库)
@@ -2513,15 +2486,12 @@ from day42_common import git, 读文件, 本目录, 演示仓库, 标题
 分组 = {}
 当前组 = [None]
 
-
 def 组(名):
     当前组[0] = 名
     分组[名] = []
 
-
 def 查(说明, 条件):
     分组[当前组[0]].append((说明, bool(条件)))
-
 
 # ---------- A 最小闭环与历史 ----------
 组("A")
@@ -2755,11 +2725,9 @@ from day42_common import git, 读文件, 本目录
 结果文件 = os.path.join(本目录, "作业结果42.json")
 核对项 = []
 
-
 def 核对(说明, 条件):
     核对项.append((说明, bool(条件)))
     print("[%s] %s" % ("OK" if 条件 else "FAIL", 说明))
-
 
 if not os.path.exists(结果文件) or not os.path.exists(os.path.join(仓库, ".git")):
     raise SystemExit("还没跑 day42_hw.py：找不到 作业42 仓库或 作业结果42.json")

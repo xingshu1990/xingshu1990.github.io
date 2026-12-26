@@ -20,11 +20,6 @@ lesson: 38
 > **本课图解**（点击可放大）
 
 ![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（1/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-01.jpg)
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（2/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-02.jpg)
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（3/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-03.jpg)
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（4/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-04.jpg)
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（5/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-05.jpg)
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（6/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-06.jpg)
 
 ---
 
@@ -89,6 +84,8 @@ lesson: 38
 | cursor 游标 | 游标 | 真正替你执行 SQL、把结果一行行拿回来的「手」 | 执行语句、取结果 |
 
 ## 英语小课堂：SQL 关键字怎么读、什么意思（先认脸，后面天天见）
+
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（2/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-02.jpg)
 
 | 关键字 | 读音提示 | 直译 | 一句话用途 |
 |---|---|---|---|
@@ -167,7 +164,6 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(HERE, "标注留言.csv")
 
-
 def load_rows(path=CSV_PATH):
     """读 CSV：utf-8-sig 吃掉 BOM（第 18 课踩过的坑），newline="" 交给 csv 模块处理换行"""
     rows = []
@@ -175,7 +171,6 @@ def load_rows(path=CSV_PATH):
         for r in csv.DictReader(f):
             rows.append(r)
     return rows
-
 
 def main():
     t0 = time.perf_counter()
@@ -269,7 +264,6 @@ def main():
     print()
     print("本课结论预告：SQLite 把「数据 + 索引 + 查询语言」装进一个文件，")
     print("  同样 4 个问题各写 1 行 SQL；50 万行按手机号查人，建索引后从全表扫变成直接定位。")
-
 
 if __name__ == "__main__":
     main()
@@ -376,7 +370,6 @@ import sqlite3
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "教学库38.db")
 
-
 def main():
     # 每次从零开始：先删掉上次的库文件，保证输出可复现
     if os.path.exists(DB):
@@ -471,7 +464,6 @@ def main():
     print("连接已关闭 ｜ 库文件最终大小 %d 字节" % os.path.getsize(DB))
     print()
     print("闭环验证：4 行数据（3 行显式 + 1 行默认值）已落盘，重新打开也能查到。")
-
 
 if __name__ == "__main__":
     main()
@@ -575,6 +567,8 @@ SQLite 只有 5 种「类型亲和性」（storage class，存储类别），比
 
 ## 第 3 步：增删改查（CRUD）——四句话 + 一条安全底线（约 12 分钟）
 
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（3/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-03.jpg)
+
 ### 这一步解决什么问题
 
 数据库的日常就是四件事：**增（INSERT）、查（SELECT）、改（UPDATE）、删（DELETE）**，合称 CRUD（Create / Read / Update / Delete）。这一步用一家小店的「订单表」把四句话各跑一遍，并且现场演示：**为什么 SQL 里绝不能把用户输入直接拼进字符串**。
@@ -620,7 +614,6 @@ import sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "小店38.db")
-
 
 def main():
     if os.path.exists(DB):
@@ -740,7 +733,6 @@ def main():
     print()
     print("CRUD 小结：增 INSERT / 查 SELECT / 改 UPDATE / 删 DELETE；")
     print("  UPDATE 和 DELETE 永远先写 WHERE，并且先 SELECT 确认影响范围；所有输入一律用 ? 占位。")
-
 
 if __name__ == "__main__":
     main()
@@ -919,7 +911,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(HERE, "标注留言.csv")
 DB = os.path.join(HERE, "留言统计38.db")
 
-
 def main():
     if os.path.exists(DB):
         os.remove(DB)
@@ -1058,7 +1049,6 @@ def main():
     print()
     print("对照第 1 站：好评 20 / 差评 20；平均 15.75 / 19.05 / 全部 17.40；提到退款 8 条全是差评。")
     print("Python 4 段循环 → SQL 4 句查询，数字一个不差。")
-
 
 if __name__ == "__main__":
     main()
@@ -1320,7 +1310,6 @@ REPLIES = [
     ("020", "团长", "收到好评，已记入团长积分。"),
 ]
 
-
 def main():
     if os.path.exists(DB):
         os.remove(DB)
@@ -1465,7 +1454,6 @@ def main():
     print()
     print("JOIN 口诀：先想清楚「谁是主角」——主角全留就用 LEFT JOIN，只留配得上的就用 INNER JOIN；")
     print("          多表查询一定写「表名.列名」，外键约束要 PRAGMA foreign_keys = ON 才生效。")
-
 
 if __name__ == "__main__":
     main()
@@ -1636,6 +1624,8 @@ FROM 留言 LEFT JOIN 回复 ON 留言.编号 = 回复.留言编号 WHERE 回复
 
 ## 第 6 步：事务——要么全成，要么全不成（约 12 分钟）
 
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（4/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-04.jpg)
+
 ### 这一步解决什么问题
 
 转账要改两行：A 减 300、B 加 300。如果改完第一行程序崩了、断电了、抛异常了，钱就凭空消失。**事务（transaction）** 把这几步打包成一个原子操作：要么全部生效（COMMIT），要么全部撤销（ROLLBACK）。
@@ -1689,7 +1679,6 @@ import sqlite3
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "银行38.db")
 
-
 def show(conn, title):
     rows = conn.execute("SELECT 账号, 户名, 余额 FROM 账户 ORDER BY 账号").fetchall()
     total = sum(r[2] for r in rows)
@@ -1697,14 +1686,12 @@ def show(conn, title):
         title, "  ".join("%s=%d" % (r[0], r[2]) for r in rows), total))
     return total
 
-
 def transfer(conn, src, dst, amount):
     """正常转账：with conn 块里两条 UPDATE 同生共死。
     正常结束 → 自动 commit；块里抛异常 → 自动 rollback 并把异常继续往外抛。"""
     with conn:
         conn.execute("UPDATE 账户 SET 余额 = 余额 - ? WHERE 账号 = ?", (amount, src))
         conn.execute("UPDATE 账户 SET 余额 = 余额 + ? WHERE 账号 = ?", (amount, dst))
-
 
 def main():
     if os.path.exists(DB):
@@ -1804,7 +1791,6 @@ def main():
     print()
     print("事务四字诀 ACID：A 原子性（全成或全不成）｜ C 一致性（约束始终成立）｜")
     print("                  I 隔离性（没提交别人看不见）｜ D 持久性（commit 后关库也在）")
-
 
 if __name__ == "__main__":
     main()
@@ -1976,14 +1962,12 @@ DB = os.path.join(HERE, "索引38.db")
 N = 100_000
 CITIES = ["杭州", "成都", "上海", "北京", "广州"]
 
-
 def make_rows(n=N):
     """生成 n 行测试数据：手机号 138 + 8 位序号，保证唯一"""
     rows = []
     for i in range(1, n + 1):
         rows.append((i, "138%08d" % i, CITIES[i % 5], (i * 37) % 500 + 10))
     return rows
-
 
 def timed_query(conn, sql, params, repeat=20):
     """跑 repeat 次，返回（最快一次耗时毫秒，结果）"""
@@ -1997,11 +1981,9 @@ def timed_query(conn, sql, params, repeat=20):
             best = dt
     return best, result
 
-
 def plan(conn, sql, params):
     rows = conn.execute("EXPLAIN QUERY PLAN " + sql, params).fetchall()
     return " ｜ ".join(r[3] for r in rows)
-
 
 def main():
     if os.path.exists(DB):
@@ -2102,7 +2084,6 @@ def main():
     print()
     print("一句话记住：索引 = 用「写入变慢 + 占空间」换「查询变快」；")
     print("            WHERE / ORDER BY / JOIN 里常出现的列才建，建完用 EXPLAIN QUERY PLAN 验证真的走了索引。")
-
 
 if __name__ == "__main__":
     main()
@@ -2275,14 +2256,12 @@ DATA_JSON = os.path.join(HERE, "数据库数据38.json")
 
 KEYWORDS = ["团长", "苹果", "配送", "包装", "自提点", "新鲜", "价格", "缺货"]
 
-
 def load_csv():
     rows = []
     with open(CSV_PATH, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             rows.append((r["编号"], r["留言"], r["标签"]))
     return rows
-
 
 def main():
     rows = load_csv()
@@ -2509,7 +2488,6 @@ def main():
     print("已写出：%s" % REPORT)
     print("已写出：%s" % DATA_JSON)
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -2645,6 +2623,8 @@ print(rows)
 
 ## 第 9 步：数学手算——9 段小账，把数据库的数字算明白（约 10 分钟）
 
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（5/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-05.jpg)
+
 ### 这一步解决什么问题
 
 数学薄弱不怕，本课用到的全是小学算术 + 一个 log2。这一步用 `fractions.Fraction` 做精确分数（不写死小数），把前面所有关键数字亲手推一遍：占比、平均数、NULL 的分母、整数除法、二分次数、索引体积、写入放大、事务守恒、选择性。
@@ -2691,10 +2671,8 @@ import math
 import sqlite3
 from fractions import Fraction
 
-
 def pct(fr):
     return "%.4f%%" % (float(fr) * 100)
-
 
 def main():
     print("=" * 64)
@@ -2821,7 +2799,6 @@ def main():
     print("  手机号几乎唯一（选择性 100%）→ 查 1 个号只命中 1 行，索引最值；")
     print("  城市只有 5 个值 → 查「杭州」实测命中 %d 行（%.1f%%），走索引还要回表 %d 次，不如直接全表扫。" % (
         hz, hz / n_all * 100, hz))
-
 
 if __name__ == "__main__":
     main()
@@ -3029,7 +3006,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "报错38.db")
 DB2 = os.path.join(HERE, "忘提交38.db")
 
-
 def show_err(title, fn):
     print()
     print("-" * 64)
@@ -3039,7 +3015,6 @@ def show_err(title, fn):
         print("  结果：%r" % (r,))
     except Exception as e:
         print("  %s: %s" % (type(e).__name__, e))
-
 
 def main():
     for p in (DB, DB2):
@@ -3180,7 +3155,6 @@ def main():
     print("  ② 看报错信息里点名的表名 / 列名 / 约束名，先回去核对拼写")
     print("  ③ 数据「不见了」先想 commit；查询「查不到」先想 NULL 和参数个数")
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -3320,18 +3294,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-
 def db(name):
     return sqlite3.connect(os.path.join(HERE, name))
 
-
 results = []
-
 
 def check(name, cond):
     results.append((name, bool(cond)))
     print("%s  %s" % ("PASS" if cond else "FAIL", name))
-
 
 def main():
     # ================= A. 环境与建表 =================
@@ -3532,7 +3502,6 @@ def main():
                 print("  - " + name)
         sys.exit(1)
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -3674,7 +3643,6 @@ STUDENTS = [
     ("S05", "孙七", 95),
 ]
 
-
 def main():
     if os.path.exists(DB):
         os.remove(DB)
@@ -3738,7 +3706,6 @@ def main():
     print("已写出：%s" % OUT)
     conn.close()
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -3778,11 +3745,9 @@ OUT = os.path.join(HERE, "作业结果38.json")
 
 checks = []
 
-
 def ck(name, cond):
     checks.append((name, bool(cond)))
     print("%s  %s" % ("PASS" if cond else "FAIL", name))
-
 
 def main():
     ck("作业38.db 存在", os.path.exists(DB))
@@ -3834,14 +3799,12 @@ def main():
     if passed != len(checks):
         sys.exit(1)
 
-
 def _check_still_works(cur):
     try:
         cur.execute("INSERT INTO 作业表38 VALUES ('S99', '负数', -1)")
         return False
     except sqlite3.IntegrityError as e:
         return "CHECK constraint failed" in str(e)
-
 
 if __name__ == "__main__":
     main()
@@ -3974,6 +3937,8 @@ LIMIT 3
 | 自检 | 确定值写断言，耗时只看方向 | 自检 83 / 83；作业 26 / 26 |
 
 ## 下一站
+
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（6/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-06.jpg)
 
 **Python 进阶③：SQL 进阶与项目接入**——多列分组、子查询、视图、把「连接 + 参数化查询」封装成函数 / 类，并把第 32 课的留言小助手接上 SQLite 历史记录（以届时 `progress_tech.md` 的「下一站」为准）。
 

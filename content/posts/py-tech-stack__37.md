@@ -21,11 +21,6 @@ lesson: 37
 > **本课图解**（点击可放大）
 
 ![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（1/6）](/images/lessons/py-tech-stack/37-01.jpg)
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（2/6）](/images/lessons/py-tech-stack/37-02.jpg)
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（3/6）](/images/lessons/py-tech-stack/37-03.jpg)
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（4/6）](/images/lessons/py-tech-stack/37-04.jpg)
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（5/6）](/images/lessons/py-tech-stack/37-05.jpg)
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（6/6）](/images/lessons/py-tech-stack/37-06.jpg)
 
 ---
 
@@ -83,6 +78,8 @@ lesson: 37
 
 ## 第 1 步：先量基线——两个任务模型，两把不同的钥匙（约 8 分钟）
 
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（2/6）](/images/lessons/py-tech-stack/37-02.jpg)
+
 ### 这一步解决什么问题
 
 不谈「快了几倍」之前，得先知道「原来有多慢」。本步先造两个任务：一个只会「等」（`io_task`），一个只会「算」（`cpu_task`），并把它们串行跑一遍，作为后面所有加速比的分母。
@@ -126,12 +123,10 @@ import time
 IO_WAIT = 0.2          # I/O 任务每次等 0.2 秒（200 毫秒）
 CPU_N = 3_000_000      # CPU 任务每次循环 300 万次
 
-
 def io_task(i, wait=IO_WAIT):
     """I/O 密集型任务：调用 sleep 交出 CPU，等 0.2 秒再回来（模拟等网络/等文件）。"""
     time.sleep(wait)   # 线程在这 0.2 秒里什么也不干，只是等
     return i * 10      # 返回一个结果，证明任务确实完成了
-
 
 def cpu_task(i, n=CPU_N):
     """CPU 密集型任务：实打实地做 300 万次取模与加法，全靠解释器一条条算。"""
@@ -139,7 +134,6 @@ def cpu_task(i, n=CPU_N):
     for k in range(n):          # 循环 300 万次
         total += (k * k) % 7    # 每次：平方 → 对 7 取余 → 加到 total
     return total + i            # 把编号加进结果，防止不同任务返回同一个数
-
 
 def serial_run(func, count):
     """串行：一个接一个做，前一个做完才做下一个。返回（结果列表, 总秒数）。"""
@@ -149,7 +143,6 @@ def serial_run(func, count):
         results.append(func(i))         # 做完第 i 个，才轮到第 i+1 个
     elapsed = time.perf_counter() - t0  # 收工后再看表，相减就是总耗时
     return results, elapsed
-
 
 def main():
     # 先把「本机环境」写清楚：并发效果和核数、系统都有关系
@@ -186,7 +179,6 @@ def main():
     print("    CPU 密集型（cpu_task）：大部分时间在算     → 瓶颈是「算力」，得真多几双手（多核）")
     print("    本机串行基线：I/O %.3f 秒 ｜ CPU %.3f 秒（后面每一步都拿它们当分母算加速比）" % (
         t_io, t_cpu))
-
 
 if __name__ == "__main__":
     main()
@@ -244,6 +236,8 @@ if __name__ == "__main__":
 
 ## 第 2 步：等的时候——线程池把「等待」叠起来（约 12 分钟）
 
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（3/6）](/images/lessons/py-tech-stack/37-03.jpg)
+
 ### 这一步解决什么问题
 
 8 个 I/O 任务每个等 0.2 秒，串行要 1.6 秒，可这 1.6 秒里 CPU 几乎全程在发呆。能不能「同时开 8 个窗口一起等」？本步用 `ThreadPoolExecutor` 把总耗时压到 0.2 秒附近。
@@ -286,12 +280,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 IO_WAIT = 0.2      # 每个 I/O 任务等 0.2 秒
 COUNT = 8          # 一共 8 个任务
 
-
 def io_task(i, wait=IO_WAIT):
     """I/O 任务：睡 wait 秒，返回「编号 × 10」。"""
     time.sleep(wait)
     return i * 10
-
 
 def serial_run(count=COUNT):
     """串行基线：一个接一个。返回（结果列表, 总秒数）。"""
@@ -300,7 +292,6 @@ def serial_run(count=COUNT):
     for i in range(count):
         results.append(io_task(i))
     return results, time.perf_counter() - t0
-
 
 def pool_submit(workers, count=COUNT):
     """写法 A：submit 提交 → 拿到 Future（提货单）→ result() 取结果。"""
@@ -312,7 +303,6 @@ def pool_submit(workers, count=COUNT):
         results = [f.result() for f in futures]
     return results, time.perf_counter() - t0
 
-
 def pool_map(workers, count=COUNT):
     """写法 B：executor.map 像内置 map 一样，但每个元素分给线程池并发做。"""
     t0 = time.perf_counter()
@@ -320,7 +310,6 @@ def pool_map(workers, count=COUNT):
         # map 返回迭代器，结果顺序与输入一致（内部会并发执行）
         results = list(ex.map(io_task, range(count)))
     return results, time.perf_counter() - t0
-
 
 def pool_as_completed(workers, count=COUNT):
     """写法 C：as_completed —— 谁先做完谁先报，顺序不保证，但能拿到「完成时的顺序」。"""
@@ -335,13 +324,11 @@ def pool_as_completed(workers, count=COUNT):
             done_order.append(i)                 # 记下完成顺序
     return [results[i] for i in range(count)], done_order, time.perf_counter() - t0
 
-
 def who_am_i(i):
     """返回「任务编号 + 线程名 + 线程编号」，用来看线程是不是同一个。"""
     time.sleep(0.05)
     th = threading.current_thread()
     return "任务%d → %s (ident=%d)" % (i, th.name, th.ident)
-
 
 def main():
     print("=" * 66)
@@ -390,7 +377,6 @@ def main():
     print("  主线程叫 %s；6 个任务落在 3 个不同线程上（名字/ident 不同）→ 真的并发。" % (
         threading.current_thread().name))
     print("  注意：线程名里的「窗口0/1/2」来自 thread_name_prefix，调试时很好认。")
-
 
 if __name__ == "__main__":
     main()
@@ -458,6 +444,8 @@ if __name__ == "__main__":
 
 ## 第 3 步：算的时候——GIL 是什么，为什么线程池救不了 CPU 任务（约 12 分钟）
 
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（4/6）](/images/lessons/py-tech-stack/37-04.jpg)
+
 ### 这一步解决什么问题
 
 上一站<mark class="term-hl">线程池</mark>把 I/O 任务从 1.6 秒压到 0.2 秒，看起来「线程万能」。把任务换成纯计算（`cpu_task`），同一个线程池立刻失灵：8 个工人跑 8 个 CPU 任务，总耗时还是 2 秒上下。本步要弄清原因（GIL），并顺手揭开一个隐藏的坑：共享计数器 `+=` 不是原子操作。
@@ -499,7 +487,6 @@ from concurrent.futures import ThreadPoolExecutor
 CPU_N = 3_000_000     # 每个 CPU 任务循环 300 万次
 COUNT = 8             # 一共 8 个任务
 
-
 def cpu_task(i, n=CPU_N):
     """纯计算任务：300 万次「平方 → 取余 7 → 累加」。"""
     total = 0
@@ -507,13 +494,11 @@ def cpu_task(i, n=CPU_N):
         total += (k * k) % 7
     return total + i
 
-
 def serial_cpu(count=COUNT):
     """串行基线。"""
     t0 = time.perf_counter()
     results = [cpu_task(i) for i in range(count)]
     return results, time.perf_counter() - t0
-
 
 def threads_cpu(workers, count=COUNT):
     """线程池跑 CPU 任务：8 个任务分给 workers 个线程。"""
@@ -521,7 +506,6 @@ def threads_cpu(workers, count=COUNT):
     with ThreadPoolExecutor(max_workers=workers) as ex:
         results = list(ex.map(cpu_task, range(count)))
     return results, time.perf_counter() - t0
-
 
 # ------------------------------------------------------------
 # 共享计数器实验：counter += 1 在字节码层面其实是三步
@@ -547,7 +531,6 @@ def race_worker(times, counter, lock=None):
                 time.sleep(0)
                 counter[0] = value + 1
 
-
 def race_test(times=5_000, use_lock=False):
     """2 个线程各加 times 次，返回（期望值, 实际值, 丢了几个）。"""
     counter = [0]                    # 用列表装，闭包/线程都能改
@@ -558,7 +541,6 @@ def race_test(times=5_000, use_lock=False):
     t1.join(); t2.join()
     expected = times * 2
     return expected, counter[0], expected - counter[0]
-
 
 def main():
     print("GIL 相关事实：sys.getswitchinterval() = %.4f 秒（%.0f 毫秒）" % (
@@ -603,7 +585,6 @@ def main():
     print("  无锁时丢了若干次（每次运行数目略有不同）→ 这叫「竞态条件 race condition」。")
     print("  加锁后恒等于 %d，一次不丢：Lock 保证「读 → 加 → 写」三步不被打断（原子性）。" % (5_000 * 2))
     print("  记住：GIL 只保证「一条字节码」不被打断，不保证「你写的三行逻辑」不被打断。")
-
 
 if __name__ == "__main__":
     main()
@@ -716,7 +697,6 @@ CPU_N = 3_000_000
 COUNT = 8
 IO_WAIT = 0.2
 
-
 def cpu_task(i, n=CPU_N):
     """纯计算任务：300 万次循环。顶层函数（能被 pickle 打包，进程池才收）。"""
     total = 0
@@ -724,29 +704,24 @@ def cpu_task(i, n=CPU_N):
         total += (k * k) % 7
     return total + i
 
-
 def cpu_task_with_pid(i):
     """和 cpu_task 一样，但多返回一个「当前进程号」，用来证明不是同一个进程。"""
     return cpu_task(i), os.getpid()
-
 
 def io_task(i, wait=IO_WAIT):
     """I/O 任务：等 0.2 秒。"""
     time.sleep(wait)
     return i * 10
 
-
 def serial_cpu(count=COUNT):
     t0 = time.perf_counter()
     results = [cpu_task(i) for i in range(count)]
     return results, time.perf_counter() - t0
 
-
 def serial_io(count=COUNT):
     t0 = time.perf_counter()
     results = [io_task(i) for i in range(count)]
     return results, time.perf_counter() - t0
-
 
 def proc_cpu(workers, count=COUNT):
     """进程池跑 CPU 任务：8 个任务分给 workers 个进程。"""
@@ -754,7 +729,6 @@ def proc_cpu(workers, count=COUNT):
     with ProcessPoolExecutor(max_workers=workers) as ex:
         results = list(ex.map(cpu_task, range(count)))
     return results, time.perf_counter() - t0
-
 
 def main():
     print("本机逻辑核数：%d ｜ 主进程 PID：%d" % (os.cpu_count(), os.getpid()))
@@ -818,7 +792,6 @@ def main():
     print("  · Windows 用「spawn」方式启动子进程：子进程会重新 import 主脚本，")
     print("    所以主逻辑必须放在 if __name__ == \"__main__\": 里面（否则子进程又去建池子，无限递归）")
     print("  下一站 day37_errors.py 的坑 4、坑 5 会现场复现这两条报错。")
-
 
 if __name__ == "__main__":
     main()
@@ -937,18 +910,15 @@ import time
 COUNT = 8
 IO_WAIT = 0.2
 
-
 async def io_task_async(i, wait=IO_WAIT):
     """异步版 I/O 任务：await asyncio.sleep(wait) = 「我要等 0.2 秒，先让给别人」。"""
     await asyncio.sleep(wait)      # 关键：await 会把控制权交回事件循环
     return i * 10
 
-
 async def bad_task_async(i, wait=IO_WAIT):
     """反例：在 async 函数里用 time.sleep —— 它不会交权，整个循环被冻住。"""
     time.sleep(wait)               # 普通 sleep 是「死等」，事件循环转不动
     return i * 10
-
 
 async def seq_main():
     """写法 A：逐个 await —— 一个等完再等下一个（跟串行一样）。"""
@@ -957,33 +927,27 @@ async def seq_main():
         results.append(await io_task_async(i))   # 每行都等前一个完成
     return results
 
-
 async def gather_main():
     """写法 B：asyncio.gather —— 把 8 个协程一起交给事件循环，谁好了收谁。"""
     return list(await asyncio.gather(*[io_task_async(i) for i in range(COUNT)]))
 
-
 async def bad_main():
     """反例：gather 8 个「用 time.sleep 的假异步」—— 仍然要 1.6 秒。"""
     return list(await asyncio.gather(*[bad_task_async(i) for i in range(COUNT)]))
-
 
 async def thread_probe(i):
     """返回执行本协程的线程名：证明 asyncio 是单线程。"""
     await asyncio.sleep(0.05)
     return "协程%d → 线程 %s" % (i, threading.current_thread().name)
 
-
 async def probe_main():
     return list(await asyncio.gather(*[thread_probe(i) for i in range(4)]))
-
 
 def run_async(coro):
     """跑一个协程并计时：asyncio.run 负责「建事件循环 → 跑完 → 关循环」。"""
     t0 = time.perf_counter()
     result = asyncio.run(coro)
     return result, time.perf_counter() - t0
-
 
 def main():
     print("=" * 66)
@@ -1029,7 +993,6 @@ def main():
     print("  全部是 MainThread → asyncio 是「单线程的并发」：")
     print("  靠「主动交权 + 事件循环调度」实现同时等待，不靠多开线程。")
     print("  所以它特别适合「大量连接、每个都在等」的场景（比如同时查 1000 个网页）。")
-
 
 if __name__ == "__main__":
     main()
@@ -1153,12 +1116,10 @@ from assistant34 import ChatService, Config, data as D
 COUNT = 8
 IO_WAIT = 0.2
 
-
 def io_task(i, wait=IO_WAIT):
     """普通同步函数：time.sleep 0.2 秒。它不认识 async/await。"""
     time.sleep(wait)
     return i * 10
-
 
 async def seq_to_thread():
     """写法 A：一个个 await to_thread —— 每次只派一个跑腿的，还是串行。"""
@@ -1167,34 +1128,28 @@ async def seq_to_thread():
         results.append(await asyncio.to_thread(io_task, i))
     return results
 
-
 async def gather_to_thread():
     """写法 B：8 个 to_thread 一起 gather —— 8 个线程同时等。"""
     return list(await asyncio.gather(*[asyncio.to_thread(io_task, i) for i in range(COUNT)]))
-
 
 def make_service():
     """建一个日志写到临时文件的 ChatService，避免弄脏 code/ 目录。"""
     log_path = os.path.join(tempfile.gettempdir(), "day37_tothread.log")
     return ChatService(Config(log_path=log_path))
 
-
 async def chat_serial(service):
     """串行处理 19 条消息。"""
     return [service.ask(m["text"], mid=m["id"]) for m in D.MESSAGES]
-
 
 async def chat_to_thread(service):
     """用 to_thread 并发处理 19 条消息：每条消息一个后台线程。"""
     tasks = [asyncio.to_thread(service.ask, m["text"], mid=m["id"]) for m in D.MESSAGES]
     return list(await asyncio.gather(*tasks))
 
-
 def run_async(coro):
     t0 = time.perf_counter()
     result = asyncio.run(coro)
     return result, time.perf_counter() - t0
-
 
 def main():
     print("=" * 66)
@@ -1230,7 +1185,6 @@ def main():
     print("  属于 CPU 密集型 → 被 GIL 挡住，线程再多也不能同时算。")
     print("  to_thread 的价值在这里是「别让事件循环被卡住」，而不是「让计算变快」。")
     print("  想让计算变快：用进程池（第 4 站）；想让等待叠起来：用线程池或 asyncio。")
-
 
 if __name__ == "__main__":
     main()
@@ -1286,6 +1240,8 @@ if __name__ == "__main__":
 
 ## 第 7 步：真实业务压测——把第 36 课 `ChatService` 放进四种容器，跑 5700 次请求（约 10 分钟）
 
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（5/6）](/images/lessons/py-tech-stack/37-05.jpg)
+
 ### 这一步解决什么问题
 
 前面的 `io_task` / `cpu_task` 是玩具。本步把第 36 课那个能独立分发的 `assistant34` 包（v2.2.0，75 个测试）拿来当真负载：19 条混合消息为一轮（8 条办事 + 8 条反馈 + 1 条缺参数 + 2 条闲聊），连跑 300 轮 = **5700 次 `ChatService.ask`**，切成 4 份各 75 轮，分别用串行、线程池、进程池、asyncio+to_thread 四种跑法，看谁快、并核对「结果有没有被并发改坏」。
@@ -1337,7 +1293,6 @@ ROUNDS = 300          # 总轮数
 PARTS = 4             # 切成几份（= 工人数）
 MSGS = [(m["id"], m["text"]) for m in D.MESSAGES]   # 19 条消息的（编号, 文本）
 
-
 def run_chunk(rounds, tag="main"):
     """一个工人独立跑 rounds 轮：自建 ChatService（日志写临时目录），返回（成功数, 指纹, 秒数）。
 
@@ -1364,12 +1319,10 @@ def run_chunk(rounds, tag="main"):
     digest = hashlib.md5("\n".join(replies).encode("utf-8")).hexdigest()[:12]
     return ok, digest, elapsed
 
-
 def split_rounds():
     """把 ROUNDS 尽量平均切成 PARTS 份：300 → [75, 75, 75, 75]。"""
     base, extra = divmod(ROUNDS, PARTS)
     return [base + (1 if i < extra else 0) for i in range(PARTS)]
-
 
 def run_threads(chunks):
     """线程池：4 个线程各跑一份。"""
@@ -1379,7 +1332,6 @@ def run_threads(chunks):
         results = [f.result() for f in futures]
     return results, time.perf_counter() - t0
 
-
 def run_processes(chunks):
     """进程池：4 个进程各跑一份。run_chunk 是顶层函数 → 能被 pickle 打包。"""
     t0 = time.perf_counter()
@@ -1387,27 +1339,22 @@ def run_processes(chunks):
         results = list(ex.map(run_chunk, chunks, ["pr%d" % i for i in range(len(chunks))]))
     return results, time.perf_counter() - t0
 
-
 async def _gather_threads(chunks):
     """asyncio：4 个协程各自把一个 chunk 丢进线程池（to_thread），再 gather 等齐。"""
     tasks = [asyncio.to_thread(run_chunk, n, "as%d" % i) for i, n in enumerate(chunks)]
     return list(await asyncio.gather(*tasks))
-
 
 def run_asyncio(chunks):
     t0 = time.perf_counter()
     results = asyncio.run(_gather_threads(chunks))
     return results, time.perf_counter() - t0
 
-
 def total_ok(results):
     return sum(r[0] for r in results)
-
 
 def digest_of(results):
     """4 份的指纹拼起来（每份内容相同顺序，合并后与串行同构）。"""
     return "|".join(r[1] for r in results)
-
 
 def main():
     chunks = split_rounds()
@@ -1467,7 +1414,6 @@ def main():
     fingerprints = [digest_of(res_serial), digest_of(res_th), digest_of(res_pr), digest_of(res_as)]
     print("  · 四种跑法指纹完全一致：%s → 并发没有改变业务结果。" % (len(set(fingerprints)) == 1))
     print("  · 如果这是 I/O 负载（等网络、等磁盘），排名会反过来：线程池 / asyncio 赢，进程池垫底。")
-
 
 if __name__ == "__main__":
     main()
@@ -1561,11 +1507,9 @@ day37_handcalc.py —— 第 37 课手算：把「等待账、GIL 账、Amdahl �
 """
 from fractions import Fraction
 
-
 def frac_str(x):
     """把 Fraction 显示成「小数（分数）」的形式，例如 3.0769（40/13）。"""
     return "%.4f（%s）" % (float(x), x)
-
 
 def main():
     print("=" * 66)
@@ -1684,7 +1628,6 @@ def main():
     print("  每次请求平均耗时：串行 1819 ÷ 5700 = %.3f 毫秒 ｜ 进程池 944 ÷ 5700 = %.3f 毫秒" % (
         float(t_serial * 1000 / req), float(t_proc * 1000 / req)))
     print("  结论：5700 次请求，4 种跑法「成功 5700/5700」与「指纹完全相同」——并发只改速度，不改结果。")
-
 
 if __name__ == "__main__":
     main()
@@ -1872,7 +1815,6 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 TMP = tempfile.mkdtemp(prefix="err37_")
 
-
 def run_py(code, timeout=30):
     """把一段代码写成临时 .py 再跑子进程，返回（退出码, 最后一行错误, 全部 stderr）。"""
     path = os.path.join(TMP, "probe_%d.py" % (abs(hash(code)) % 100000))
@@ -1887,25 +1829,20 @@ def run_py(code, timeout=30):
     last = errs[-1] if errs else (lines[-1] if lines else "")
     return r.returncode, last, raw
 
-
 def last_err_line(text):
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     return lines[-1] if lines else ""
 
-
 # 坑 10 用的顶层共享变量与顶层函数（进程池只认顶层函数）
 SHARED = {"n": 0}
-
 
 def bump_thread():
     SHARED["n"] += 1
     return SHARED["n"]
 
-
 def bump_proc():
     # 子进程里改的是它自己那份副本
     return SHARED["n"] + 1
-
 
 def main():
     print("=" * 70)
@@ -2139,7 +2076,6 @@ def main():
     print("Windows 记得 if __name__ == \"__main__\"、池子关了别再用、进程不共享内存。")
     print("=" * 70)
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -2301,10 +2237,8 @@ import day37_to_thread as T
 passed = []
 failed = []
 
-
 def check(cond, msg):
     (passed if cond else failed).append(msg)
-
 
 def main():
     # ================= 一、环境与任务模型 =================
@@ -2466,7 +2400,6 @@ def main():
         sys.exit(1)
     print("全部通过 ✓")
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -2514,12 +2447,10 @@ OUT_MD = os.path.join(HERE, "并发报告37.md")
 
 REPORT_ROUNDS = 300          # ChatService 压测轮数（75 轮 × 4 份，与 day37_chatservice.py 一致）
 
-
 def timed(fn, *args, **kwargs):
     t0 = time.perf_counter()
     r = fn(*args, **kwargs)
     return r, time.perf_counter() - t0
-
 
 def main():
     data = {"python": B.platform.python_version(), "cpu_count": os.cpu_count(),
@@ -2660,7 +2591,6 @@ def main():
     print("已写出：%s" % OUT_MD)
     print("已写出：%s" % OUT_JSON)
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -2704,6 +2634,8 @@ ChatService 5700 次：串行 1.891 秒 ｜ 线程池 2.193 ｜ 进程池 0.990 
 | `to_thread` vs 进程池 | `to_thread`：把同步函数丢后台线程，仍受 GIL 限制 | 进程池：独立解释器，绕开 GIL | 救事件循环用 `to_thread`，要真加速 CPU 用进程池 | ChatService：`to_thread` 9.7 ms（更慢） vs 进程池 1.93 倍 |
 
 ## 选型决策表（以后写代码照着选）
+
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（6/6）](/images/lessons/py-tech-stack/37-06.jpg)
 
 | 问题 | 答案 | 下一步 |
 |---|---|---|
@@ -2790,10 +2722,8 @@ import day37_to_thread as T
 passed = []
 failed = []
 
-
 def check(cond, msg):
     (passed if cond else failed).append(msg)
-
 
 def main():
     # 作业 2：COUNT=4 时 1/2/4 工人的耗时
@@ -2875,7 +2805,6 @@ def main():
             print("  ✗ " + m)
         sys.exit(1)
     print("全部通过 ✓")
-
 
 if __name__ == "__main__":
     main()

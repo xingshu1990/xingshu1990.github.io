@@ -21,11 +21,6 @@ lesson: 43
 > **本课图解**（点击可放大）
 
 ![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（1/6）](/images/lessons/py-tech-stack/43-git-01.jpg)
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（2/6）](/images/lessons/py-tech-stack/43-git-02.jpg)
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（3/6）](/images/lessons/py-tech-stack/43-git-03.jpg)
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（4/6）](/images/lessons/py-tech-stack/43-git-04.jpg)
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（5/6）](/images/lessons/py-tech-stack/43-git-05.jpg)
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（6/6）](/images/lessons/py-tech-stack/43-git-06.jpg)
 
 ---
 
@@ -36,6 +31,8 @@ lesson: 43
 上一课（第 42 课）的时间机器只装在自己电脑上：拍快照、看改动、退坏版本、开分支，全是单人操作。本课把机器接到「云端」：<mark class="term-hl">远程仓库</mark>长什么样、`origin` 是什么、`push -u` 的 `-u` 到底记了什么、`fetch` 与 `pull` 差在哪、两个人改同一行为什么会冲突、远程分支怎么删、怎么用 Python 把这些动作包成类。
 
 ## 生活化引入：你和同事的「共享文件夹」，为什么不能直接复制粘贴
+
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（2/6）](/images/lessons/py-tech-stack/43-git-02.jpg)
 
 设想你和同事小王一起做一份《周报模板》：
 
@@ -202,18 +199,15 @@ except Exception:
 同事邮箱 = "xiaowang@example.local"
 基准时间 = "2026-12-22T10:00:00+08:00"
 
-
 def 提交时间(分钟偏移):
     """第 n 次提交用第 n 分钟，先后顺序确定、指纹也确定。"""
     return 基准时间[:14] + "%02d:00+08:00" % 分钟偏移
-
 
 def 美化(文本):
     """把输出里的本机绝对路径换成短写法，课文更好读。"""
     t = 文本.replace(演示目录, "code/git远程43").replace(演示目录.replace("\\", "/"), "code/git远程43")
     t = t.replace(本目录, "code").replace(本目录.replace("\\", "/"), "code")
     return t.replace("\\", "/")
-
 
 def git(仓库, *参数, 时间=None, 允许失败=False, 额外环境=None):
     """在仓库里执行一条 git 命令，返回 (退出码, 输出文本)。"""
@@ -235,7 +229,6 @@ def git(仓库, *参数, 时间=None, 允许失败=False, 额外环境=None):
         raise RuntimeError("git 失败(%d)：%s\n%s" % (结果.returncode, " ".join(参数), 输出))
     return 结果.returncode, 输出
 
-
 def 写文件(仓库, 相对路径, 内容):
     完整 = os.path.join(仓库, 相对路径)
     上级 = os.path.dirname(完整)
@@ -245,11 +238,9 @@ def 写文件(仓库, 相对路径, 内容):
         f.write(内容)
     return 完整
 
-
 def 读文件(仓库, 相对路径):
     with open(os.path.join(仓库, 相对路径), encoding="utf-8") as f:
         return f.read()
-
 
 def 配置身份(仓库, 名字=作者名, 邮箱=作者邮箱):
     git(仓库, "config", "user.name", 名字)
@@ -257,7 +248,6 @@ def 配置身份(仓库, 名字=作者名, 邮箱=作者邮箱):
     git(仓库, "config", "core.autocrlf", "false")
     git(仓库, "config", "core.quotepath", "false")
     git(仓库, "config", "commit.gpgsign", "false")
-
 
 def 清空目录(路径):
     """逐文件清理一个目录（不整棵 rmtree，避免一次性删太多文件被安全护栏拦下）。"""
@@ -270,18 +260,15 @@ def 清空目录(路径):
             os.rmdir(os.path.join(根, x))
     os.rmdir(路径)
 
-
 def 清空演示目录():
     """只删 code/git远程43 这一个目录，再建空目录。"""
     清空目录(演示目录)
     os.makedirs(演示目录)
 
-
 def 建裸仓库():
     """在演示目录里建一个裸仓库，并把默认分支设成 main。"""
     git(演示目录, "init", "--bare", "-b", "main", "远程仓库43.git")
     return 远程仓库
-
 
 def 建本地仓库():
     """建本地仓库 43：两次提交，配好 origin，推送 main 并建立跟踪。"""
@@ -311,7 +298,6 @@ def 建本地仓库():
     git(本地仓库, "remote", "add", "origin", 远程地址)
     return 本地仓库
 
-
 def 建克隆仓库():
     """从裸仓库克隆一份，并把 origin 地址改成相对路径（方便输出可读）。"""
     if not os.path.exists(克隆仓库):
@@ -319,7 +305,6 @@ def 建克隆仓库():
         配置身份(克隆仓库)
         git(克隆仓库, "remote", "set-url", "origin", 远程地址)
     return 克隆仓库
-
 
 def 建同事仓库():
     """再克隆一份，扮演另一位同事（已存在就不重复克隆）。"""
@@ -329,11 +314,9 @@ def 建同事仓库():
         git(同事仓库, "remote", "set-url", "origin", 远程地址)
     return 同事仓库
 
-
 # 站与站之间有先后依赖：后面的脚本开头会自动把前面的脚本补跑一遍
 步骤顺序 = ["day43_remote.py", "day43_clone.py", "day43_fetch.py",
           "day43_conflict.py", "day43_branch.py", "day43_tool.py", "day43_handcalc.py", "day43_errors.py", "day43_check.py"]
-
 
 def 当前阶段():
     """读 .done 标记：0 表示只建好第 1 个脚本（day43_remote.py）的状态，-1 表示空。"""
@@ -344,7 +327,6 @@ def 当前阶段():
         return int(open(标记, encoding="utf-8").read().strip())
     except Exception:
         return -1
-
 
 def 确保到(脚本名):
     """保证演示目录处于「脚本名之前一步」的状态；不对就从头按顺序重跑（子进程跳过嵌套检查）。"""
@@ -365,12 +347,10 @@ def 确保到(脚本名):
         open(os.path.join(演示目录, ".done"), "w", encoding="utf-8").write(str(k))
     return 演示目录
 
-
 def 标记完成(脚本名):
     """脚本跑完后打标记，供下一次 确保到() 判断状态。"""
     if os.path.exists(演示目录):
         open(os.path.join(演示目录, ".done"), "w", encoding="utf-8").write(str(步骤顺序.index(脚本名)))
-
 
 def 标题(文本):
     print("\n===== " + 文本 + " =====")
@@ -387,6 +367,8 @@ def 标题(文本):
 ---
 
 ## 第 2 站：`day43_remote.py`——`remote add`、`push -u`、`branch -vv`、`ls-remote`（约 10 分钟）
+
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（3/6）](/images/lessons/py-tech-stack/43-git-03.jpg)
 
 ### 这一步解决什么问题
 
@@ -476,7 +458,6 @@ Everything up-to-date
 跑完应看到：推送前 `* main 986a69a v2：增加提及退款数`（无方括号）→ 推送后 `* main 986a69a [origin/main] v2：增加提及退款数`；`ls-remote` 两行都是 `986a69a9ddc3175ecaa19ba6da353280419422fd`；裸仓库顶层 7 项、`有 .git 子目录吗？ False`。
 
 ---
-
 
 ## 第 3 站：`day43_clone.py`——克隆、在克隆里提交并推送、原仓库拉回（约 10 分钟）
 
@@ -698,8 +679,9 @@ fetch 后 `本地 main： 04714b0`、`origin/main： 7014026`、`状态： ## ma
 
 ---
 
-
 ## 第 5 站：`day43_conflict.py`——推送被拒（non-fast-forward）、冲突、手工合并、再推送（约 14 分钟）
+
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（4/6）](/images/lessons/py-tech-stack/43-git-04.jpg)
 
 ### 这一步解决什么问题
 
@@ -781,7 +763,6 @@ print("提及退款：", 退款数)
 print("好评：", 好评数)
 差评数 = sum(1 for x in 留言 if "慢" in x or "差" in x)
 print("差评：", 差评数)
-
 
 ===== 6. 手工改好：留下想要的版本，删掉三行标记 → add → commit =====
 [main 07e3a1e] 合并：统一平均字数的输出文案
@@ -1031,7 +1012,6 @@ prune 后本地分支：
 
 ---
 
-
 ## 第 7 站：`day43_tool.py`——用 Python 把远程操作包成类 `远程协作`（约 10 分钟）
 
 ### 这一步解决什么问题
@@ -1150,7 +1130,6 @@ fetch 退出码 0：(无新内容)
 | d0afd15 | v5b：平均字数文案改成 字 |
 | d3ab6e3 | v5：平均字数文案改成 字/条 |
 
-
 协作日志43.md：659 字符 / 42 行
 回读一致： True
 
@@ -1195,6 +1174,8 @@ fetch 退出码 0：(无新内容)
 ---
 
 ## 第 8 站：`day43_handcalc.py`——手算 10 段：把仓库里的数字自己量出来（约 10 分钟）
+
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（5/6）](/images/lessons/py-tech-stack/43-git-05.jpg)
 
 ### 这一步解决什么问题
 
@@ -1314,7 +1295,6 @@ fetch 退出码 0：(无新内容)
 运行 `python day43_handcalc.py` 应打印 10 行 ①~⑩，最后 `已写入 code/手算43.json（10 项）`。打开 `code/手算43.json` 对照上面每个数字。
 
 ---
-
 
 ## 第 9 站：`day43_errors.py`——13 个坑现场复现（11 个报错 + 2 个静默坑，约 12 分钟）
 
@@ -1462,7 +1442,6 @@ Git 2.27+ 的行为：本地和远程**分叉**（各有新提交）时，`git p
 运行 `python day43_errors.py`，末尾应打印 `合计：13 个坑（报错 11 个，静默 2 个：坑 12、坑 13）` 与 `已写入 code/报错43.json`。打开 `code/报错43.json`，每条有 `编号 / 标题 / 命令 / 退出码 / 类型 / 首行 / 完整输出 / 说明` 8 个字段。
 
 ---
-
 
 ## 第 10 站：自检、作业与报告——`day43_check.py`、`day43_hw.py`、`_hw43_check.py`、`day43_report.py`（约 10 分钟）
 
@@ -1845,6 +1824,8 @@ clone 只复制提交历史、分支与对象，不复制源仓库的本地 .git
 下一站以 `编程/Python/进度/progress_tech.md` 的「下一站」为准（届时会更新）。按当前路线，Git 的本地与远程主链路已经走通：本地时间机器（第 42 课）→ 远程协作（第 43 课）；接下来进入 Git 进阶协作流程（Pull Request / 分支保护 / 标签发布 / 冲突预防），或者按进度文件切到下一模块。
 
 ## 掌握情况自检清单
+
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（6/6）](/images/lessons/py-tech-stack/43-git-06.jpg)
 
 - [ ] **最小闭环**：`python day43_remote.py` 看到 `[origin/main]` 跟踪标记与 `ls-remote` 两行 `986a69a…` 是否记住
 - [ ] **三个概念**：远程仓库 = 地址 + 分支指针；裸仓库没有工作区；`origin/main` 是上次通信时的快照 是否分清

@@ -12,17 +12,6 @@ tags:
 lesson: 31
 ---
 
-> **本课图解**（点击可放大）
-
-![第31课 · 快速排序（1/6）](/images/lessons/python-algorithm/31-01.jpg)
-![第31课 · 快速排序（2/6）](/images/lessons/python-algorithm/31-02.jpg)
-![第31课 · 快速排序（3/6）](/images/lessons/python-algorithm/31-03.jpg)
-![第31课 · 快速排序（4/6）](/images/lessons/python-algorithm/31-04.jpg)
-![第31课 · 快速排序（5/6）](/images/lessons/python-algorithm/31-05.jpg)
-![第31课 · 快速排序（6/6）](/images/lessons/python-algorithm/31-06.jpg)
-
----
-
 > 学习路线：Python 编程基础（已完成）→ 数据结构与算法基础（已完成）→ **常见算法与设计思想（第三阶段，进行中）**
 > 学员背景：高中学历 / 零编程基础 / 非计算机行业 / 数学与英语较弱（讲解生活化、术语翻译）。
 > 承接第 26—30 课：查找 + 冒泡、选择、插入三种 O(n²) 排序已完成。快速排序是第一个突破 O(n²) 的排序，靠「分区 + [递归](/python-algorithm/35/)」把平均比较次数压到 O(n log n)，为下一课[归并排序](/python-algorithm/32/)打底。
@@ -49,6 +38,8 @@ lesson: 31
 
 ## 二、本课知识地图
 
+![第31课 · 快速排序（1/6）](/images/lessons/python-algorithm/31-01.jpg)
+
 ```
 生活场景：给一排学生按身高排队——挑标杆，矮的站左、高的站右
         │
@@ -66,6 +57,8 @@ lesson: 31
 ---
 
 ## 三、生活化引入：给一群人按身高排队
+
+![第31课 · 快速排序（2/6）](/images/lessons/python-algorithm/31-02.jpg)
 
 老师要给一排学生按身高从矮到高排队。有没有比「从头一个个比」更快的办法？
 
@@ -106,6 +99,8 @@ lesson: 31
 
 ## 五、Python 完整实现
 
+![第31课 · 快速排序（3/6）](/images/lessons/python-algorithm/31-03.jpg)
+
 ```python
 def partition(items, low, high):
     """把 items[low..high] 按基准分成两堆，返回 (基准最终下标, 比较次数)。"""
@@ -119,7 +114,6 @@ def partition(items, low, high):
             items[i], items[j] = items[j], items[i]   # 交换：把它挪到小区域
     items[i + 1], items[high] = items[high], items[i + 1]  # 基准放到两堆中间
     return i + 1, compares       # i+1 就是基准归位后的最终下标
-
 
 def quick_sort(items, low=0, high=None, counter=None):
     """快速排序（原地）；counter 是长度为 1 的列表，累计比较次数。"""
@@ -169,6 +163,8 @@ def quick_sort(items, low=0, high=None, counter=None):
 ---
 
 ## 七、时间复杂度分析
+
+![第31课 · 快速排序（4/6）](/images/lessons/python-algorithm/31-04.jpg)
 
 **比较次数 = 每层扫描次数之和**。每层分区要把这段从头扫到尾一遍：
 
@@ -229,6 +225,8 @@ python 第31课_快速排序.py
 ---
 
 ## 九、实际应用场景
+
+![第31课 · 快速排序（5/6）](/images/lessons/python-algorithm/31-05.jpg)
 
 - **Python 内置 `sorted()` / `list.sort()`**：底层是 Timsort（归并 + 插入的混合），不是纯快速排序，但快速排序的思想（分治、平均 O(n log n)）是高级排序的基石。
 - **大部分通用排序库**：C 的 `qsort`、Java `Arrays.sort` 的旧实现等都基于快速排序或其变体，因为平均性能好、原地排序省内存。
@@ -293,6 +291,8 @@ for j in range(low, high):
 ---
 
 ## 十二、三种 O(n²) + 快速排序 总对比
+
+![第31课 · 快速排序（6/6）](/images/lessons/python-algorithm/31-06.jpg)
 
 | 排序 | 平均时间 | 最坏时间 | 空间 | 稳定性 | 一句话特点 |
 |---|---|---|---|---|---|

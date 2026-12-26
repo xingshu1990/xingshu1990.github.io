@@ -12,8 +12,6 @@ tags:
 lesson: 26
 ---
 
-> **本课图解**（点击可放大）
-
 ![第26课 线性查找（顺序查找）（1/1）](/images/lessons/python-algorithm/26-01.jpg)
 
 ---

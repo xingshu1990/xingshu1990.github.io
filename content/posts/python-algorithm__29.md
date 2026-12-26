@@ -12,17 +12,6 @@ tags:
 lesson: 29
 ---
 
-> **本课图解**（点击可放大）
-
-![第29课 · 选择排序（1/6）](/images/lessons/python-algorithm/29-01.jpg)
-![第29课 · 选择排序（2/6）](/images/lessons/python-algorithm/29-02.jpg)
-![第29课 · 选择排序（3/6）](/images/lessons/python-algorithm/29-03.jpg)
-![第29课 · 选择排序（4/6）](/images/lessons/python-algorithm/29-04.jpg)
-![第29课 · 选择排序（5/6）](/images/lessons/python-algorithm/29-05.jpg)
-![第29课 · 选择排序（6/6）](/images/lessons/python-algorithm/29-06.jpg)
-
----
-
 > 学习路线：Python 编程基础（已完成）→ 数据结构与算法基础（已完成）→ **常见算法与设计思想（第三阶段，进行中）**
 > 学员背景：高中学历 / 零编程基础 / 非计算机行业 / 数学与英语较弱（讲解生活化、术语翻译）。
 > 承接[第 28 课](/python-algorithm/28/)[冒泡排序](/python-algorithm/28/)：冒泡是「相邻两两比、大的往右冒」；选择排序是「每轮挑最小的、放到前面」。两者都是 O(n²)，但交换次数差别很大。
@@ -49,6 +38,8 @@ lesson: 29
 
 ## 二、本课知识地图
 
+![第29课 · 选择排序（1/6）](/images/lessons/python-algorithm/29-01.jpg)
+
 ```
 生活场景：给奶茶价目牌从便宜到贵排队
         │
@@ -66,6 +57,8 @@ lesson: 29
 ---
 
 ## 三、生活化引入：给奶茶价目牌排队
+
+![第29课 · 选择排序（2/6）](/images/lessons/python-algorithm/29-02.jpg)
 
 货架上 5 杯奶茶的价格乱着放：`[5, 3, 8, 4, 2]`（单位：十元）。要排成从便宜到贵。
 
@@ -95,6 +88,8 @@ lesson: 29
 ---
 
 ## 五、Python 完整实现
+
+![第29课 · 选择排序（3/6）](/images/lessons/python-algorithm/29-03.jpg)
 
 ```python
 def selection_sort(items):
@@ -147,6 +142,8 @@ def selection_sort(items):
 ---
 
 ## 七、运行结果
+
+![第29课 · 选择排序（4/6）](/images/lessons/python-algorithm/29-04.jpg)
 
 完整代码：`第29课_选择排序.py`
 
@@ -207,6 +204,8 @@ python 第29课_选择排序.py
 
 ## 九、稳定性：一个容易忽略的区别
 
+![第29课 · 选择排序（5/6）](/images/lessons/python-algorithm/29-05.jpg)
+
 **稳定排序**是什么：如果两条数据排在关键值上相同（比如两杯都是 10 元），排完之后它们的**先后顺序保持不变**，就叫稳定。
 
 实测（按价格排，只比价格）：
@@ -238,6 +237,8 @@ python 第29课_选择排序.py
 ---
 
 ## 十一、常见错误与解决方法
+
+![第29课 · 选择排序（6/6）](/images/lessons/python-algorithm/29-06.jpg)
 
 三个错误都实际跑过，报错原文逐字核对：
 
