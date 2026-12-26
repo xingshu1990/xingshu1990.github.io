@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """把文章首图的整张巨图切成竖排多片 WebP（解决 iOS 大图降采样模糊）。
 - 按横向空白带切块（取最宽 N-1 条空白带，默认 6 块）
-- 每片按自身内容宽裁白，缩到目标宽（默认 2000px）
+- 每片按自身内容宽裁白，缩到目标宽（默认 2000px），再折叠片内多余垂直空白列
 - 输出 static/images/lessons/<系列>/<slug>-<i>.webp，WebP quality 82
 用法:
   python tools/slice_images.py --test <png> <outdir>   # 单张试切
@@ -12,6 +12,7 @@
 import io, glob, os, re, sys, json
 import numpy as np
 from PIL import Image
+from compact_slices import compact
 
 POSTS = r"D:\hugo\blog\content\posts"
 STATIC = r"D:\hugo\blog\static"
@@ -62,6 +63,8 @@ def slice_png(png_path, out_dir, prefix, width=W, quality=Q, blocks=BLOCKS, gap=
         h = max(1, round(crop.height * width / crop.width))
         r = crop.resize((width, h), Image.LANCZOS)
         del crop
+        # 折叠切片内多余留白（右侧/卡片间），减少宽度并提升手机端字号
+        r, _ = compact(r)
         n = len(out) + 1
         fp = os.path.join(out_dir, "%s-%02d.webp" % (prefix, n))
         r.save(fp, format="WEBP", quality=quality, method=6)
