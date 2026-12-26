@@ -336,3 +336,28 @@ html[data-theme-mode="dark"] .single .content mark.term-hl {
   background-color: #4a3b12;
   color: #ffe9a8;
 }
+
+/* 11. iPhone 竖屏：压缩 Cookie 提示条高度，避免遮挡首屏正文 */
+@media (max-width: 414px) and (orientation: portrait) {
+  .cc-window.cc-banner {
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .cc-window .cc-message {
+    margin-bottom: 6px;
+  }
+  .cc-window.cc-banner .cc-compliance {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .cc-window.cc-banner .cc-btn {
+    padding: 5px 14px;
+    min-width: 0;
+  }
+  .cc-window.cc-banner .cc-link {
+    padding: 0 6px;
+  }
+}
