@@ -12,7 +12,7 @@ tags:
 lesson: 26
 ---
 
-![第26课 线性查找（顺序查找）（1/1）](/images/lessons/python-algorithm/26-01.jpg)
+![第26课 线性查找（顺序查找）（1/1）](/images/lessons/python-algorithm/26-01.webp)
 
 ---
 

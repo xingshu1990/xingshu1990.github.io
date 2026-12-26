@@ -12,7 +12,7 @@ tags:
 lesson: 25
 ---
 
-![第25课｜图及其基本表示（1/1）](/images/lessons/python-algorithm/25-01.jpg)
+![第25课｜图及其基本表示（1/1）](/images/lessons/python-algorithm/25-01.webp)
 
 ---
 

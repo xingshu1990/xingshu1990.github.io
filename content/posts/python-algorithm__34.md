@@ -37,7 +37,7 @@ lesson: 34
 
 ## 二、本课知识地图
 
-![第 34 课：滑动窗口（1/6）](/images/lessons/python-algorithm/34-01.jpg)
+![第 34 课：滑动窗口（1/6）](/images/lessons/python-algorithm/34-01.webp)
 
 ```
 生活场景：奶茶店订单流（按时间排成一列）
@@ -61,7 +61,7 @@ lesson: 34
 
 ## 三、生活化引入：奶茶店的三类问题
 
-![第 34 课：滑动窗口（2/6）](/images/lessons/python-algorithm/34-02.jpg)
+![第 34 课：滑动窗口（2/6）](/images/lessons/python-algorithm/34-02.webp)
 
 把一天的订单按时间排成一列：`珍珠奶茶、冰美式、柠檬水、冰美式…`。老板常问三类问题：
 
@@ -103,7 +103,7 @@ left=2, right=4 -> 窗口 ['柠檬水', '热可可', '抹茶拿铁']
 
 ## 五、核心知识二：固定长度窗口（连续 k 天营业额）
 
-![第 34 课：滑动窗口（3/6）](/images/lessons/python-algorithm/34-03.jpg)
+![第 34 课：滑动窗口（3/6）](/images/lessons/python-algorithm/34-03.webp)
 
 ### 1. 暴力做法为什么慢
 
@@ -199,7 +199,7 @@ def longest_unique_window(items):
 
 ## 七、核心知识四：可变窗口求最短（最短达标营业额）
 
-![第 34 课：滑动窗口（4/6）](/images/lessons/python-algorithm/34-04.jpg)
+![第 34 课：滑动窗口（4/6）](/images/lessons/python-algorithm/34-04.webp)
 
 ### 1. 问题
 
@@ -279,7 +279,7 @@ def min_len_reaching_target(amounts, target):
 
 ## 九、边界情况
 
-![第 34 课：滑动窗口（5/6）](/images/lessons/python-algorithm/34-05.jpg)
+![第 34 课：滑动窗口（5/6）](/images/lessons/python-algorithm/34-05.webp)
 
 窗口算法最容易在边界翻车。本课统一处理：
 
@@ -310,7 +310,7 @@ def min_len_reaching_target(amounts, target):
 
 ## 十一、常见错误与解决方法
 
-![第 34 课：滑动窗口（6/6）](/images/lessons/python-algorithm/34-06.jpg)
+![第 34 课：滑动窗口（6/6）](/images/lessons/python-algorithm/34-06.webp)
 
 ### 错误 1：固定窗口 range 上界写成 `len+1`，多滑一格越界
 

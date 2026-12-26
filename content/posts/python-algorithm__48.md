@@ -32,7 +32,7 @@ lesson: 48
 
 ## 二、本课知识地图与难度分层
 
-![第48课 大规模数据处理 概念图解（1/6）](/images/lessons/python-algorithm/48-01.jpg)
+![第48课 大规模数据处理 概念图解（1/6）](/images/lessons/python-algorithm/48-01.webp)
 
 
 | 层次 | 内容 | 本课要求 |
@@ -46,7 +46,7 @@ lesson: 48
 
 ## 三、生活化引入：财务室盘点一卡车单据
 
-![第48课 大规模数据处理 概念图解（2/6）](/images/lessons/python-algorithm/48-02.jpg)
+![第48课 大规模数据处理 概念图解（2/6）](/images/lessons/python-algorithm/48-02.webp)
 
 
 年底财务室拉来 **20 万张小票**，要算出每个城市的销售额。有三种做法：
@@ -61,7 +61,7 @@ lesson: 48
 
 ## 四、核心知识讲解
 
-![第48课 大规模数据处理 概念图解（3/6）](/images/lessons/python-algorithm/48-03.jpg)
+![第48课 大规模数据处理 概念图解（3/6）](/images/lessons/python-algorithm/48-03.webp)
 
 
 ### 4.1 为什么 5.23MB 的文件读进内存会占 22.6MB？
@@ -150,7 +150,7 @@ checkpoint 文件（本课是 JSON）里必须存**三样东西**，少一样都
 
 ## 五、Python 完整代码与逐段解析
 
-![第48课 大规模数据处理 概念图解（4/6）](/images/lessons/python-algorithm/48-04.jpg)
+![第48课 大规模数据处理 概念图解（4/6）](/images/lessons/python-algorithm/48-04.webp)
 
 
 完整源码文件（本页底部下载卡片可下载）：`第48课_大规模数据处理.py`（462 行，6 段演示，所有演示文件均生成在 `tempfile.TemporaryDirectory()` 系统临时目录中，程序结束自动删除，不在你的工作目录留垃圾文件）。
@@ -231,7 +231,7 @@ with open(path, "rb") as f:        # rb = 二进制只读
 
 ## 七、真实运行结果（Python 3.13.14，退出码 0）
 
-![第48课 大规模数据处理 概念图解（5/6）](/images/lessons/python-algorithm/48-05.jpg)
+![第48课 大规模数据处理 概念图解（5/6）](/images/lessons/python-algorithm/48-05.webp)
 
 
 以下为本次实跑逐字核对的真实输出（耗时数字为单次实测值）：
@@ -303,7 +303,7 @@ DONE 总销售额=75582602 元；城市 Top3：[('北京', 12701710), ('上海',
 
 ## 九、常见错误与解决方法（3 个全部实测复现）
 
-![第48课 大规模数据处理 概念图解（6/6）](/images/lessons/python-algorithm/48-06.jpg)
+![第48课 大规模数据处理 概念图解（6/6）](/images/lessons/python-algorithm/48-06.webp)
 
 
 | 编号 | 类型 | 错误写法 | 真实后果 | 正解 |

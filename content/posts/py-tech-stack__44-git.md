@@ -20,7 +20,7 @@ lesson: 44
 
 > **本课图解**（点击可放大）
 
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（1/6）](/images/lessons/py-tech-stack/44-git-01.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（1/6）](/images/lessons/py-tech-stack/44-git-01.webp)
 
 ---
 
@@ -113,7 +113,7 @@ Git 里对应的三样东西：
 
 ## 第 1 站：分支保护钩子——给 main 装一扇只认「PR 合并提交」的门
 
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（2/6）](/images/lessons/py-tech-stack/44-git-02.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（2/6）](/images/lessons/py-tech-stack/44-git-02.webp)
 
 ### 这一步解决什么问题
 
@@ -224,7 +224,7 @@ v1.0.0 对象类型： tag ｜ HEAD： 59f5c12
 
 ## 第 2 站：Pull Request 最小闭环——一张单从提出到合并
 
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（3/6）](/images/lessons/py-tech-stack/44-git-03.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（3/6）](/images/lessons/py-tech-stack/44-git-03.webp)
 
 ### 这一步解决什么问题
 
@@ -360,7 +360,7 @@ PR #2 状态： 已关闭 ｜ 提交： 57cae5b
 
 ## 第 3 站：标签发布——版本文件先对齐，再打附注标签 v1.1.0
 
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（4/6）](/images/lessons/py-tech-stack/44-git-04.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（4/6）](/images/lessons/py-tech-stack/44-git-04.webp)
 
 ### 这一步解决什么问题
 
@@ -565,7 +565,7 @@ Successfully rebased and updated refs/heads/feature/改版本.
 
 ## 第 5 站：cherry-pick——把 main 上的修复「摘」到维护分支发补丁版
 
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（5/6）](/images/lessons/py-tech-stack/44-git-05.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（5/6）](/images/lessons/py-tech-stack/44-git-05.webp)
 
 ### 这一步解决什么问题
 
@@ -752,7 +752,7 @@ PR #1：09:10 提交 → 09:15 合并 = 5 分钟；PR #3：09:40 提交 → 09:5
 
 ## 第 8 站：13 个坑现场复现（11 个报错 + 2 个静默）
 
-![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（6/6）](/images/lessons/py-tech-stack/44-git-06.jpg)
+![第44课｜Git 协作进阶：Pull Request、分支保护与标签发布——从「（6/6）](/images/lessons/py-tech-stack/44-git-06.webp)
 
 `day44_errors.py` 在独立目录 `code/git报错44/` 里重建了一套「报错远程44.git（同款钩子）+ 报错学员44 + 报错机器人44」，把 13 个坑逐个踩一遍，写进 `报错44.json`。**报错坑**有非 0 退出码和提示；**静默坑**退出码 0、屏幕一片祥和，但结果已经错了——这种坑最贵。
 

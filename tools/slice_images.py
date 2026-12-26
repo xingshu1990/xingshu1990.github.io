@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""把文章首图的整张巨图切成竖排多片 JPEG（解决 iOS 大图降采样模糊）。
+"""把文章首图的整张巨图切成竖排多片 WebP（解决 iOS 大图降采样模糊）。
 - 按横向空白带切块（取最宽 N-1 条空白带，默认 6 块）
 - 每片按自身内容宽裁白，缩到目标宽（默认 2000px）
-- 输出 static/images/lessons/<系列>/<slug>-<i>.jpg，JPEG quality 92
+- 输出 static/images/lessons/<系列>/<slug>-<i>.webp，WebP quality 82
 用法:
-  python _slice_images.py --test <png> <outdir>   # 单张试切
-  python _slice_images.py --apply [--width 2000]  # 全站切图并改文章引用
-  python _slice_images.py --report                # 只统计
+  python tools/slice_images.py --test <png> <outdir>   # 单张试切
+  python tools/slice_images.py --apply [--width 2000]  # 全站切图并改文章引用
+  python tools/slice_images.py --report                # 只统计
+  python tools/slice_images.py --post <md>             # 单篇切图（定时任务用）
 """
 import io, glob, os, re, sys, json
 import numpy as np
@@ -15,7 +16,7 @@ from PIL import Image
 POSTS = r"D:\hugo\blog\content\posts"
 STATIC = r"D:\hugo\blog\static"
 W = 2000
-Q = 92
+Q = 82
 BLOCKS = 6
 GAP = 20
 
@@ -62,8 +63,8 @@ def slice_png(png_path, out_dir, prefix, width=W, quality=Q, blocks=BLOCKS, gap=
         r = crop.resize((width, h), Image.LANCZOS)
         del crop
         n = len(out) + 1
-        fp = os.path.join(out_dir, "%s-%02d.jpg" % (prefix, n))
-        r.save(fp, format="JPEG", quality=quality, optimize=True)
+        fp = os.path.join(out_dir, "%s-%02d.webp" % (prefix, n))
+        r.save(fp, format="WEBP", quality=quality, method=6)
         out.append((fp, r.size, os.path.getsize(fp)))
         del r
     del sa, nw_s, small, im
@@ -97,7 +98,7 @@ def process_post(p, img):
     rel = img.lstrip("/")            # images/lessons/<系列>/<slug>.png
     out_dir = os.path.dirname(os.path.join(STATIC, rel.replace("/", os.sep)))
     prefix = os.path.splitext(os.path.basename(rel))[0]
-    if os.path.exists(os.path.join(out_dir, prefix + "-01.jpg")):
+    if os.path.exists(os.path.join(out_dir, prefix + "-01.webp")):
         print("ALREADY", prefix)
         return 0
     parts = slice_png(fp, out_dir, prefix)
@@ -109,7 +110,7 @@ def process_post(p, img):
     alt = m.group(1)
     base = "/images/lessons/" + os.path.dirname(rel.split("images/lessons/")[1]).replace(os.sep, "/") + "/" + prefix
     new_imgs = "\n".join(
-        "![%s（%d/%d）](%s-%02d.jpg)" % (alt, k + 1, len(parts), base, k + 1)
+        "![%s（%d/%d）](%s-%02d.webp)" % (alt, k + 1, len(parts), base, k + 1)
         for k in range(len(parts)))
     s2 = s[:m.start()] + new_imgs + s[m.end():]
     io.open(p, "w", encoding="utf-8", newline="\n").write(s2)

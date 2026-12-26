@@ -19,7 +19,7 @@ lesson: 38
 
 > **本课图解**（点击可放大）
 
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（1/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-01.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（1/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-01.webp)
 
 ---
 
@@ -85,7 +85,7 @@ lesson: 38
 
 ## 英语小课堂：SQL 关键字怎么读、什么意思（先认脸，后面天天见）
 
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（2/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-02.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（2/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-02.webp)
 
 | 关键字 | 读音提示 | 直译 | 一句话用途 |
 |---|---|---|---|
@@ -567,7 +567,7 @@ SQLite 只有 5 种「类型亲和性」（storage class，存储类别），比
 
 ## 第 3 步：增删改查（CRUD）——四句话 + 一条安全底线（约 12 分钟）
 
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（3/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-03.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（3/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-03.webp)
 
 ### 这一步解决什么问题
 
@@ -1624,7 +1624,7 @@ FROM 留言 LEFT JOIN 回复 ON 留言.编号 = 回复.留言编号 WHERE 回复
 
 ## 第 6 步：事务——要么全成，要么全不成（约 12 分钟）
 
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（4/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-04.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（4/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-04.webp)
 
 ### 这一步解决什么问题
 
@@ -2623,7 +2623,7 @@ print(rows)
 
 ## 第 9 步：数学手算——9 段小账，把数据库的数字算明白（约 10 分钟）
 
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（5/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-05.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（5/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-05.webp)
 
 ### 这一步解决什么问题
 
@@ -3938,7 +3938,7 @@ LIMIT 3
 
 ## 下一站
 
-![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（6/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-06.jpg)
+![第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带（6/6）](/images/lessons/py-tech-stack/38-sqlite-sqlite3-06.webp)
 
 **Python 进阶③：SQL 进阶与项目接入**——多列分组、子查询、视图、把「连接 + 参数化查询」封装成函数 / 类，并把第 32 课的留言小助手接上 SQLite 历史记录（以届时 `progress_tech.md` 的「下一站」为准）。
 

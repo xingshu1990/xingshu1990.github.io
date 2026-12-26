@@ -38,7 +38,7 @@ lesson: 31
 
 ## 二、本课知识地图
 
-![第31课 · 快速排序（1/6）](/images/lessons/python-algorithm/31-01.jpg)
+![第31课 · 快速排序（1/6）](/images/lessons/python-algorithm/31-01.webp)
 
 ```
 生活场景：给一排学生按身高排队——挑标杆，矮的站左、高的站右
@@ -58,7 +58,7 @@ lesson: 31
 
 ## 三、生活化引入：给一群人按身高排队
 
-![第31课 · 快速排序（2/6）](/images/lessons/python-algorithm/31-02.jpg)
+![第31课 · 快速排序（2/6）](/images/lessons/python-algorithm/31-02.webp)
 
 老师要给一排学生按身高从矮到高排队。有没有比「从头一个个比」更快的办法？
 
@@ -99,7 +99,7 @@ lesson: 31
 
 ## 五、Python 完整实现
 
-![第31课 · 快速排序（3/6）](/images/lessons/python-algorithm/31-03.jpg)
+![第31课 · 快速排序（3/6）](/images/lessons/python-algorithm/31-03.webp)
 
 ```python
 def partition(items, low, high):
@@ -164,7 +164,7 @@ def quick_sort(items, low=0, high=None, counter=None):
 
 ## 七、时间复杂度分析
 
-![第31课 · 快速排序（4/6）](/images/lessons/python-algorithm/31-04.jpg)
+![第31课 · 快速排序（4/6）](/images/lessons/python-algorithm/31-04.webp)
 
 **比较次数 = 每层扫描次数之和**。每层分区要把这段从头扫到尾一遍：
 
@@ -226,7 +226,7 @@ python 第31课_快速排序.py
 
 ## 九、实际应用场景
 
-![第31课 · 快速排序（5/6）](/images/lessons/python-algorithm/31-05.jpg)
+![第31课 · 快速排序（5/6）](/images/lessons/python-algorithm/31-05.webp)
 
 - **Python 内置 `sorted()` / `list.sort()`**：底层是 Timsort（归并 + 插入的混合），不是纯快速排序，但快速排序的思想（分治、平均 O(n log n)）是高级排序的基石。
 - **大部分通用排序库**：C 的 `qsort`、Java `Arrays.sort` 的旧实现等都基于快速排序或其变体，因为平均性能好、原地排序省内存。
@@ -292,7 +292,7 @@ for j in range(low, high):
 
 ## 十二、三种 O(n²) + 快速排序 总对比
 
-![第31课 · 快速排序（6/6）](/images/lessons/python-algorithm/31-06.jpg)
+![第31课 · 快速排序（6/6）](/images/lessons/python-algorithm/31-06.webp)
 
 | 排序 | 平均时间 | 最坏时间 | 空间 | 稳定性 | 一句话特点 |
 |---|---|---|---|---|---|

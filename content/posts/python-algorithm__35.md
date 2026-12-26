@@ -37,7 +37,7 @@ lesson: 35
 
 ## 二、本课知识地图
 
-![第 35 课：递归（1/6）](/images/lessons/python-algorithm/35-01.jpg)
+![第 35 课：递归（1/6）](/images/lessons/python-algorithm/35-01.webp)
 
 ```
 生活场景：套娃 / 查家谱 / 订单里套订单
@@ -62,7 +62,7 @@ lesson: 35
 
 ## 三、生活化引入：套娃、查家谱、套订单
 
-![第 35 课：递归（2/6）](/images/lessons/python-algorithm/35-02.jpg)
+![第 35 课：递归（2/6）](/images/lessons/python-algorithm/35-02.webp)
 
 三个生活场景，藏着同一件事：
 
@@ -112,7 +112,7 @@ countdown(5)
 
 ## 五、核心知识二：递归的两块骨架（阶乘）
 
-![第 35 课：递归（3/6）](/images/lessons/python-algorithm/35-03.jpg)
+![第 35 课：递归（3/6）](/images/lessons/python-algorithm/35-03.webp)
 
 **阶乘**（factorial）：`n!` 表示从 1 乘到 n。
 - `1! = 1`
@@ -204,7 +204,7 @@ factorial_trace(3)
 
 ## 七、核心知识四：递归不一定更快（斐波那契）
 
-![第 35 课：递归（4/6）](/images/lessons/python-algorithm/35-04.jpg)
+![第 35 课：递归（4/6）](/images/lessons/python-algorithm/35-04.webp)
 
 递归很优雅，但不代表快。看一个经典反例——斐波那契数列：
 
@@ -265,7 +265,7 @@ fib(10) = 递归 55 / 循环 55，递归调用 177 次
 
 ## 九、边界情况
 
-![第 35 课：递归（5/6）](/images/lessons/python-algorithm/35-05.jpg)
+![第 35 课：递归（5/6）](/images/lessons/python-algorithm/35-05.webp)
 
 递归最容易在"基线"和"参数"上翻车。本课统一处理：
 
@@ -295,7 +295,7 @@ Python 默认递归深度上限约 1000 层。到不了基线还一直调，就�
 
 ## 十一、常见错误与解决方法
 
-![第 35 课：递归（6/6）](/images/lessons/python-algorithm/35-06.jpg)
+![第 35 课：递归（6/6）](/images/lessons/python-algorithm/35-06.webp)
 
 ### 错误 1：漏掉基线条件，无限递归
 

@@ -30,7 +30,7 @@ lesson: 46
 
 ## 二、本课知识地图
 
-![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（1/6）](/images/lessons/python-algorithm/46-01.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（1/6）](/images/lessons/python-algorithm/46-01.webp)
 
 | 顺序 | 知识点 | 解决什么问题 |
 |---|---|---|
@@ -46,7 +46,7 @@ lesson: 46
 
 ## 三、生活化引入：一个人挨个烧水，和同时开几个锅
 
-![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（2/6）](/images/lessons/python-algorithm/46-02.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（2/6）](/images/lessons/python-algorithm/46-02.webp)
 
 假设你要准备一桌饭：烧水、洗菜、切肉各要 10 分钟。
 
@@ -98,7 +98,7 @@ th.join()    # 3. 等待：主线程卡在这里，直到 th 干完
 
 ## 六、核心知识三：GIL 与两类任务
 
-![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（3/6）](/images/lessons/python-algorithm/46-03.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（3/6）](/images/lessons/python-algorithm/46-03.webp)
 
 **GIL（Global Interpreter Lock，全局解释器锁）**：CPython 解释器里的一把锁，规定**同一时刻只允许一个线程执行 Python 字节码**。
 
@@ -174,7 +174,7 @@ python 第46课_并发与多线程.py
 
 ## 十、逐段代码解析
 
-![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（5/6）](/images/lessons/python-algorithm/46-05.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（5/6）](/images/lessons/python-algorithm/46-05.webp)
 
 | 段 | 内容 | 关键语句 |
 |---|---|---|
@@ -203,7 +203,7 @@ python 第46课_并发与多线程.py
 
 ## 十二、运行结果（真实输出，逐字核对）
 
-![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（6/6）](/images/lessons/python-algorithm/46-06.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（6/6）](/images/lessons/python-algorithm/46-06.webp)
 
 环境：Python 3.13.14，退出码 0。
 
@@ -270,7 +270,7 @@ python 第46课_并发与多线程.py
 
 ## 十四、常见错误与解决方法（实测：3 个全为静默错）
 
-![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（4/6）](/images/lessons/python-algorithm/46-04.jpg)
+![第 46 课 · 并发与多线程（第四阶段 · 算法优化与综合应用 · 第 5 课（4/6）](/images/lessons/python-algorithm/46-04.webp)
 
 | 错误 | 现象（实测） | 原因 | 解决 |
 |---|---|---|---|

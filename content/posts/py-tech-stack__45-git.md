@@ -20,7 +20,7 @@ lesson: 45
 
 > **本课图解**（点击可放大）
 
-![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （1/6）](/images/lessons/py-tech-stack/45-git-01.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （1/6）](/images/lessons/py-tech-stack/45-git-01.webp)
 
 ---
 
@@ -696,7 +696,7 @@ git log --oneline main..upstream/main         # 具体落后哪几个
 
 ## 第 3 站：两边各改了怎么办（分叉）——`rebase` 与 `--force-with-lease`
 
-![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （3/6）](/images/lessons/py-tech-stack/45-git-03.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （3/6）](/images/lessons/py-tech-stack/45-git-03.webp)
 
 ### 这一步解决什么问题
 
@@ -987,7 +987,7 @@ PR（Pull Request）在 Git 层面并不神秘，就是**一个叫 `refs/pull/N/
 
 ## 第 5 站：交互式 rebase（`rebase -i`）——把五遍草稿抄成一份定稿
 
-![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （4/6）](/images/lessons/py-tech-stack/45-git-04.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （4/6）](/images/lessons/py-tech-stack/45-git-04.webp)
 
 ### 这一步解决什么问题
 
@@ -1430,7 +1430,7 @@ git(仓库, "switch", "main")
 **为什么树指纹相同这么重要？** `树指纹`（`HEAD^{tree}`）只由「最终文件内容和文件名」决定，跟历史里有几个提交无关。5 个提交压成 2 个，树指纹一字不变，就证明**我们只改写了「历史怎么讲」，没有动「最终代码是什么」**。这是 rebase -i 最值钱的性质：让历史干净，同时保证功能不变。
 ## 第 7 站：本地 Git Hook——交单前先自己过三道自查
 
-![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （5/6）](/images/lessons/py-tech-stack/45-git-05.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （5/6）](/images/lessons/py-tech-stack/45-git-05.webp)
 
 ### 这一步解决什么问题
 
@@ -1717,7 +1717,7 @@ git(仓库, "switch", "main")
 尝试 07（`git commit --no-verify`）和尝试 08（`git config --unset core.hooksPath`）都让坏文件成功提交了。这不是 bug，而是**本地钩子的定位**：它归提交者自己管，是「提醒和便利」，不是「强制门禁」。真正不可绕过的闸门必须放在服务端（第 44 课的 `pre-receive`）或 CI 上。所以团队的正确姿势是两层：**服务端兜底强制 + 本地钩子提前提醒**，`.githooks/` + `core.hooksPath` 让每个成员 clone 后能一键启用同一套自查。
 ## 第 8 站：把流程收进 Python 类——`Fork同步` / `提交整理` / `本地钩子`
 
-![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （2/6）](/images/lessons/py-tech-stack/45-git-02.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （2/6）](/images/lessons/py-tech-stack/45-git-02.webp)
 
 ### 这一步解决什么问题
 
@@ -2036,7 +2036,7 @@ print("\n  协作日志45.md：%d 字符 / %d 行" % (len(日志文本), len(日
 `Fork同步.同步()` 先读 `状态()`（本地落后/领先上游各多少）：都 0 就直接返回「已对齐，无需同步」；`方式='rebase'` 走 `git rebase upstream/main`；`方式='merge'` 走 `git merge --ff-only upstream/main`（本地有分叉提交时 `--ff-only` 会拒绝，逼你改用 rebase）。把「先看状态再决定动作」写进代码，比记命令更可靠。
 ## 第 9 站：手算 10 段 + 13 个坑 + 自检 + 作业 + 报告
 
-![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （6/6）](/images/lessons/py-tech-stack/45-git-06.jpg)
+![第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 （6/6）](/images/lessons/py-tech-stack/45-git-06.webp)
 
 ### 手算 10 段（数学薄弱处逐段展开，算式与来源都来自实跑证据）
 

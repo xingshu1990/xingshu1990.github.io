@@ -27,7 +27,7 @@ lesson: 23
 
 ## 本课知识地图
 
-![第23课 二叉搜索树（BST）（1/5）](/images/lessons/python-algorithm/23-01.jpg)
+![第23课 二叉搜索树（BST）（1/5）](/images/lessons/python-algorithm/23-01.webp)
 
 | 说的什么 | 生活对照 | 程序里的名字 |
 |---|---|---|
@@ -43,7 +43,7 @@ lesson: 23
 
 ## 一、生活化引入：猜数字为什么那么快
 
-![第23课 二叉搜索树（BST）（2/5）](/images/lessons/python-algorithm/23-02.jpg)
+![第23课 二叉搜索树（BST）（2/5）](/images/lessons/python-algorithm/23-02.webp)
 
 心里想一个 1~16 的数字，让你猜。最笨的办法是从 1 开始一个一个猜，运气差要猜 16 次。聪明的办法是「先猜中间 8」：大了就知道在 9~16，小了就知道在 1~7——**一次就丢掉一半**。再在剩下的一半里猜中间，又丢掉一半。16 个数最多 4~5 次就能猜中。
 
@@ -80,7 +80,7 @@ menu = [(12, "珍珠奶茶"), (8, "柠檬水"), (16, "抹茶拿铁"),
 
 ## 三、节点类 + 插入 insert
 
-![第23课 二叉搜索树（BST）（3/5）](/images/lessons/python-algorithm/23-03.jpg)
+![第23课 二叉搜索树（BST）（3/5）](/images/lessons/python-algorithm/23-03.webp)
 
 节点类复用第22课 `TreeNode` 的思路，只是把装的数据拆成「价格 + 饮品名」两份：
 
@@ -173,7 +173,7 @@ def inorder(node, out):
 
 ## 六、复杂度：均衡 O(log n)，退化 O(n)
 
-![第23课 二叉搜索树（BST）（4/5）](/images/lessons/python-algorithm/23-04.jpg)
+![第23课 二叉搜索树（BST）（4/5）](/images/lessons/python-algorithm/23-04.webp)
 
 查找最坏要比几次？答案就是**树的高度**（从第1层走到最深层）。
 
@@ -243,7 +243,7 @@ def price_range(node, low, high, out):
 
 ## 八、常见错误与解决方法
 
-![第23课 二叉搜索树（BST）（5/5）](/images/lessons/python-algorithm/23-05.jpg)
+![第23课 二叉搜索树（BST）（5/5）](/images/lessons/python-algorithm/23-05.webp)
 
 以下三个错误都在本机**实测触发**（退出码 1），报错原文逐字抄录：
 

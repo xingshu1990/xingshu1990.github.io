@@ -96,7 +96,7 @@ def move_one(p):
     fn = os.path.basename(p)
     s = io.open(p, encoding="utf-8").read()
     lines = s.split("\n")
-    idxs = [i for i, l in enumerate(lines) if re.match(r"!\[[^\]]*\]\(/images/lessons/[^)]+-\d\d\.jpg\)", l.strip())]
+    idxs = [i for i, l in enumerate(lines) if re.match(r"!\[[^\]]*\]\(/images/lessons/[^)]+-\d\d\.(?:jpg|webp)\)", l.strip())]
     if len(idxs) < 2:
         return None
     imgs = [lines[i].strip() for i in idxs]

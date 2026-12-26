@@ -27,7 +27,7 @@ lesson: 45
 
 ## 二、本课知识地图
 
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（1/6）](/images/lessons/python-algorithm/45-01.jpg)
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（1/6）](/images/lessons/python-algorithm/45-01.webp)
 
 | 概念 | 是什么（术语翻译） | 解决什么问题 | 本课工具 |
 |---|---|---|---|
@@ -65,7 +65,7 @@ lesson: 45
 
 ## 五、核心知识二：`tracemalloc` 实测真实内存
 
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（2/6）](/images/lessons/python-algorithm/45-02.jpg)
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（2/6）](/images/lessons/python-algorithm/45-02.webp)
 
 `tracemalloc` 是 Python 标准库的内存追踪器。固定三步：`start()` 开始 → `get_traced_memory()` 读当前/峰值 → `stop()` 停止。
 
@@ -88,7 +88,7 @@ lesson: 45
 
 ## 六、核心知识三：引用计数与 `del`
 
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（3/6）](/images/lessons/python-algorithm/45-03.jpg)
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（3/6）](/images/lessons/python-algorithm/45-03.webp)
 
 Python 用**引用计数**自动管理内存：每个对象记着「有几个名字指向我」，归零就回收。
 
@@ -176,7 +176,7 @@ with open("access.log", encoding="utf-8") as f:
 
 ## 十、逐段代码解析
 
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（5/6）](/images/lessons/python-algorithm/45-05.jpg)
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（5/6）](/images/lessons/python-algorithm/45-05.webp)
 
 1. **段 1（对象开销）**：`sys.getsizeof` 量 9 种对象，得出「整数 28 B、空集合 216 B」；再用 `[0]*100000` 与 `list(range(100000))` 骨架同为 800056 B，引出「getsizeof 不含子对象」的陷阱。
 2. **段 2（真实内存）**：`measure()` 函数统一 `start → reset_peak → get_traced_memory → stop` 四步，测 5 种容器，并用 `assert` 核对「生成器 < list/100」「dict > set > list」。
@@ -200,7 +200,7 @@ with open("access.log", encoding="utf-8") as f:
 
 ## 十二、运行结果（真实输出，逐字核对）
 
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（6/6）](/images/lessons/python-algorithm/45-06.jpg)
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（6/6）](/images/lessons/python-algorithm/45-06.webp)
 
 ```
 段2 · tracemalloc 实测（10 万个整数）
@@ -228,7 +228,7 @@ with open("access.log", encoding="utf-8") as f:
 
 ## 十四、常见错误与解决方法（实测：1 崩溃 + 2 静默）
 
-![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（4/6）](/images/lessons/python-algorithm/45-04.jpg)
+![第45课 内存管理与性能优化：在「快」与「省」之间做有依据的取舍（4/6）](/images/lessons/python-algorithm/45-04.webp)
 
 | 错误 | 现象 | 原因 | 正解 |
 |---|---|---|---|

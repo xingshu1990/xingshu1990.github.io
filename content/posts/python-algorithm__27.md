@@ -34,7 +34,7 @@ lesson: 27
 
 ## 二、本课知识地图
 
-![第27课 二分查找（1/2）](/images/lessons/python-algorithm/27-01.jpg)
+![第27课 二分查找（1/2）](/images/lessons/python-algorithm/27-01.webp)
 
 | 概念 | 大白话 | 解决什么问题 |
 |---|---|---|
@@ -50,7 +50,7 @@ lesson: 27
 
 ## 三、生活化引入：猜数字为什么先猜 50
 
-![第27课 二分查找（2/2）](/images/lessons/python-algorithm/27-02.jpg)
+![第27课 二分查找（2/2）](/images/lessons/python-algorithm/27-02.webp)
 
 心里想一个 1~100 的数，让我猜。最聪明的猜法不是从 1 开始挨个问，而是**先猜 50**：
 

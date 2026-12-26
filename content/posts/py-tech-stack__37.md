@@ -20,7 +20,7 @@ lesson: 37
 
 > **本课图解**（点击可放大）
 
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（1/6）](/images/lessons/py-tech-stack/37-01.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（1/6）](/images/lessons/py-tech-stack/37-01.webp)
 
 ---
 
@@ -78,7 +78,7 @@ lesson: 37
 
 ## 第 1 步：先量基线——两个任务模型，两把不同的钥匙（约 8 分钟）
 
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（2/6）](/images/lessons/py-tech-stack/37-02.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（2/6）](/images/lessons/py-tech-stack/37-02.webp)
 
 ### 这一步解决什么问题
 
@@ -236,7 +236,7 @@ if __name__ == "__main__":
 
 ## 第 2 步：等的时候——线程池把「等待」叠起来（约 12 分钟）
 
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（3/6）](/images/lessons/py-tech-stack/37-03.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（3/6）](/images/lessons/py-tech-stack/37-03.webp)
 
 ### 这一步解决什么问题
 
@@ -444,7 +444,7 @@ if __name__ == "__main__":
 
 ## 第 3 步：算的时候——GIL 是什么，为什么线程池救不了 CPU 任务（约 12 分钟）
 
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（4/6）](/images/lessons/py-tech-stack/37-04.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（4/6）](/images/lessons/py-tech-stack/37-04.webp)
 
 ### 这一步解决什么问题
 
@@ -1240,7 +1240,7 @@ if __name__ == "__main__":
 
 ## 第 7 步：真实业务压测——把第 36 课 `ChatService` 放进四种容器，跑 5700 次请求（约 10 分钟）
 
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（5/6）](/images/lessons/py-tech-stack/37-05.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（5/6）](/images/lessons/py-tech-stack/37-05.webp)
 
 ### 这一步解决什么问题
 
@@ -2635,7 +2635,7 @@ ChatService 5700 次：串行 1.891 秒 ｜ 线程池 2.193 ｜ 进程池 0.990 
 
 ## 选型决策表（以后写代码照着选）
 
-![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（6/6）](/images/lessons/py-tech-stack/37-06.jpg)
+![第37课｜并发编程入门：线程池、进程池与 asyncio 初体验（6/6）](/images/lessons/py-tech-stack/37-06.webp)
 
 | 问题 | 答案 | 下一步 |
 |---|---|---|

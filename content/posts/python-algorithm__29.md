@@ -38,7 +38,7 @@ lesson: 29
 
 ## 二、本课知识地图
 
-![第29课 · 选择排序（1/6）](/images/lessons/python-algorithm/29-01.jpg)
+![第29课 · 选择排序（1/6）](/images/lessons/python-algorithm/29-01.webp)
 
 ```
 生活场景：给奶茶价目牌从便宜到贵排队
@@ -58,7 +58,7 @@ lesson: 29
 
 ## 三、生活化引入：给奶茶价目牌排队
 
-![第29课 · 选择排序（2/6）](/images/lessons/python-algorithm/29-02.jpg)
+![第29课 · 选择排序（2/6）](/images/lessons/python-algorithm/29-02.webp)
 
 货架上 5 杯奶茶的价格乱着放：`[5, 3, 8, 4, 2]`（单位：十元）。要排成从便宜到贵。
 
@@ -89,7 +89,7 @@ lesson: 29
 
 ## 五、Python 完整实现
 
-![第29课 · 选择排序（3/6）](/images/lessons/python-algorithm/29-03.jpg)
+![第29课 · 选择排序（3/6）](/images/lessons/python-algorithm/29-03.webp)
 
 ```python
 def selection_sort(items):
@@ -143,7 +143,7 @@ def selection_sort(items):
 
 ## 七、运行结果
 
-![第29课 · 选择排序（4/6）](/images/lessons/python-algorithm/29-04.jpg)
+![第29课 · 选择排序（4/6）](/images/lessons/python-algorithm/29-04.webp)
 
 完整代码：`第29课_选择排序.py`
 
@@ -204,7 +204,7 @@ python 第29课_选择排序.py
 
 ## 九、稳定性：一个容易忽略的区别
 
-![第29课 · 选择排序（5/6）](/images/lessons/python-algorithm/29-05.jpg)
+![第29课 · 选择排序（5/6）](/images/lessons/python-algorithm/29-05.webp)
 
 **稳定排序**是什么：如果两条数据排在关键值上相同（比如两杯都是 10 元），排完之后它们的**先后顺序保持不变**，就叫稳定。
 
@@ -238,7 +238,7 @@ python 第29课_选择排序.py
 
 ## 十一、常见错误与解决方法
 
-![第29课 · 选择排序（6/6）](/images/lessons/python-algorithm/29-06.jpg)
+![第29课 · 选择排序（6/6）](/images/lessons/python-algorithm/29-06.webp)
 
 三个错误都实际跑过，报错原文逐字核对：
 

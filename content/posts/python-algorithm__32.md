@@ -25,7 +25,7 @@ lesson: 32
 
 ## 二、本课知识地图
 
-![第 32 课：归并排序（1/6）](/images/lessons/python-algorithm/32-01.jpg)
+![第 32 课：归并排序（1/6）](/images/lessons/python-algorithm/32-01.webp)
 
 | 知识点 | 一句话 |
 |---|---|
@@ -38,7 +38,7 @@ lesson: 32
 
 ## 三、生活化引入：合并两排排好队的队伍
 
-![第 32 课：归并排序（2/6）](/images/lessons/python-algorithm/32-02.jpg)
+![第 32 课：归并排序（2/6）](/images/lessons/python-algorithm/32-02.webp)
 
 食堂开饭，两列队伍都按身高从矮到高排好了。现在要并成一列。怎么做最快？
 
@@ -59,7 +59,7 @@ lesson: 32
 
 ## 五、Python 完整实现
 
-![第 32 课：归并排序（3/6）](/images/lessons/python-algorithm/32-03.jpg)
+![第 32 课：归并排序（3/6）](/images/lessons/python-algorithm/32-03.webp)
 
 ### 5.1 合并函数 merge
 
@@ -123,7 +123,7 @@ def merge_sort_price(items, counter):
 
 ## 七、复杂度分析
 
-![第 32 课：归并排序（4/6）](/images/lessons/python-algorithm/32-04.jpg)
+![第 32 课：归并排序（4/6）](/images/lessons/python-algorithm/32-04.webp)
 
 | 项 | 结论 | 理由 |
 |---|---|---|
@@ -159,7 +159,7 @@ def merge_sort_price(items, counter):
 
 ## 九、实际应用场景
 
-![第 32 课：归并排序（5/6）](/images/lessons/python-algorithm/32-05.jpg)
+![第 32 课：归并排序（5/6）](/images/lessons/python-algorithm/32-05.webp)
 
 - **需要稳定排序时**：先按价格排、再按时间排，稳定排序能保留上一轮的次序（比如同价商品维持上架顺序）。
 - **数据规模大且顺序不确定**：归并最坏也是 O(n log n)，表现可预期，不像快排有退化风险。
@@ -182,7 +182,7 @@ def merge_sort_price(items, counter):
 
 ## 十一、常见错误与解决方法
 
-![第 32 课：归并排序（6/6）](/images/lessons/python-algorithm/32-06.jpg)
+![第 32 课：归并排序（6/6）](/images/lessons/python-algorithm/32-06.webp)
 
 以下三个错误均已用最小脚本实测（结果逐字核对）：
 

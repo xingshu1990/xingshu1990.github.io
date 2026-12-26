@@ -26,7 +26,7 @@ lesson: 40
 
 ## 二、本课知识地图
 
-![第40课 最短路径算法：在地图上找最短的路（1/6）](/images/lessons/python-algorithm/40-01.jpg)
+![第40课 最短路径算法：在地图上找最短的路（1/6）](/images/lessons/python-algorithm/40-01.webp)
 
 | 已学知识 | 本课怎么用 |
 |---|---|
@@ -38,7 +38,7 @@ lesson: 40
 
 ## 三、生活化引入：奶茶店外卖配送
 
-![第40课 最短路径算法：在地图上找最短的路（2/6）](/images/lessons/python-algorithm/40-02.jpg)
+![第40课 最短路径算法：在地图上找最短的路（2/6）](/images/lessons/python-algorithm/40-02.webp)
 
 **场景**：7 家门店 A~G 之间有路相连，骑手从总店 A 出发送餐。
 
@@ -66,7 +66,7 @@ lesson: 40
 
 ## 五、Python 完整实现（BFS + Dijkstra）
 
-![第40课 最短路径算法：在地图上找最短的路（3/6）](/images/lessons/python-algorithm/40-03.jpg)
+![第40课 最短路径算法：在地图上找最短的路（3/6）](/images/lessons/python-algorithm/40-03.webp)
 
 本课把路网边集统一存成 `EDGES`，一次生成无向无权邻接表和带权邻接表：
 
@@ -159,7 +159,7 @@ def restore_path(prev, target):
 
 ## 七、逐层演示：BFS 怎么一层层铺开
 
-![第40课 最短路径算法：在地图上找最短的路（4/6）](/images/lessons/python-algorithm/40-04.jpg)
+![第40课 最短路径算法：在地图上找最短的路（4/6）](/images/lessons/python-algorithm/40-04.webp)
 
 以 A 为起点，真实运行输出：
 
@@ -205,7 +205,7 @@ Dijkstra 绕更多路（5 条边）反而只要 12 分钟
 
 ## 十、运行结果汇总
 
-![第40课 最短路径算法：在地图上找最短的路（5/6）](/images/lessons/python-algorithm/40-05.jpg)
+![第40课 最短路径算法：在地图上找最短的路（5/6）](/images/lessons/python-algorithm/40-05.webp)
 
 执行命令：`cd 算法/Python/代码 && python 第40课_最短路径算法.py`（退出码 0）
 
@@ -230,7 +230,7 @@ Dijkstra 从 A 到各店最快分钟: {'A': 0, 'B': 3, 'C': 2, 'D': 8, 'E': 10, 
 
 ## 十二、常见错误与解决方法（实测）
 
-![第40课 最短路径算法：在地图上找最短的路（6/6）](/images/lessons/python-algorithm/40-06.jpg)
+![第40课 最短路径算法：在地图上找最短的路（6/6）](/images/lessons/python-algorithm/40-06.webp)
 
 | 错误 | 实测结果 | 原因 | 正确做法 |
 |---|---|---|---|

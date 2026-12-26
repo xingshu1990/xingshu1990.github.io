@@ -38,7 +38,7 @@ lesson: 38
 
 ## 二、本课知识地图
 
-![第 38 课：贪心算法（1/6）](/images/lessons/python-algorithm/38-01.jpg)
+![第 38 课：贪心算法（1/6）](/images/lessons/python-algorithm/38-01.webp)
 
 ```
 生活场景：收银找零 / 一天排最多讲座
@@ -62,7 +62,7 @@ lesson: 38
 
 ## 三、生活化引入：收银找零与排讲座
 
-![第 38 课：贪心算法（2/6）](/images/lessons/python-algorithm/38-02.jpg)
+![第 38 课：贪心算法（2/6）](/images/lessons/python-algorithm/38-02.webp)
 
 **找零**：客人买 47 元的东西，付给你一张 100 元。你不会随便抓一把零钱给他，而是每张都挑「不超过还欠他的钱里，面值最大的那张」——先给两张 20，再给一张 5，最后给两张 1。每一步都拿当前能拿的最大那张，这就是贪心。
 
@@ -95,7 +95,7 @@ lesson: 38
 
 ## 五、Python 完整实现：贪心找零
 
-![第 38 课：贪心算法（3/6）](/images/lessons/python-algorithm/38-03.jpg)
+![第 38 课：贪心算法（3/6）](/images/lessons/python-algorithm/38-03.webp)
 
 问题：收银台有面值 `[1, 5, 10, 20]`（故意打乱顺序），给客人找 47 元，怎么用最少的张数？
 
@@ -193,7 +193,7 @@ def max_lectures_brute(acts):
 
 ## 七、复杂度分析
 
-![第 38 课：贪心算法（4/6）](/images/lessons/python-algorithm/38-04.jpg)
+![第 38 课：贪心算法（4/6）](/images/lessons/python-algorithm/38-04.webp)
 
 | 问题 | 贪心做法 | 时间复杂度 | 暴力对照 |
 |---|---|---|---|
@@ -247,7 +247,7 @@ def max_lectures_brute(acts):
 
 ## 九、贪心翻车：局部最优不等于全局最优
 
-![第 38 课：贪心算法（5/6）](/images/lessons/python-algorithm/38-05.jpg)
+![第 38 课：贪心算法（5/6）](/images/lessons/python-algorithm/38-05.webp)
 
 这是本课最重要的一课。**反例**：面值 `[1, 3, 4]`，找 6 元。
 
@@ -277,7 +277,7 @@ def max_lectures_brute(acts):
 
 ## 十一、常见错误与解决方法
 
-![第 38 课：贪心算法（6/6）](/images/lessons/python-algorithm/38-06.jpg)
+![第 38 课：贪心算法（6/6）](/images/lessons/python-algorithm/38-06.webp)
 
 三个错误都用 `compile()` 传独立 globals 分案例独立实跑过，输出逐字核对，**全部是静默错——退出码 0，不报错但结果错**：
 

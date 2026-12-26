@@ -22,7 +22,7 @@ lesson: 46
 
 > **本课图解**（点击可放大）
 
-![第46课 Git 协作进阶 全图解（1/6）](/images/lessons/py-tech-stack/46-git-advanced-01.jpg)
+![第46课 Git 协作进阶 全图解（1/6）](/images/lessons/py-tech-stack/46-git-advanced-01.webp)
 
 ---
 ## 0. 先说这节课解决什么（生活化引入）
@@ -66,7 +66,7 @@ lesson: 46
 
 ## 2. 第一站：git bisect——用二分法抓出「哪一步引入的 bug」
 
-![第46课 Git 协作进阶 全图解（2/6）](/images/lessons/py-tech-stack/46-git-advanced-02.jpg)
+![第46课 Git 协作进阶 全图解（2/6）](/images/lessons/py-tech-stack/46-git-advanced-02.webp)
 
 ### 2.1 问题驱动：为什么不用 `git log` 一个个翻？
 
@@ -294,7 +294,7 @@ if __name__ == "__main__":
 
 ## 3. 第二站：git worktree——同一个仓库同时开几个「房间」
 
-![第46课 Git 协作进阶 全图解（3/6）](/images/lessons/py-tech-stack/46-git-advanced-03.jpg)
+![第46课 Git 协作进阶 全图解（3/6）](/images/lessons/py-tech-stack/46-git-advanced-03.webp)
 
 ### 3.1 问题驱动：不改完手头的活怎么去修紧急 bug？
 
@@ -456,7 +456,7 @@ if __name__ == "__main__":
 
 ## 4. 第三站：git submodule——把另一个仓库当「书签」嵌进来
 
-![第46课 Git 协作进阶 全图解（4/6）](/images/lessons/py-tech-stack/46-git-advanced-04.jpg)
+![第46课 Git 协作进阶 全图解（4/6）](/images/lessons/py-tech-stack/46-git-advanced-04.webp)
 
 ### 4.1 问题驱动：公共代码被很多项目用，怎么不改一次复印十次？
 
@@ -622,7 +622,7 @@ if __name__ == "__main__":
 
 ## 5. 第四站：git reflog——删错之后的「保安监控录像」
 
-![第46课 Git 协作进阶 全图解（5/6）](/images/lessons/py-tech-stack/46-git-advanced-05.jpg)
+![第46课 Git 协作进阶 全图解（5/6）](/images/lessons/py-tech-stack/46-git-advanced-05.webp)
 
 ### 5.1 问题驱动：`reset --hard` 手滑了，还能反悔吗？
 
@@ -766,7 +766,7 @@ if __name__ == "__main__":
 
 ## 6. Python 四封装类：把四件工具做成可复用代码
 
-![第46课 Git 协作进阶 全图解（6/6）](/images/lessons/py-tech-stack/46-git-advanced-06.jpg)
+![第46课 Git 协作进阶 全图解（6/6）](/images/lessons/py-tech-stack/46-git-advanced-06.webp)
 
 前面四站都是命令行，这一站把它们包成 Python 类，方便放进自己的脚本。`day46_tool.py` 实跑输出：
 

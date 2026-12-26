@@ -20,7 +20,7 @@ lesson: 43
 
 > **本课图解**（点击可放大）
 
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（1/6）](/images/lessons/py-tech-stack/43-git-01.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（1/6）](/images/lessons/py-tech-stack/43-git-01.webp)
 
 ---
 
@@ -32,7 +32,7 @@ lesson: 43
 
 ## 生活化引入：你和同事的「共享文件夹」，为什么不能直接复制粘贴
 
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（2/6）](/images/lessons/py-tech-stack/43-git-02.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（2/6）](/images/lessons/py-tech-stack/43-git-02.webp)
 
 设想你和同事小王一起做一份《周报模板》：
 
@@ -368,7 +368,7 @@ def 标题(文本):
 
 ## 第 2 站：`day43_remote.py`——`remote add`、`push -u`、`branch -vv`、`ls-remote`（约 10 分钟）
 
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（3/6）](/images/lessons/py-tech-stack/43-git-03.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（3/6）](/images/lessons/py-tech-stack/43-git-03.webp)
 
 ### 这一步解决什么问题
 
@@ -681,7 +681,7 @@ fetch 后 `本地 main： 04714b0`、`origin/main： 7014026`、`状态： ## ma
 
 ## 第 5 站：`day43_conflict.py`——推送被拒（non-fast-forward）、冲突、手工合并、再推送（约 14 分钟）
 
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（4/6）](/images/lessons/py-tech-stack/43-git-04.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（4/6）](/images/lessons/py-tech-stack/43-git-04.webp)
 
 ### 这一步解决什么问题
 
@@ -1175,7 +1175,7 @@ fetch 退出码 0：(无新内容)
 
 ## 第 8 站：`day43_handcalc.py`——手算 10 段：把仓库里的数字自己量出来（约 10 分钟）
 
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（5/6）](/images/lessons/py-tech-stack/43-git-05.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（5/6）](/images/lessons/py-tech-stack/43-git-05.webp)
 
 ### 这一步解决什么问题
 
@@ -1825,7 +1825,7 @@ clone 只复制提交历史、分支与对象，不复制源仓库的本地 .git
 
 ## 掌握情况自检清单
 
-![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（6/6）](/images/lessons/py-tech-stack/43-git-06.jpg)
+![第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / pu（6/6）](/images/lessons/py-tech-stack/43-git-06.webp)
 
 - [ ] **最小闭环**：`python day43_remote.py` 看到 `[origin/main]` 跟踪标记与 `ls-remote` 两行 `986a69a…` 是否记住
 - [ ] **三个概念**：远程仓库 = 地址 + 分支指针；裸仓库没有工作区；`origin/main` 是上次通信时的快照 是否分清

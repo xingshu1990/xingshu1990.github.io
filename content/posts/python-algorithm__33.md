@@ -37,7 +37,7 @@ lesson: 33
 
 ## 二、本课知识地图
 
-![第 33 课：双指针（1/6）](/images/lessons/python-algorithm/33-01.jpg)
+![第 33 课：双指针（1/6）](/images/lessons/python-algorithm/33-01.webp)
 
 ```
 生活场景：菜单凑单（价格已排好）
@@ -63,7 +63,7 @@ lesson: 33
 
 ## 三、生活化引入：奶茶店凑单
 
-![第 33 课：双指针（2/6）](/images/lessons/python-algorithm/33-02.jpg)
+![第 33 课：双指针（2/6）](/images/lessons/python-algorithm/33-02.webp)
 
 菜单按价格从低到高排好：`[8, 10, 12, 15, 16, 18, 20]`。顾客说：「我预算 28 元，想买两杯刚好花完。」
 
@@ -108,7 +108,7 @@ lesson: 33
 
 ## 五、Python 完整实现
 
-![第 33 课：双指针（3/6）](/images/lessons/python-algorithm/33-03.jpg)
+![第 33 课：双指针（3/6）](/images/lessons/python-algorithm/33-03.webp)
 
 代码在 `第33课_双指针.py`，共 6 段。先看两个核心[函数](/python-algorithm/06/)：
 
@@ -185,7 +185,7 @@ python 第33课_双指针.py
 
 ## 七、复杂度分析
 
-![第 33 课：双指针（4/6）](/images/lessons/python-algorithm/33-04.jpg)
+![第 33 课：双指针（4/6）](/images/lessons/python-algorithm/33-04.webp)
 
 | 算法 | 时间（平均/最坏） | 空间 | 说明 |
 |---|---|---|---|
@@ -199,7 +199,7 @@ python 第33课_双指针.py
 
 ## 八、运行结果
 
-![第 33 课：双指针（5/6）](/images/lessons/python-algorithm/33-05.jpg)
+![第 33 课：双指针（5/6）](/images/lessons/python-algorithm/33-05.webp)
 
 `python 第33课_双指针.py` 实跑退出码 0，关键输出（逐字核对）：
 
@@ -245,7 +245,7 @@ python 第33课_双指针.py
 
 ## 十、常见错误与解决方法
 
-![第 33 课：双指针（6/6）](/images/lessons/python-algorithm/33-06.jpg)
+![第 33 课：双指针（6/6）](/images/lessons/python-algorithm/33-06.webp)
 
 三个错误都实测过，**都是逻辑错：程序不崩、退出码 0，但答案错**：
 

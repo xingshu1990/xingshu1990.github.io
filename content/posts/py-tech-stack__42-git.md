@@ -20,7 +20,7 @@ lesson: 42
 
 > **本课图解**（点击可放大）
 
-![第42课｜Git 入门：给作品线装上「时间机器」（1/6）](/images/lessons/py-tech-stack/42-git-01.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（1/6）](/images/lessons/py-tech-stack/42-git-01.webp)
 
 ---
 
@@ -81,7 +81,7 @@ lesson: 42
 
 ## 整体图：一台时间机器，三层抽屉，五条出口
 
-![第42课｜Git 入门：给作品线装上「时间机器」（2/6）](/images/lessons/py-tech-stack/42-git-02.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（2/6）](/images/lessons/py-tech-stack/42-git-02.webp)
 
 ```text
 工作区（你正在改的文件：作品线.py / README.md / 待办.txt）
@@ -808,7 +808,7 @@ index fb33e58..adbe498 100644
 
 ## 第 4 站：已提交的坏版本怎么救 `day42_revert_reflog.py`——revert、reset、reflog（约 10 分钟）
 
-![第42课｜Git 入门：给作品线装上「时间机器」（3/6）](/images/lessons/py-tech-stack/42-git-03.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（3/6）](/images/lessons/py-tech-stack/42-git-03.webp)
 
 ### 这一步解决什么问题
 
@@ -988,7 +988,7 @@ e447bfd v2：增加好评数与好评率
 
 ## 第 5 站：翻旧版本与开分支 `day42_history_branch.py`——show、tag、checkout、switch、merge（约 14 分钟）
 
-![第42课｜Git 入门：给作品线装上「时间机器」（4/6）](/images/lessons/py-tech-stack/42-git-04.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（4/6）](/images/lessons/py-tech-stack/42-git-04.webp)
 
 ### 这一步解决什么问题
 
@@ -1549,7 +1549,7 @@ build/
 
 ## 第 7 站：用 Python 封装 git `day42_tool.py`——`Git仓库` 类与自动生成变更日志（约 10 分钟）
 
-![第42课｜Git 入门：给作品线装上「时间机器」（5/6）](/images/lessons/py-tech-stack/42-git-05.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（5/6）](/images/lessons/py-tech-stack/42-git-05.webp)
 
 ### 这一步解决什么问题
 
@@ -1798,7 +1798,7 @@ return [tuple(行.split("|", 3)) for 行 in 输出.splitlines() if 行.strip()]
 
 ## 第 8 站：手算 8 段 `day42_handcalc.py`——数字自己量、自己算（约 8 分钟）
 
-![第42课｜Git 入门：给作品线装上「时间机器」（6/6）](/images/lessons/py-tech-stack/42-git-06.jpg)
+![第42课｜Git 入门：给作品线装上「时间机器」（6/6）](/images/lessons/py-tech-stack/42-git-06.webp)
 
 ### 这一步解决什么问题
 

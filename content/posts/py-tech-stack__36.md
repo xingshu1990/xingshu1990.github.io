@@ -19,7 +19,7 @@ lesson: 36
 
 > **本课图解**（点击可放大）
 
-![第36课｜把项目打成可独立分发的包：工程化收官（1/6）](/images/lessons/py-tech-stack/36-01.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（1/6）](/images/lessons/py-tech-stack/36-01.webp)
 
 ---
 
@@ -33,7 +33,7 @@ lesson: 36
 
 ## 一、生活化引入：能开火的厨房，不等于能寄走的厨房
 
-![第36课｜把项目打成可独立分发的包：工程化收官（2/6）](/images/lessons/py-tech-stack/36-02.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（2/6）](/images/lessons/py-tech-stack/36-02.webp)
 
 你开了家小馆子，菜做得不错。
 
@@ -503,7 +503,7 @@ if __name__ == "__main__":
 
 ## 七、第 3 步：搬家脚本——27 个模块进 `legacy/`，54 行导入改相对（约 20 分钟）
 
-![第36课｜把项目打成可独立分发的包：工程化收官（3/6）](/images/lessons/py-tech-stack/36-03.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（3/6）](/images/lessons/py-tech-stack/36-03.webp)
 
 **这一步解决什么问题**：27 个模块躺在 `code/` 顶层，装进 wheel 后没人能 `import day30_data`。要把它们变成包的一部分，必须同时做两件事：**搬位置**（放进 `assistant34/legacy/`）和**改称呼**（文件里的 `import day30_data` 改成 `from . import day30_data`）。
 
@@ -1624,7 +1624,7 @@ python -m unittest assistant34.tests.test_packaging -v
 
 ## 十二、第 8 步：源码树里跑全量 75 个测试（约 5 分钟）
 
-![第36课｜把项目打成可独立分发的包：工程化收官（4/6）](/images/lessons/py-tech-stack/36-04.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（4/6）](/images/lessons/py-tech-stack/36-04.webp)
 
 **这一步解决什么问题**：搬家、改导入、改配置、改测试之后，先在源码树里确认「原来 69 个测试一个没少，新加 6 个也全绿」。源码树模式是主环境（可编辑安装 + 当前目录 `code/`），跑得最快，适合改代码时反复跑。
 
@@ -3185,7 +3185,7 @@ if __name__ == "__main__":
 
 ## 十七、完整代码拆解：本课新增与改动了哪些文件
 
-![第36课｜把项目打成可独立分发的包：工程化收官（5/6）](/images/lessons/py-tech-stack/36-05.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（5/6）](/images/lessons/py-tech-stack/36-05.webp)
 
 ### 新增文件（10 个脚本 + 1 个模块 + 1 个测试）
 
@@ -3602,7 +3602,7 @@ bash 才是 `export SHOP_PORT=9000`。
 
 ## 二十四、本课小结与下一站
 
-![第36课｜把项目打成可独立分发的包：工程化收官（6/6）](/images/lessons/py-tech-stack/36-06.jpg)
+![第36课｜把项目打成可独立分发的包：工程化收官（6/6）](/images/lessons/py-tech-stack/36-06.webp)
 
 **这一课你掌握了**：
 

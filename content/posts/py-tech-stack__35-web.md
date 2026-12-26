@@ -19,7 +19,7 @@ lesson: 35
 
 > **本课图解**（点击可放大）
 
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（1/6）](/images/lessons/py-tech-stack/35-web-01.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（1/6）](/images/lessons/py-tech-stack/35-web-01.webp)
 
 ---
 
@@ -45,7 +45,7 @@ lesson: 35
 
 ## 一、生活化引入：私房菜想上便利店货架，得补齐三样东西
 
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（2/6）](/images/lessons/py-tech-stack/35-web-02.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（2/6）](/images/lessons/py-tech-stack/35-web-02.webp)
 
 老王在小区里做私房菜，邻居在微信上喊一声"来份红烧肉"，老王现做现送——这叫**能跑**。
 有一天便利店想让老王供货，店长问了三句话，老王一样都答不上来：
@@ -103,7 +103,7 @@ lesson: 35
 
 ## 三、实战案例①：给 assistant34 补交付三件套
 
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（3/6）](/images/lessons/py-tech-stack/35-web-03.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（3/6）](/images/lessons/py-tech-stack/35-web-03.webp)
 
 ### 3.1 `code/pyproject.toml` —— 项目的身份证 + 安装说明书
 
@@ -1103,7 +1103,7 @@ $ python -m unittest assistant34.tests.test_delivery -v
 
 ## 六、实战案例③：同一份 `ChatService`，三种 HTTP 门面同台对照
 
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（4/6）](/images/lessons/py-tech-stack/35-web-04.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（4/6）](/images/lessons/py-tech-stack/35-web-04.webp)
 
 ### 6.1 先问一个问题：标准库门面里，多少行是在"替框架干活"？
 
@@ -2229,7 +2229,7 @@ print("              逐字文案 2 条（再多 07 GET：405 的提示语是门
 
 ## 九、11 个真实坑：全部本机复现（`day35_errors.py`）
 
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（5/6）](/images/lessons/py-tech-stack/35-web-05.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（5/6）](/images/lessons/py-tech-stack/35-web-05.webp)
 
 > 下面每一条都不是"听说"，是 `python day35_errors.py` 在本机跑出来的原文。坑 5–8 会自动调用隔离 venv（`code/.venv35`）里的 Python 复现。
 
@@ -3031,7 +3031,7 @@ distribution 发行名 / package 导入包 / metadata 元数据 / build-system �
 
 ## 十四、本课图解与下一站
 
-![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（6/6）](/images/lessons/py-tech-stack/35-web-06.jpg)
+![第35课｜项目交付与轻量 Web 框架对照：把'能跑的代码'变成'能交付的包'（6/6）](/images/lessons/py-tech-stack/35-web-06.webp)
 
 **图解文件（与课程同目录）：**
 

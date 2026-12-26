@@ -12,7 +12,7 @@ tags:
 lesson: 24
 ---
 
-![第24课 堆与优先队列（1/1）](/images/lessons/python-algorithm/24-01.jpg)
+![第24课 堆与优先队列（1/1）](/images/lessons/python-algorithm/24-01.webp)
 
 ---
 

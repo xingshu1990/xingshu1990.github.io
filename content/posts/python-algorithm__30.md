@@ -38,7 +38,7 @@ lesson: 30
 
 ## 二、本课知识地图
 
-![第30课 · 插入排序（1/6）](/images/lessons/python-algorithm/30-01.jpg)
+![第30课 · 插入排序（1/6）](/images/lessons/python-algorithm/30-01.webp)
 
 ```
 生活场景：理一手扑克牌，边摸边插
@@ -58,7 +58,7 @@ lesson: 30
 
 ## 三、生活化引入：理一手扑克牌
 
-![第30课 · 插入排序（2/6）](/images/lessons/python-algorithm/30-02.jpg)
+![第30课 · 插入排序（2/6）](/images/lessons/python-algorithm/30-02.webp)
 
 摸牌时你是一张张拿的。每摸到一张新牌，就把它插到手里已经理好的牌堆里合适的位置：比它大的牌往右挪一格腾地方，新牌插进去。手里这摞牌**始终是有序的**。
 
@@ -92,7 +92,7 @@ lesson: 30
 
 ## 五、Python 完整实现
 
-![第30课 · 插入排序（3/6）](/images/lessons/python-algorithm/30-03.jpg)
+![第30课 · 插入排序（3/6）](/images/lessons/python-algorithm/30-03.webp)
 
 ```python
 def insertion_sort(items):
@@ -148,7 +148,7 @@ def insertion_sort(items):
 
 ## 七、运行结果
 
-![第30课 · 插入排序（4/6）](/images/lessons/python-algorithm/30-04.jpg)
+![第30课 · 插入排序（4/6）](/images/lessons/python-algorithm/30-04.webp)
 
 完整代码：`第30课_插入排序.py`
 
@@ -219,7 +219,7 @@ python 第30课_插入排序.py
 
 ## 九、稳定性：为什么插入排序是稳定的
 
-![第30课 · 插入排序（5/6）](/images/lessons/python-algorithm/30-05.jpg)
+![第30课 · 插入排序（5/6）](/images/lessons/python-algorithm/30-05.webp)
 
 **稳定排序**是什么：如果两条数据在关键值上相同（比如两杯都是 10 元），排完之后它们的**先后顺序保持不变**，就叫稳定。
 
@@ -253,7 +253,7 @@ A 原本在 B 前面，排完 A 仍在 B 前面——顺序没乱。所以**插�
 
 ## 十一、常见错误与解决方法
 
-![第30课 · 插入排序（6/6）](/images/lessons/python-algorithm/30-06.jpg)
+![第30课 · 插入排序（6/6）](/images/lessons/python-algorithm/30-06.webp)
 
 三个错误都实际跑过，报错原文逐字核对：
 

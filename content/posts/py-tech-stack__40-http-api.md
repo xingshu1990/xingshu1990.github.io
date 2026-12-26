@@ -20,7 +20,7 @@ lesson: 40
 
 > **本课图解**（点击可放大）
 
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（1/6）](/images/lessons/py-tech-stack/40-http-api-01.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（1/6）](/images/lessons/py-tech-stack/40-http-api-01.webp)
 
 ---
 
@@ -32,7 +32,7 @@ lesson: 40
 
 ## 生活化引入：办事员一直住在办公室里，今天给他开三个窗口
 
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（2/6）](/images/lessons/py-tech-stack/40-http-api-02.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（2/6）](/images/lessons/py-tech-stack/40-http-api-02.webp)
 
 小区团购的团长有个「小助手」：你递一句话给它，它告诉你去哪条专线（办事 / 反馈 / 反问 / 闲聊）、给出回复、顺手把这次服务记进账本。
 
@@ -301,7 +301,7 @@ python day40_build.py
 
 ## 第 2 站：业务层 `day40_service.py`——把「调小助手 + 写库 + 查库 + 统计」收进一个类（约 12 分钟）
 
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（3/6）](/images/lessons/py-tech-stack/40-http-api-03.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（3/6）](/images/lessons/py-tech-stack/40-http-api-03.webp)
 
 ### 这一步解决什么问题
 
@@ -1625,7 +1625,7 @@ if __name__ == "__main__":
 
 ## 第 5 站：并发实测 `day40_concurrency.py`——10 个线程同时问，会不会写坏库？（约 8 分钟）
 
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（4/6）](/images/lessons/py-tech-stack/40-http-api-04.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（4/6）](/images/lessons/py-tech-stack/40-http-api-04.webp)
 
 ### 这一步解决什么问题
 
@@ -2389,7 +2389,7 @@ T001 用 1 个工具（查库存）+ T002 用 3 个工具（查价格/查库存/
 
 ## 第 8 站：21 个坑 `day40_errors.py`——每个都现场复现真实报错（约 10 分钟）
 
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（5/6）](/images/lessons/py-tech-stack/40-http-api-05.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（5/6）](/images/lessons/py-tech-stack/40-http-api-05.webp)
 
 ### 这一步解决什么问题
 
@@ -3649,7 +3649,7 @@ if FAIL:
 
 ## 本课图解
 
-![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（6/6）](/images/lessons/py-tech-stack/40-http-api-06.jpg)
+![第40课｜给留言小助手接上 HTTP API：把 handle() 装进三个窗口（6/6）](/images/lessons/py-tech-stack/40-http-api-06.webp)
 
 本课 Excalidraw 图解（与课文同目录）：
 

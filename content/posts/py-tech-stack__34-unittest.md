@@ -20,7 +20,7 @@ lesson: 34
 
 > **本课图解**（点击可放大）
 
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（1/6）](/images/lessons/py-tech-stack/34-unittest-01.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（1/6）](/images/lessons/py-tech-stack/34-unittest-01.webp)
 
 ---
 
@@ -30,7 +30,7 @@ lesson: 34
 
 ## 一、生活化引入：摆摊的扳手 vs 分格工具箱
 
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（2/6）](/images/lessons/py-tech-stack/34-unittest-02.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（2/6）](/images/lessons/py-tech-stack/34-unittest-02.webp)
 
 想象两个修车师傅：
 
@@ -521,7 +521,7 @@ class ConfigError(ValueError):          # 第 34 课：配置值不合法
 
 ## 三、第 2 站：配置分离——把写死的数字请出代码
 
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（3/6）](/images/lessons/py-tech-stack/34-unittest-03.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（3/6）](/images/lessons/py-tech-stack/34-unittest-03.webp)
 
 ### 3.1 先看第 33 课的「写死」长什么样
 
@@ -1207,7 +1207,7 @@ service.py                   __name__=assistant34.service    __package__=assista
 
 ## 五、第 4 站：用类收拢服务层 `ChatService`
 
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（4/6）](/images/lessons/py-tech-stack/34-unittest-04.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（4/6）](/images/lessons/py-tech-stack/34-unittest-04.webp)
 
 ### 5.1 第 33 课的 `ChatService` 哪里不够好
 
@@ -2954,7 +2954,7 @@ OK
 
 ## 八、报错排查：包化、类、unittest 的 10 个真实坑
 
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（5/6）](/images/lessons/py-tech-stack/34-unittest-05.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（5/6）](/images/lessons/py-tech-stack/34-unittest-05.webp)
 
 下面每个坑都真跑了一遍（`day34_errors.py`，子进程或 try/except 捕获真实异常）。先看完整代码：
 
@@ -3760,7 +3760,7 @@ NoSelf().ask("番茄还有货吗？")
 
 ## 十三、英语术语总表（本课）
 
-![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（6/6）](/images/lessons/py-tech-stack/34-unittest-06.jpg)
+![第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测（6/6）](/images/lessons/py-tech-stack/34-unittest-06.webp)
 
 | 英文 | 读音提示 | 含义 | 一句话记 |
 |---|---|---|---|

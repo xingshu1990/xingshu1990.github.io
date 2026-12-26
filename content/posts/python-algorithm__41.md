@@ -27,7 +27,7 @@ lesson: 41
 
 ## 二、本课知识地图
 
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（1/6）](/images/lessons/python-algorithm/41-01.jpg)
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（1/6）](/images/lessons/python-algorithm/41-01.webp)
 
 | 已学知识 | 本课怎么用 |
 |---|---|
@@ -38,7 +38,7 @@ lesson: 41
 
 ## 三、生活化引入：文章里找关键词（Ctrl+F 背后在干嘛）
 
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（2/6）](/images/lessons/python-algorithm/41-02.jpg)
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（2/6）](/images/lessons/python-algorithm/41-02.webp)
 
 **场景**：你有一篇通知「今日发货通知：上午发货三单……」，想快速知道「发货」二字第一次出现在第几个字。编辑器里按 Ctrl+F 一秒定位，程序是怎么做到的？
 
@@ -106,7 +106,7 @@ KMP（三个发明人 Knuth、Morris、Pratt 的名字缩写）的想法是：
 
 ## 五、Python 完整实现（BF + 前缀表 + KMP）
 
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（3/6）](/images/lessons/python-algorithm/41-03.jpg)
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（3/6）](/images/lessons/python-algorithm/41-03.webp)
 
 **朴素匹配 BF：**
 
@@ -204,7 +204,7 @@ def find_all(text, pat):
 
 ## 七、逐起点 / 逐字符演示（真实运行节选）
 
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（4/6）](/images/lessons/python-algorithm/41-04.jpg)
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（4/6）](/images/lessons/python-algorithm/41-04.webp)
 
 **BF 逐起点**（`text=ABABDABACDABABCABAB`，`pat=ABABCABAB`）：
 
@@ -250,7 +250,7 @@ KMP: 下标 3960，字符比较 7961 次，耗时 0.000621 秒
 
 ## 九、运行结果汇总
 
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（5/6）](/images/lessons/python-algorithm/41-05.jpg)
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（5/6）](/images/lessons/python-algorithm/41-05.webp)
 
 执行命令：`cd 算法/Python/代码 && python 第41课_常见字符串匹配算法.py`（退出码 0）
 
@@ -276,7 +276,7 @@ KMP: 下标 3960，字符比较 7961 次，耗时 0.000621 秒
 
 ## 十一、常见错误与解决方法（实测）
 
-![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（6/6）](/images/lessons/python-algorithm/41-06.jpg)
+![第41课 常见字符串匹配算法：在一大段文字里快速找一句话（6/6）](/images/lessons/python-algorithm/41-06.webp)
 
 | 错误 | 实测结果 | 原因 | 正确做法 |
 |---|---|---|---|

@@ -38,7 +38,7 @@ lesson: 37
 
 ## 二、本课知识地图
 
-![第 37 课：分治算法（1/6）](/images/lessons/python-algorithm/37-01.jpg)
+![第 37 课：分治算法（1/6）](/images/lessons/python-algorithm/37-01.webp)
 
 ```
 生活场景：清点一大摞账单 / 分组统计
@@ -68,7 +68,7 @@ lesson: 37
 
 ## 三、生活化引入：清点一大摞账单
 
-![第 37 课：分治算法（2/6）](/images/lessons/python-algorithm/37-02.jpg)
+![第 37 课：分治算法（2/6）](/images/lessons/python-algorithm/37-02.webp)
 
 月底清点 1000 张账单，一个人从头数到尾很慢。把它分成 10 摞，每人数一摞，最后把 10 个数加起来——这就是分治。
 
@@ -96,7 +96,7 @@ lesson: 37
 
 ## 五、Python 完整实现：分治求和（分治三步模板）
 
-![第 37 课：分治算法（3/6）](/images/lessons/python-algorithm/37-03.jpg)
+![第 37 课：分治算法（3/6）](/images/lessons/python-algorithm/37-03.webp)
 
 问题：把 8 张账单 `[12, 15, 8, 20, 10, 18, 13, 9]` 加起来。用分治走一遍三步，同时数清调用了多少次函数。
 
@@ -158,7 +158,7 @@ print(call_count)          # 15
 
 ## 七、复杂度：合并步的代价决定整体效率
 
-![第 37 课：分治算法（4/6）](/images/lessons/python-algorithm/37-04.jpg)
+![第 37 课：分治算法（4/6）](/images/lessons/python-algorithm/37-04.webp)
 
 分治的复杂度有一个通用写法（递推式）：
 
@@ -213,7 +213,7 @@ for 求和: 0.001287 秒
 
 ## 九、实战：最大子数组和（最考验「合得回来」）
 
-![第 37 课：分治算法（5/6）](/images/lessons/python-algorithm/37-05.jpg)
+![第 37 课：分治算法（5/6）](/images/lessons/python-algorithm/37-05.webp)
 
 问题：奶茶店一周净收入 `[12, -5, 8, 20, -10, 15, -3]`（有亏本日），找连续几天赚得最多的那一段。答案是 40（12-5+8+20-10+15）。
 
@@ -267,7 +267,7 @@ def max_subarray(nums, lo, hi):
 
 ## 十一、常见错误与解决方法
 
-![第 37 课：分治算法（6/6）](/images/lessons/python-algorithm/37-06.jpg)
+![第 37 课：分治算法（6/6）](/images/lessons/python-algorithm/37-06.webp)
 
 三个错误都用 `compile()` 传独立 globals 分案例独立实跑过，输出逐字核对：
 

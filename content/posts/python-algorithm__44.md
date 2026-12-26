@@ -27,7 +27,7 @@ lesson: 44
 
 ## 二、本课知识地图
 
-![第44课 数据结构选择：一开始就选对容器（1/6）](/images/lessons/python-algorithm/44-01.jpg)
+![第44课 数据结构选择：一开始就选对容器（1/6）](/images/lessons/python-algorithm/44-01.webp)
 
 | 判断轴 | 典型问题 | 该选的容器 | 不选会怎样 |
 |---|---|---|---|
@@ -41,7 +41,7 @@ lesson: 44
 
 ## 三、生活化引入：同一家奶茶店，三件事三种容器
 
-![第44课 数据结构选择：一开始就选对容器（2/6）](/images/lessons/python-algorithm/44-02.jpg)
+![第44课 数据结构选择：一开始就选对容器（2/6）](/images/lessons/python-algorithm/44-02.webp)
 
 第 43 课里我们「出餐慢了才去换结构」。这节课换个思路：**一开始就把家什摆对**。
 
@@ -65,7 +65,7 @@ lesson: 44
 
 ## 五、核心知识二：「有序」的三种含义（本课重点）
 
-![第44课 数据结构选择：一开始就选对容器（3/6）](/images/lessons/python-algorithm/44-03.jpg)
+![第44课 数据结构选择：一开始就选对容器（3/6）](/images/lessons/python-algorithm/44-03.webp)
 
 学员常问「到底该用有序还是无序」。答案是先分清「有序」指哪一种：
 
@@ -92,7 +92,7 @@ lesson: 44
 
 ## 七、Python 完整代码与运行命令
 
-![第44课 数据结构选择：一开始就选对容器（4/6）](/images/lessons/python-algorithm/44-04.jpg)
+![第44课 数据结构选择：一开始就选对容器（4/6）](/images/lessons/python-algorithm/44-04.webp)
 
 代码文件（本页底部下载卡片可下载）：`第44课_数据结构选择.py`
 
@@ -181,7 +181,7 @@ D 按金额从高到低排名 (sorted) : [('A05', 16), ('A02', 14), ('A06', 14),
 
 ## 十、复杂度分析
 
-![第44课 数据结构选择：一开始就选对容器（5/6）](/images/lessons/python-algorithm/44-05.jpg)
+![第44课 数据结构选择：一开始就选对容器（5/6）](/images/lessons/python-algorithm/44-05.webp)
 
 | 操作 | `list` | `set` | `dict` | `deque` | `heapq` |
 |---|---|---|---|---|---|
@@ -203,7 +203,7 @@ D 按金额从高到低排名 (sorted) : [('A05', 16), ('A02', 14), ('A06', 14),
 
 ## 十二、常见错误与解决方法（实测）
 
-![第44课 数据结构选择：一开始就选对容器（6/6）](/images/lessons/python-algorithm/44-06.jpg)
+![第44课 数据结构选择：一开始就选对容器（6/6）](/images/lessons/python-algorithm/44-06.webp)
 
 **错误 1（崩溃）：把 `set` 当 `list` 按下标取**
 

@@ -35,7 +35,7 @@ lesson: 47
 
 ## 二、本课知识地图与难度分层
 
-![第47课 异步编程 全流程图解（1/6）](/images/lessons/python-algorithm/47-asyncio-01.jpg)
+![第47课 异步编程 全流程图解（1/6）](/images/lessons/python-algorithm/47-asyncio-01.webp)
 
 | 层次 | 内容 | 本课要求 |
 |---|---|---|
@@ -48,7 +48,7 @@ lesson: 47
 
 ## 三、生活化引入：一个服务员 vs 八个服务员
 
-![第47课 异步编程 全流程图解（2/6）](/images/lessons/python-algorithm/47-asyncio-02.jpg)
+![第47课 异步编程 全流程图解（2/6）](/images/lessons/python-algorithm/47-asyncio-02.webp)
 
 想象一家小餐馆，8 桌客人各点了一份汤，每锅汤都要煮 **30 秒**（这就是「等 I/O」——等网络、等磁盘，人啥也不用干）：
 
@@ -60,7 +60,7 @@ lesson: 47
 
 ## 四、核心知识讲解
 
-![第47课 异步编程 全流程图解（3/6）](/images/lessons/python-algorithm/47-asyncio-03.jpg)
+![第47课 异步编程 全流程图解（3/6）](/images/lessons/python-algorithm/47-asyncio-03.webp)
 
 ### 1. 协程（coroutine）：一张「点菜单」
 
@@ -130,7 +130,7 @@ async with sem:          # 领到号牌才进门；号牌发光了就停在 awai
 
 ## 五、Python 完整代码与逐段解析
 
-![第47课 异步编程 全流程图解（4/6）](/images/lessons/python-algorithm/47-asyncio-04.jpg)
+![第47课 异步编程 全流程图解（4/6）](/images/lessons/python-algorithm/47-asyncio-04.webp)
 
 完整源代码见本页底部下载卡片：`第47课_异步编程.py`（约 330 行，含详细中文注释），运行命令：
 
@@ -201,7 +201,7 @@ async_res, async_t = asyncio.run(run_async())
 
 ## 七、真实运行结果（Python 3.13.14，退出码 0）
 
-![第47课 异步编程 全流程图解（5/6）](/images/lessons/python-algorithm/47-asyncio-05.jpg)
+![第47课 异步编程 全流程图解（5/6）](/images/lessons/python-algorithm/47-asyncio-05.webp)
 
 以下为 `python 第47课_异步编程.py` 的真实输出（内存地址每次运行会变，属正常现象；秒数为本次实测值，重跑会有毫秒级波动）：
 
@@ -257,7 +257,7 @@ gather 返回顺序：['甲(0.30s)的数据', '乙(0.10s)的数据', '丙(0.25s)
 
 ## 九、常见错误与解决方法（3 个全部实测复现）
 
-![第47课 异步编程 全流程图解（6/6）](/images/lessons/python-algorithm/47-asyncio-06.jpg)
+![第47课 异步编程 全流程图解（6/6）](/images/lessons/python-algorithm/47-asyncio-06.webp)
 
 本课与第 46 课「3 个全静默」不同：**1 个崩溃型 + 2 个静默型**。
 
