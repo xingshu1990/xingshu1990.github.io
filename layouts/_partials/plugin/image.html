@@ -160,10 +160,12 @@
   {{- $src = $largest.RelPermalink -}}
 {{- end -}}
 {{- /* Lesson slices: serve 1200px inline variant on phones, keep full-res for lightbox */ -}}
+{{- $thumb := $src -}}
 {{- if and (strings.Contains $src "/images/lessons/") (strings.HasSuffix $src ".webp") -}}
   {{- $small := printf "%s-sm.webp" (strings.TrimSuffix ".webp" $src) -}}
   {{- if os.FileExists (printf "static%s" $small) -}}
     {{- $srcset = printf "%s 1200w, %s 2000w" $small $src -}}
+    {{- $thumb = $small -}}
   {{- end -}}
 {{- end -}}
 {{- $alt := .Alt | default $src -}}
@@ -176,7 +178,7 @@
 {{- end -}}
 
 {{- if .Linked -}}
-<a class="lightgallery" target="_blank" href="{{ $src }}" title="{{ .Title | default $alt }}" data-thumbnail="{{ $src }}"{{ with $caption }} data-sub-html="<h2>{{ . }}</h2>{{ with $.Title }}<p>{{ . }}</p>{{ end }}"{{ end }}{{ with .Rel }} rel="{{ . }}"{{ end }}>
+<a class="lightgallery" target="_blank" href="{{ $src }}" title="{{ .Title | default $alt }}" data-thumbnail="{{ $thumb }}"{{ with $caption }} data-sub-html="<h2>{{ . }}</h2>{{ with $.Title }}<p>{{ . }}</p>{{ end }}"{{ end }}{{ with .Rel }} rel="{{ . }}"{{ end }}>
 {{- end -}}
 <img {{- with .Class }} class="{{ . }}"{{ end }}{{ with .Loading }} loading="{{ . }}"{{ end }} {{ printf "src='%v'" $src | safeHTMLAttr }}{{ with $srcset }} srcset="{{ . }}"{{ end }}{{ with .Sizes }} sizes="{{ . }}"{{ end }}{{ with $alt }} alt="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with .Decoding }} decoding="{{ . }}"{{ end }}{{ with .FetchPriority }} fetchpriority="{{ . }}"{{ end }}{{ with .Referrerpolicy }} referrerpolicy="{{ . }}"{{ end }}>
 {{- if .Linked -}}
