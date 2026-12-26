@@ -139,7 +139,7 @@ items[j], items[j + 1] = items[j + 1], items[j]
 
 ![第 28 课 · 冒泡排序（3/6）](/images/lessons/python-algorithm/28-03.webp)
 
-完整代码见 `第28课_冒泡排序.py`，共 6 段，此处给出核心函数：
+完整代码见本页底部下载卡片 `第28课_冒泡排序.py`，共 6 段，此处给出核心函数：
 
 ```python
 def bubble_sort(items):
