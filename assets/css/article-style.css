@@ -1,26 +1,29 @@
 /* 正文可读性样式：沿用原 Theme Stack 时期调好的视觉风格（适配 FixIt） */
 
-/* 1. 本地 Lato 字体（英文数字） + 系统中文字体 */
+/* 1. Lato 英文/数字字体（jsDelivr CDN Latin 子集，单字重约 24KB） + 系统中文字体 */
 @font-face {
   font-family: 'LatoLocal';
-  src: url('/fonts/Lato-Regular.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/lato@5.1.1/files/lato-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'LatoLocal';
-  src: url('/fonts/Lato-Bold.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/lato@5.1.1/files/lato-latin-700-normal.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: 'LatoLocal';
-  src: url('/fonts/Lato-Italic.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/lato@5.1.1/files/lato-latin-400-italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 
 :root {
