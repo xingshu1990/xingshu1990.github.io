@@ -12,7 +12,7 @@ tags:
 lesson: 28
 ---
 
-> 第三阶段「常见算法与设计思想」[第 3 课](/python-algorithm/03/)。承接[第 26 课](/python-algorithm/26/)[线性查找](/python-algorithm/26/)、[第 27 课](/python-algorithm/27/)[二分查找](/python-algorithm/27/)——二分要求数据「已经有序」，本课学最直观的排序方法，把乱序数据排成有序，给二分提供原料。
+> 第三阶段「常见算法与设计思想」第 3 课。承接[第 26 课](/python-algorithm/26/)[线性查找](/python-algorithm/26/)、[第 27 课](/python-algorithm/27/)[二分查找](/python-algorithm/27/)——二分要求数据「已经有序」，本课学最直观的排序方法，把乱序数据排成有序，给二分提供原料。
 
 ## 一、本课学习目标
 

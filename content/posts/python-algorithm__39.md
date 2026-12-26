@@ -12,7 +12,7 @@ tags:
 lesson: 39
 ---
 
-> 本课定位：第三阶段「常见算法与设计思想」[第 16 课](/python-algorithm/16/)。承接[第35课](/python-algorithm/35/)[递归](/python-algorithm/35/)、[第38课](/python-algorithm/38/)贪心。
+> 本课定位：第三阶段「常见算法与设计思想」第 16 课。承接[第35课](/python-algorithm/35/)[递归](/python-algorithm/35/)、[第38课](/python-algorithm/38/)贪心。
 > 一句话：**动态规划 = 把算过的结果记进一张表，后面直接查表，用空间换时间，换到全局最优。**
 > 学员背景：零基础、数学较弱——本课只用列表、[函数](/python-algorithm/06/)、[循环](/python-algorithm/05/)、if，不引入新语法。
 

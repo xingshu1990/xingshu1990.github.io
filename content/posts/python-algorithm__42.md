@@ -13,7 +13,7 @@ tags:
 lesson: 42
 ---
 
-> 第四阶段 · 算法优化与综合应用 · [第 1 课](/python-algorithm/01/)
+> 第四阶段 · 算法优化与综合应用 · 第 1 课
 > 承接[第 15 课](/python-algorithm/15/)（时间与[空间复杂度](/python-algorithm/15/)入门）、[第 35 课](/python-algorithm/35/)（[递归](/python-algorithm/35/)调用栈）、[第 41 课](/python-algorithm/41/)（BF vs KMP 实测）。
 
 ## 一、本课学习目标

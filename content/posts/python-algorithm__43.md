@@ -12,7 +12,7 @@ tags:
 lesson: 43
 ---
 
-> 第四阶段 · 算法优化与综合应用 · [第 2 课](/python-algorithm/02/)
+> 第四阶段 · 算法优化与综合应用 · 第 2 课
 > 承接[第 42 课](/python-algorithm/42/)（先估阶数、再实测）、[第 41 课](/python-algorithm/41/)（BF vs KMP 实测差距）。
 > 本课把[第 42 课](/python-algorithm/42/)的方法论正式用于优化实践，走一遍「找瓶颈 → 换结构 → 减重复 → 保正确」的完整流程。
 
