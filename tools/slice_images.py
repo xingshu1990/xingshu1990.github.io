@@ -13,6 +13,7 @@ import io, glob, os, re, sys, json
 import numpy as np
 from PIL import Image
 from compact_slices import compact
+from make_responsive import make_one
 
 POSTS = r"D:\hugo\blog\content\posts"
 STATIC = r"D:\hugo\blog\static"
@@ -68,6 +69,7 @@ def slice_png(png_path, out_dir, prefix, width=W, quality=Q, blocks=BLOCKS, gap=
         n = len(out) + 1
         fp = os.path.join(out_dir, "%s-%02d.webp" % (prefix, n))
         r.save(fp, format="WEBP", quality=quality, method=6)
+        make_one(fp)
         out.append((fp, r.size, os.path.getsize(fp)))
         del r
     del sa, nw_s, small, im

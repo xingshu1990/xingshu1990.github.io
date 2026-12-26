@@ -16,12 +16,12 @@ A Markdown image has three components: the image description, the image destinat
 {{- if .Title -}}
   {{- $linked := ne $lightgallery false -}}
   <figure>
-    {{- dict "Page" .Page "Src" .Destination "Alt" .PlainText "Title" .Title "Caption" .Text "Linked" $linked "Loading" (cond (strings.Contains .Destination "/images/lessons/") "eager" "lazy") "FetchPriority" (cond (strings.Contains .Destination "/images/lessons/") "low" "") "Decoding" "async" "Resources" .Page.Resources "OptimConfig" $optim | partial "plugin/image.html" -}}
+    {{- dict "Page" .Page "Src" .Destination "Alt" .PlainText "Title" .Title "Caption" .Text "Linked" $linked "Loading" (cond (strings.Contains .Destination "/images/lessons/") "eager" "lazy") "FetchPriority" (cond (strings.Contains .Destination "/images/lessons/") "low" "") "Sizes" "(max-width: 640px) 92vw, 800px" "Decoding" "async" "Resources" .Page.Resources "OptimConfig" $optim | partial "plugin/image.html" -}}
     <figcaption class="image-caption">
       {{- .Title | safeHTML -}}
     </figcaption>
   </figure>
 {{- else -}}
   {{- $linked := (eq $lightgallery "force") | or ($lightgallery | and (ne .Title "")) -}}
-  {{- dict "Page" .Page "Src" .Destination "Alt" .PlainText "Title" .Title "Linked" $linked "Loading" (cond (strings.Contains .Destination "/images/lessons/") "eager" "lazy") "FetchPriority" (cond (strings.Contains .Destination "/images/lessons/") "low" "") "Decoding" "async" "Resources" .Page.Resources "OptimConfig" $optim | partial "plugin/image.html" -}}
+  {{- dict "Page" .Page "Src" .Destination "Alt" .PlainText "Title" .Title "Linked" $linked "Loading" (cond (strings.Contains .Destination "/images/lessons/") "eager" "lazy") "FetchPriority" (cond (strings.Contains .Destination "/images/lessons/") "low" "") "Sizes" "(max-width: 640px) 92vw, 800px" "Decoding" "async" "Resources" .Page.Resources "OptimConfig" $optim | partial "plugin/image.html" -}}
 {{- end -}}
