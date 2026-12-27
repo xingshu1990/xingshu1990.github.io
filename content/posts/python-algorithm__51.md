@@ -2,7 +2,7 @@
 title: "第51课｜文件批量处理与内容检索工具"
 url: "/python-algorithm/51/"
 slug: "51"
-date: 2026-12-28T00:30:00+08:00
+date: 2026-12-28T00:05:00+08:00
 description: "第五阶段综合实战开篇：用Python标准库打造文件批量检索工具，掌握目录剪枝、编码回退、流式内存优化、防注入CSV导出与项目测试。"
 categories:
   - Python算法
