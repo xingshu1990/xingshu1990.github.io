@@ -1,5 +1,5 @@
 ---
-title: "第27课｜二分查找"
+title: "Python 二分查找：原理与代码｜第27课"
 url: "/python-algorithm/27/"
 slug: "27"
 date: 2026-12-18T00:00:02+08:00

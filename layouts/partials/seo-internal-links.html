@@ -45,11 +45,18 @@
 {{- end -}}
 {{- $related := slice -}}
 {{- if and (ge $idx 0) (gt (len $sameCat) 0) -}}
-  {{- $lo := sub $idx 2 -}}{{- if lt $lo 0 }}{{ $lo = 0 }}{{ end -}}
-  {{- $hi := add $idx 2 -}}{{- if ge $hi (len $sameCat) }}{{ $hi = sub (len $sameCat) 1 }}{{ end -}}
+  {{- $lo := sub $idx 3 -}}{{- if lt $lo 0 }}{{ $lo = 0 }}{{ end -}}
+  {{- $hi := add $idx 3 -}}{{- if ge $hi (len $sameCat) }}{{ $hi = sub (len $sameCat) 1 }}{{ end -}}
   {{- range $i := seq $lo $hi -}}
-    {{- if and (ge $i 0) (ne $i $idx) -}}
+    {{- if and (ge $i 0) (ne $i $idx) (lt (len $related) 5) -}}
       {{- $related = $related | append (index $sameCat $i) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if lt (len $related) 5 -}}
+    {{- range $i := seq (sub $idx 6) (add $idx 6) -}}
+      {{- if and (ge $i 0) (lt $i (len $sameCat)) (ne $i $idx) (lt (len $related) 5) -}}
+        {{- $related = $related | append (index $sameCat $i) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
@@ -66,7 +73,7 @@
       </ul>
     </div>
     <div class="seo-nav-col">
-      <h3>同系列推荐</h3>
+      <h3>同系列相关 5 篇</h3>
       <ul>
         {{- range $related }}<li><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></li>{{ end -}}
       </ul>

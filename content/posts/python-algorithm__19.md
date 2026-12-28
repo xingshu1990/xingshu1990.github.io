@@ -1,5 +1,5 @@
 ---
-title: "第19课｜栈"
+title: "Python 栈：后进先出与括号匹配｜第19课"
 url: "/python-algorithm/19/"
 slug: "19"
 date: 2026-12-16T00:00:02+08:00

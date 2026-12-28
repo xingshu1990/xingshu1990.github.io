@@ -1,5 +1,5 @@
 ---
-title: "第22课｜树与二叉树"
+title: "Python 树与二叉树入门｜第22课"
 url: "/python-algorithm/22/"
 slug: "22"
 date: 2026-12-17T00:00:02+08:00

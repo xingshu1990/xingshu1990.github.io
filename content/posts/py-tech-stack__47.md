@@ -1,5 +1,5 @@
 ---
-title: "第47课｜Git 高级运维与工程化收官：stash 多栈、notes 批注、bundle 离线包、历史清理与裸仓库 CI 门禁——把「手滑、泄密、断网、上线」四类事故兜住"
+title: "第47课｜Git 高级运维：stash、notes、bundle 与裸仓库 CI"
 url: "/py-tech-stack/47-git-ops/"
 slug: "47-git-ops"
 date: 2026-12-28T00:00:04+08:00

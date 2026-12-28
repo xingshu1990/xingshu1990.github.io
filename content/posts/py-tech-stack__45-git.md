@@ -1,5 +1,5 @@
 ---
-title: "第45课｜Git 协作进阶②：Fork 与上游同步、交互式 rebase、本地 Git Hook——从「没权限改总店」到「自己开分店、把草稿整理好再交单」"
+title: "第45课｜Git 协作进阶②：Fork、rebase 与 Git Hook"
 url: "/py-tech-stack/45-git/"
 slug: "45-git"
 date: 2026-12-23T00:00:04+08:00

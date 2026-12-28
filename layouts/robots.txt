@@ -2,9 +2,8 @@
 User-agent: *
 Allow: /
 
-# Block tag and category pages to prevent duplicate content
+# Block tag pages to prevent duplicate content; allow /categories/ (linked from every article)
 Disallow: /tags/
-Disallow: /categories/
 Disallow: /archives/
 Disallow: /search/
 Disallow: /links/

@@ -1,5 +1,5 @@
 ---
-title: "第21课｜哈希表（按键一次定位 · 第二阶段）"
+title: "Python 哈希表：按键一次定位｜第21课"
 url: "/python-algorithm/21/"
 slug: "21"
 date: 2026-12-17T00:00:01+08:00

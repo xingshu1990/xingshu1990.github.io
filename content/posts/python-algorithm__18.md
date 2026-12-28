@@ -1,5 +1,5 @@
 ---
-title: "第18课｜链表"
+title: "Python 链表：单向与双向实现｜第18课"
 url: "/python-algorithm/18/"
 slug: "18"
 date: 2026-12-16T00:00:01+08:00

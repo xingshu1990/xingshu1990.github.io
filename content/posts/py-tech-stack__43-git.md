@@ -1,5 +1,5 @@
 ---
-title: "第43课｜Git 远程协作入门：把本地仓库连到「云端」——remote / push / pull / clone 与 13 个坑"
+title: "第43课｜Git 远程协作入门：remote / push / pull / clone"
 url: "/py-tech-stack/43-git/"
 slug: "43-git"
 date: 2026-12-22T00:00:07+08:00
