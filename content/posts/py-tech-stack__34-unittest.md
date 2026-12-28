@@ -1,5 +1,5 @@
 ---
-title: "第34课｜把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测试"
+title: "把散落的零件收进工具箱：类与模块化重构 + unittest 自动化测试｜第34课"
 url: "/py-tech-stack/34-unittest/"
 slug: "34-unittest"
 date: 2026-12-18T00:00:06+08:00

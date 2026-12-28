@@ -1,5 +1,5 @@
 ---
-title: "第10课｜JSON：把'整箱行李'原封不动存进文件"
+title: "JSON：把「整箱行李」原封不动存进文件｜第10课"
 url: "/py-tech-stack/10-json/"
 slug: "10-json"
 date: 2026-12-08T00:00:09+08:00

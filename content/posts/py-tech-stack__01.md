@@ -1,5 +1,5 @@
 ---
-title: "第1课｜让电脑开口说话：print 和「变量」"
+title: "让电脑开口说话：print 和「变量」｜第1课"
 url: "/py-tech-stack/01/"
 slug: "01"
 date: 2026-12-07T00:00:02+08:00

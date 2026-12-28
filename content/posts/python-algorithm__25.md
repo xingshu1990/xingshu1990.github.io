@@ -1,5 +1,5 @@
 ---
-title: "第25课｜图及其基本表示"
+title: "Python 图及其基本表示｜第25课"
 url: "/python-algorithm/25/"
 slug: "25"
 date: 2026-12-17T00:00:05+08:00

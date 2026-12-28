@@ -1,5 +1,5 @@
 ---
-title: "第6课｜函数"
+title: "Python 函数｜第6课"
 url: "/python-algorithm/06/"
 slug: "06"
 date: 2026-12-10T00:00:05+08:00

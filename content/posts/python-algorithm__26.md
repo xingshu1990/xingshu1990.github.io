@@ -1,5 +1,5 @@
 ---
-title: "第26课｜线性查找（顺序查找）"
+title: "Python 线性查找（顺序查找）｜第26课"
 url: "/python-algorithm/26/"
 slug: "26"
 date: 2026-12-18T00:00:01+08:00

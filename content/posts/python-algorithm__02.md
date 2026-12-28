@@ -1,5 +1,5 @@
 ---
-title: "第2课｜变量与数据类型（Python 侧）"
+title: "Python 变量与数据类型（Python 侧）｜第2课"
 url: "/python-algorithm/02/"
 slug: "02"
 date: 2026-12-10T00:00:01+08:00

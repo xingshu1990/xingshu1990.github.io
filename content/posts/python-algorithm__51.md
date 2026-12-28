@@ -1,5 +1,5 @@
 ---
-title: "第51课｜文件批量处理与内容检索工具"
+title: "Python 文件批量处理与内容检索工具｜第51课"
 url: "/python-algorithm/51/"
 slug: "51"
 date: 2026-12-28T00:05:00+08:00

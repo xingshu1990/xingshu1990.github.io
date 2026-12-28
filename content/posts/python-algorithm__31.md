@@ -1,5 +1,5 @@
 ---
-title: "第31课｜快速排序"
+title: "Python 快速排序｜第31课"
 url: "/python-algorithm/31/"
 slug: "31"
 date: 2026-12-19T00:00:03+08:00

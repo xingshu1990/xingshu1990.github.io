@@ -1,5 +1,5 @@
 ---
-title: "第13课｜常用标准库：Python 自带的工具箱"
+title: "Python 常用标准库：Python 自带的工具箱｜第13课"
 url: "/python-algorithm/13/"
 slug: "13"
 date: 2026-12-14T00:00:01+08:00

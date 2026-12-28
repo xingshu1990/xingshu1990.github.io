@@ -1,5 +1,5 @@
 ---
-title: "第45课｜Git 协作进阶②：Fork、rebase 与 Git Hook"
+title: "Git 协作进阶②：Fork、rebase 与 Git Hook｜第45课"
 url: "/py-tech-stack/45-git/"
 slug: "45-git"
 date: 2026-12-23T00:00:04+08:00

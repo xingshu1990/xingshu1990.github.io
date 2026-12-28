@@ -1,5 +1,5 @@
 ---
-title: "第10课｜异常处理"
+title: "Python 异常处理｜第10课"
 url: "/python-algorithm/10/"
 slug: "10"
 date: 2026-12-13T00:00:01+08:00

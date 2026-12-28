@@ -1,5 +1,5 @@
 ---
-title: "第31课｜让助手学会「连着办事」：多步工具调用与 Agent 入门"
+title: "让助手学会「连着办事」：多步工具调用与 Agent 入门｜第31课"
 url: "/py-tech-stack/31-agent/"
 slug: "31-agent"
 date: 2026-12-16T00:00:09+08:00

@@ -1,5 +1,5 @@
 ---
-title: "第47课｜Git 高级运维：stash、notes、bundle 与裸仓库 CI"
+title: "Git 高级运维：stash、notes、bundle 与裸仓库 CI｜第47课"
 url: "/py-tech-stack/47-git-ops/"
 slug: "47-git-ops"
 date: 2026-12-28T00:00:04+08:00

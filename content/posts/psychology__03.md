@@ -1,5 +1,5 @@
 ---
-title: "第3课｜沉没成本谬误（Sunk Cost Fallacy）"
+title: "沉没成本谬误（Sunk Cost Fallacy）｜第3课"
 url: "/psychology/03/"
 slug: "03"
 date: 2026-12-07T00:00:05+08:00

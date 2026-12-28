@@ -1,5 +1,5 @@
 ---
-title: "第4课｜条件判断（Python 侧）"
+title: "Python 条件判断（Python 侧）｜第4课"
 url: "/python-algorithm/04/"
 slug: "04"
 date: 2026-12-10T00:00:03+08:00

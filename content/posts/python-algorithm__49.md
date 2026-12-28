@@ -1,5 +1,5 @@
 ---
-title: "第49课｜算法在真实业务中的应用"
+title: "Python 算法在真实业务中的应用｜第49课"
 url: "/python-algorithm/49/"
 slug: "49"
 date: 2026-12-27T00:00:00+08:00

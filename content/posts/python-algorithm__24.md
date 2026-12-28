@@ -1,5 +1,5 @@
 ---
-title: "第24课｜堆与优先队列"
+title: "Python 堆与优先队列｜第24课"
 url: "/python-algorithm/24/"
 slug: "24"
 date: 2026-12-17T00:00:04+08:00

@@ -1,5 +1,5 @@
 ---
-title: "第5课｜循环（Python 侧）"
+title: "Python 循环（Python 侧）｜第5课"
 url: "/python-algorithm/05/"
 slug: "05"
 date: 2026-12-10T00:00:04+08:00

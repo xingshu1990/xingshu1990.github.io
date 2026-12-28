@@ -1,5 +1,5 @@
 ---
-title: "第47课｜异步编程：asyncio 单线程事件循环与限流实战"
+title: "Python 异步编程：asyncio 单线程事件循环与限流实战｜第47课"
 url: "/python-algorithm/47-asyncio/"
 slug: "47-asyncio"
 date: 2026-12-25T00:00:01+08:00

@@ -1,5 +1,5 @@
 ---
-title: "第29课｜选择排序"
+title: "Python 选择排序｜第29课"
 url: "/python-algorithm/29/"
 slug: "29"
 date: 2026-12-19T00:00:01+08:00

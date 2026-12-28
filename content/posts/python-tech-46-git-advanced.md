@@ -1,5 +1,5 @@
 ---
-title: "第46课｜Git 协作进阶③：bisect、worktree、submodule 与 reflog"
+title: "Git 协作进阶③：bisect、worktree、submodule 与 reflog｜第46课"
 url: "/py-tech-stack/46-git-advanced/"
 slug: "46-git-advanced"
 date: 2026-12-24T00:00:04+08:00

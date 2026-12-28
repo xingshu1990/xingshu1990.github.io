@@ -1,5 +1,5 @@
 ---
-title: "第19课｜关键词提取：TextRank 与「选楼长」"
+title: "关键词提取：TextRank 与「选楼长」｜第19课"
 url: "/py-tech-stack/19-textrank/"
 slug: "19-textrank"
 date: 2026-12-11T00:00:04+08:00

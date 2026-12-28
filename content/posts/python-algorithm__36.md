@@ -1,5 +1,5 @@
 ---
-title: "第36课｜回溯"
+title: "Python 回溯｜第36课"
 url: "/python-algorithm/36/"
 slug: "36"
 date: 2026-12-21T00:00:03+08:00

@@ -20,7 +20,7 @@
 
 ```markdown
 ---
-title: "第N课｜主题"
+title: "关键词在前、主题说明｜第N课"
 url: "/python-algorithm/48/"
 slug: "48"
 date: 2026-12-26T00:00:00+08:00
@@ -41,7 +41,7 @@ lesson: 48
 ```
 
 要点：
-- `title` 用 `第N课｜主题` 格式，与现有文章一致；`lesson` 必须为纯整数（排序依赖它）。
+- `title` 用「**关键词在前、主题说明｜第N课**」格式（例：`Python 二分查找：原理与代码｜第27课`、`认知失调：为什么贵的东西越看越好｜第12课`），**≤50 字**（加上站点后缀「 - 行书的个人博客」后 ≤60 字，避免搜索结果页截断）；不要用 ASCII 单引号 `'`（会被转义成 `&#39;` 多占 4 字），改用「」；`lesson` 必须为纯整数（排序依赖它）。
 - `description` 里不要出现 `---`，否则会截断 front matter。
 - 正文首行放图解引用，图片文件需先复制到 `static/images/lessons/<系列目录>/<slug>.png`，再按第 3 节切成 6 片竖排 JPEG 并把首行替换为 6 行引用。
 - 保留课程 Markdown 的所有围栏代码块闭合完整；行内代码/公式原样保留。
@@ -103,7 +103,7 @@ git push origin main
 ## 5. 发布检查清单（写入执行报告）
 
 - [ ] 文章文件已写入 `D:\hugo\blog\content\posts\`（路径）
-- [ ] front matter 完整（title/url/slug/date/description/categories/tags/lesson）
+- [ ] front matter 完整（title/url/slug/date/description/categories/tags/lesson）；title 关键词在前、≤50 字、无 ASCII 单引号
 - [ ] 图解 PNG 已复制到 `static/images/lessons/` 且正文引用路径一致
 - [ ] `git commit` 与 `git push origin main` 均成功（给出 commit 短哈希）
 - [ ] 线上 URL 轮询返回 HTTP 200（给出 URL 与耗时）

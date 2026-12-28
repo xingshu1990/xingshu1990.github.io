@@ -1,5 +1,5 @@
 ---
-title: "第20课｜队列（先进先出 FIFO · 第二阶段）"
+title: "Python 队列｜第20课"
 url: "/python-algorithm/20/"
 slug: "20"
 date: 2026-12-16T00:00:03+08:00

@@ -1,5 +1,5 @@
 ---
-title: "第3课｜条件判断：if / elif / else"
+title: "条件判断：if / elif / else｜第3课"
 url: "/py-tech-stack/03-if/"
 slug: "03-if"
 date: 2026-12-07T00:00:06+08:00

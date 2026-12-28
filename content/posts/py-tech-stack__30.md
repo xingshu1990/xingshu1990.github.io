@@ -1,5 +1,5 @@
 ---
-title: "第30课｜让模型学会「叫人办事」：工具调用（Function Calling）入门"
+title: "让模型学会「叫人办事」：工具调用（Function Calling）入门｜第30课"
 url: "/py-tech-stack/30/"
 slug: "30"
 date: 2026-12-16T00:00:08+08:00

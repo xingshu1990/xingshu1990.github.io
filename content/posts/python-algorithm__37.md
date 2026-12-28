@@ -1,5 +1,5 @@
 ---
-title: "第37课｜分治算法"
+title: "Python 分治算法｜第37课"
 url: "/python-algorithm/37/"
 slug: "37"
 date: 2026-12-21T00:00:04+08:00

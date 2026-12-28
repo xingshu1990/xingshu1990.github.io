@@ -1,5 +1,5 @@
 ---
-title: "第16课｜数组与动态数组"
+title: "Python 数组与动态数组｜第16课"
 url: "/python-algorithm/16/"
 slug: "16"
 date: 2026-12-15T00:00:02+08:00

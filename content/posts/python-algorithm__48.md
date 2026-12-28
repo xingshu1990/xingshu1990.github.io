@@ -1,5 +1,5 @@
 ---
-title: "第48课｜大规模数据处理"
+title: "Python 大规模数据处理｜第48课"
 url: "/python-algorithm/48/"
 slug: "48"
 date: 2026-12-26T00:00:00+08:00

@@ -1,5 +1,5 @@
 ---
-title: "第40课｜给留言小助手接上 HTTP API"
+title: "给留言小助手接上 HTTP API｜第40课"
 url: "/py-tech-stack/40-http-api/"
 slug: "40-http-api"
 date: 2026-12-21T00:00:07+08:00

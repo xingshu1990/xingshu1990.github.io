@@ -1,5 +1,5 @@
 ---
-title: "第25课｜从「加权」到「骨架」：把 Transformer 一层层搭起来"
+title: "从「加权」到「骨架」：把 Transformer 一层层搭起来｜第25课"
 url: "/py-tech-stack/25-transformer/"
 slug: "25-transformer"
 date: 2026-12-13T00:00:09+08:00

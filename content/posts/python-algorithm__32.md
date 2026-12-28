@@ -1,5 +1,5 @@
 ---
-title: "第32课｜归并排序"
+title: "Python 归并排序｜第32课"
 url: "/python-algorithm/32/"
 slug: "32"
 date: 2026-12-20T00:00:01+08:00

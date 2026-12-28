@@ -1,5 +1,5 @@
 ---
-title: "第5课｜字典 dict：给每个抽屉贴个名字"
+title: "字典 dict：给每个抽屉贴个名字｜第5课"
 url: "/py-tech-stack/05-dict/"
 slug: "05-dict"
 date: 2026-12-08T00:00:03+08:00

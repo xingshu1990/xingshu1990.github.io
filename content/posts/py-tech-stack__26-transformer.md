@@ -1,5 +1,5 @@
 ---
-title: "第26课｜把 Transformer 训起来：让 3186 个参数自己学"
+title: "把 Transformer 训起来：让 3186 个参数自己学｜第26课"
 url: "/py-tech-stack/26-transformer/"
 slug: "26-transformer"
 date: 2026-12-14T00:00:06+08:00

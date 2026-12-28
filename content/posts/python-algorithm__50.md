@@ -1,5 +1,5 @@
 ---
-title: "第50课｜综合算法项目训练"
+title: "Python 综合算法项目训练｜第50课"
 url: "/python-algorithm/50/"
 slug: "50"
 date: 2026-12-27T12:00:00+08:00

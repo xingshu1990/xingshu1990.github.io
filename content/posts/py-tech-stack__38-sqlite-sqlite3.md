@@ -1,5 +1,5 @@
 ---
-title: "第38课｜数据库入门：SQLite 与 sqlite3——把 40 条留言装进带目录的账本"
+title: "数据库入门：SQLite 与 sqlite3——把 40 条留言装进带目录的账本｜第38课"
 url: "/py-tech-stack/38-sqlite-sqlite3/"
 slug: "38-sqlite-sqlite3"
 date: 2026-12-20T00:00:03+08:00

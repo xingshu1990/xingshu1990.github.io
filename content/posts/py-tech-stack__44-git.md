@@ -1,5 +1,5 @@
 ---
-title: "第44课｜Git 协作进阶：Pull Request、分支保护与标签"
+title: "Git 协作进阶：Pull Request、分支保护与标签｜第44课"
 url: "/py-tech-stack/44-git/"
 slug: "44-git"
 date: 2026-12-23T00:00:03+08:00

@@ -1,5 +1,5 @@
 ---
-title: "第1课｜Python 与 Rust 开发环境及基本运行机制（Python 侧）"
+title: "Python 与 Rust 开发环境及基本运行机制（Python 侧）｜第1课"
 url: "/python-algorithm/01/"
 slug: "01"
 date: 2026-12-09T00:00:01+08:00

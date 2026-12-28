@@ -1,5 +1,5 @@
 ---
-title: "第17课｜把「词」变成「数」：词袋向量与 TF-IDF"
+title: "把「词」变成「数」：词袋向量与 TF-IDF｜第17课"
 url: "/py-tech-stack/17-tf-idf/"
 slug: "17-tf-idf"
 date: 2026-12-10T00:00:10+08:00

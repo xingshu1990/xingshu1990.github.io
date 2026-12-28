@@ -1,5 +1,5 @@
 ---
-title: "第49课｜支付疼痛：为什么掏现金肉疼、扫码没感觉"
+title: "支付疼痛：为什么掏现金肉疼、扫码没感觉｜第49课"
 url: "/psychology/49-pain-of-paying/"
 slug: "49-pain-of-paying"
 date: 2026-12-25
