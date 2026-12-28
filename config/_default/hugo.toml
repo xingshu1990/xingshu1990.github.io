@@ -35,7 +35,11 @@ copyright = "2026 行书"
 
 [params]
   version = "1.0.X"
-  description = "行书的个人博客：Python 算法、Python 技术栈、心理学与生活应用"
+  description = "行书的个人博客：Python 算法与 Python 技术栈课程、心理学与生活应用笔记，每课配图解、可运行代码与实测结果，适合从零系统学习。"
+  index_with_subtitle = true
+
+  [params.header.subtitle]
+    name = "Python 算法、心理学与技术栈"
   lightgallery = "force"
   summary_plainify = true
   collection_navigation = true
