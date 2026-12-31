@@ -15,15 +15,15 @@ seo:
     - "/images/lessons/python-algorithm/26-01.webp"
 ---
 
-![第26课 线性查找（顺序查找）（1/5）](/images/lessons/python-algorithm/26-01.webp)
+![第26课 线性查找（顺序查找）（1/1）](/images/lessons/python-algorithm/26-01.webp)
 
-![第26课 线性查找（顺序查找）（2/5）](/images/lessons/python-algorithm/26-02.webp)
 
-![第26课 线性查找（顺序查找）（3/5）](/images/lessons/python-algorithm/26-03.webp)
 
-![第26课 线性查找（顺序查找）（4/5）](/images/lessons/python-algorithm/26-04.webp)
 
-![第26课 线性查找（顺序查找）（5/5）](/images/lessons/python-algorithm/26-05.webp)
+
+
+
+
 
 ---
 

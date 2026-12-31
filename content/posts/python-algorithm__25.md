@@ -15,15 +15,15 @@ seo:
     - "/images/lessons/python-algorithm/25-01.webp"
 ---
 
-![第25课｜图及其基本表示（1/5）](/images/lessons/python-algorithm/25-01.webp)
+![第25课｜图及其基本表示（1/1）](/images/lessons/python-algorithm/25-01.webp)
 
-![第25课｜图及其基本表示（2/5）](/images/lessons/python-algorithm/25-02.webp)
 
-![第25课｜图及其基本表示（3/5）](/images/lessons/python-algorithm/25-03.webp)
 
-![第25课｜图及其基本表示（4/5）](/images/lessons/python-algorithm/25-04.webp)
 
-![第25课｜图及其基本表示（5/5）](/images/lessons/python-algorithm/25-05.webp)
+
+
+
+
 
 ---
 

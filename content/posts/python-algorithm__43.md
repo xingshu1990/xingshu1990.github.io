@@ -30,7 +30,7 @@ seo:
 
 ## 二、本课知识地图
 
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（1/6）](/images/lessons/python-algorithm/43-01.webp)
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（1/5）](/images/lessons/python-algorithm/43-01.webp)
 
 | 模块 | 解决什么问题 | 关键结论 |
 |---|---|---|
@@ -43,7 +43,7 @@ seo:
 
 ## 三、生活化引入：奶茶店出餐慢，该先改哪一步
 
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（2/6）](/images/lessons/python-algorithm/43-02.webp)
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（2/5）](/images/lessons/python-algorithm/43-02.webp)
 
 第 42 课我们学会「先估阶数、再实测」。这节课把它用到真刀真枪的优化上。
 
@@ -110,7 +110,7 @@ seo:
 
 ## 七、核心知识四：优化手段二 —— 减少重复计算（缓存 / 记忆化）
 
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（3/6）](/images/lessons/python-algorithm/43-03.webp)
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（3/5）](/images/lessons/python-algorithm/43-03.webp)
 
 场景：对同一份数据反复查「前 k 个数的和」。朴素做法是每次都从头加一遍，查 q 次就做 q 遍。
 
@@ -167,7 +167,7 @@ C 号称「一次过」，理论上比 B 少扫一遍字典，实测却比 B **�
 
 ## 十、Python 完整实现
 
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（4/6）](/images/lessons/python-algorithm/43-04.webp)
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（4/5）](/images/lessons/python-algorithm/43-04.webp)
 
 代码文件（本页底部下载卡片可下载）：`第43课_算法性能优化.py`
 
@@ -233,9 +233,9 @@ def count_by_set(items):
 
 ## 十四、常见错误与解决方法（实测）
 
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（5/6）](/images/lessons/python-algorithm/43-05.webp)
+![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（5/5）](/images/lessons/python-algorithm/43-05.webp)
 
-![第43课 算法性能优化：从「能跑」到「跑得快」的完整流程（6/6）](/images/lessons/python-algorithm/43-06.webp)
+
 
 **错误 1（崩溃，退出码 1）：把字符串当下标做减法**
 

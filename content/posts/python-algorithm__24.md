@@ -15,13 +15,13 @@ seo:
     - "/images/lessons/python-algorithm/24-01.webp"
 ---
 
-![第24课 堆与优先队列（1/4）](/images/lessons/python-algorithm/24-01.webp)
+![第24课 堆与优先队列（1/1）](/images/lessons/python-algorithm/24-01.webp)
 
-![第24课 堆与优先队列（2/4）](/images/lessons/python-algorithm/24-02.webp)
 
-![第24课 堆与优先队列（3/4）](/images/lessons/python-algorithm/24-03.webp)
 
-![第24课 堆与优先队列（4/4）](/images/lessons/python-algorithm/24-04.webp)
+
+
+
 
 ---
 
