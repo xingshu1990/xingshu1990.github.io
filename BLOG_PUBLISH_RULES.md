@@ -85,7 +85,8 @@ lesson: 48
 
 - `.excalidraw` 源文件中禁止使用 `fontFamily=1`（Virgil）和 `fontFamily=5`（Excalifont）手写体；文本统一使用 `fontFamily=3`（Cascadia）或 `2`（Helvetica），由渲染模板统一映射字体。
 - 渲染入口固定为 `C:\Users\Administrator\.workbuddy-ai\skills\excalidraw-diagram\scripts\render_template.html`：已用 `@font-face` + `unicode-range` 把 Excalidraw 的 4 个字体族名重新绑定到本机真实字体——西文/数字/符号走 `Cascadia Code`（等宽、零号带斜杠，`0` 与 `o/O`、`1/l/I` 互不混淆），中文走 `Noto Sans SC`（端正黑体）。字体文件随 skill 自带于 `scripts/fonts/`，无需安装。
-- **不得绕过该模板自行改 `<text>` 的 `font-family`**，否则会破坏 Excalidraw 的排版测量，导致换行与框宽错位。
+- 模板在 `exportToSvg` 后还会强制把 `<text>` 的 `font-family` 改写为 `"Cascadia Code", "Noto Sans SC", "Microsoft YaHei", sans-serif`，以绕开 Excalidraw 动态注入的 `Excalifont`/`Xiaolai`/`Virgil` 手写字体（仅靠 `@font-face` 映射对 `fontFamily=5` 无效，曾导致算法第56/57课残留手写体）。
+- **不得自行改模板或事后改 `<text>` 的 `font-family`**，否则会破坏 Excalidraw 的排版测量，导致换行与框宽错位。验收时必须目视抽查覆盖 `fontFamily=5/1` 的课目，不能只靠文件 md5 一致。
 - 细则与邮件侧同步规则见 `C:\Users\Administrator\.workbuddy-ai\scripts\MAIL_RENDER_RULES.md`「图解字体规范」。
 - 例外：2026-12-31 对既有三类目 83 张图解做字体统一回填时，允许覆盖历史 PNG/WebP（用户明确要求）；日常新增课程仍遵守下方「不得覆盖」规则。
 
