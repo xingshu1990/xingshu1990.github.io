@@ -1,0 +1,78 @@
+{{- /* 站内链接预取：Speculation Rules（hover/mousedown 兜底）+ 可视区分块预取（2 条/300ms，上限 16） */ -}}
+<script type="speculationrules" id="fi-spec-base">
+{"prefetch":[{"where":{"and":[{"href_matches":"/**"},{"not":{"href_matches":["/*.xml","/*.json","/*.css","/*.js","/*.png","/*.jpg","/*.jpeg","/*.gif","/*.webp","/*.svg","/*.ico","/*.woff2"]}},{"not":{"selector_matches":"a[target=_blank],a[download],a[data-no-prefetch]"}}]},"eagerness":"moderate","relative_expiry":"600"}]}
+</script>
+<script type="speculationrules" id="fi-spec-list"></script>
+<script>
+(function () {
+  var origin = location.origin;
+  var base = document.getElementById('fi-spec-base');
+  var list = document.getElementById('fi-spec-list');
+  var supportsSpec = !!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'));
+  var linkPrefetch = !!(document.createElement('link').relList && document.createElement('link').relList.supports && document.createElement('link').relList.supports('prefetch'));
+  if (!supportsSpec && !linkPrefetch) return;
+
+  function ok(a) {
+    if (!a || !a.href) return false;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (e) { return false; }
+    if (u.origin !== origin) return false;
+    if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-no-prefetch')) return false;
+    if (/\.(xml|json|css|js|png|jpe?g|gif|webp|svg|ico|woff2?|zip|pdf)(\?|$)/i.test(u.pathname)) return false;
+    if (u.pathname === location.pathname && (!u.hash || u.hash === '#')) return false;
+    return true;
+  }
+  function visible(a) {
+    var r = a.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  }
+  function start() {
+    if (document.visibilityState === 'hidden') return;
+    var seen = {}, rules = [], queue = [], timer = null, count = 0, MAX = 16;
+    function flush(batch) {
+      if (!batch.length) return;
+      count += batch.length;
+      if (supportsSpec) {
+        rules.push({ source: 'list', urls: batch });
+        list.textContent = JSON.stringify({ prefetch: rules });
+      } else {
+        batch.forEach(function (u) {
+          var l = document.createElement('link');
+          l.rel = 'prefetch'; l.href = u; document.head.appendChild(l);
+        });
+      }
+    }
+    function pump() {
+      if (timer || !queue.length || count >= MAX || document.visibilityState === 'hidden') return;
+      timer = setTimeout(function () {
+        timer = null;
+        flush(queue.splice(0, Math.min(2, MAX - count)));
+        if (queue.length) pump();
+      }, 300);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var a = e.target;
+        if (e.isIntersecting) {
+          if (a._pfTimer) return;
+          a._pfTimer = setTimeout(function () {
+            a._pfTimer = null;
+            if (!visible(a) || !ok(a) || seen[a.href]) return;
+            seen[a.href] = 1; queue.push(a.href); pump();
+          }, 150);
+        } else if (a._pfTimer) {
+          clearTimeout(a._pfTimer); a._pfTimer = null;
+        }
+      });
+    }, { rootMargin: '100px' });
+    document.querySelectorAll('a[href]').forEach(function (a) { if (ok(a)) io.observe(a); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pump(); });
+  }
+  function schedule() {
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+    else setTimeout(start, 600);
+  }
+  if (document.readyState === 'complete') schedule();
+  else addEventListener('load', schedule);
+})();
+</script>
