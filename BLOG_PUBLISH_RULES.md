@@ -81,6 +81,14 @@ lesson: 48
 
 ## 3. 复制图解并切成竖排切片（必做）
 
+### 3.0 图解字体规范（2026-12-31 起，三类目统一，网站与邮件同时生效）
+
+- `.excalidraw` 源文件中禁止使用 `fontFamily=1`（Virgil）和 `fontFamily=5`（Excalifont）手写体；文本统一使用 `fontFamily=3`（Cascadia）或 `2`（Helvetica），由渲染模板统一映射字体。
+- 渲染入口固定为 `C:\Users\Administrator\.workbuddy-ai\skills\excalidraw-diagram\scripts\render_template.html`：已用 `@font-face` + `unicode-range` 把 Excalidraw 的 4 个字体族名重新绑定到本机真实字体——西文/数字/符号走 `Cascadia Code`（等宽、零号带斜杠，`0` 与 `o/O`、`1/l/I` 互不混淆），中文走 `Noto Sans SC`（端正黑体）。字体文件随 skill 自带于 `scripts/fonts/`，无需安装。
+- **不得绕过该模板自行改 `<text>` 的 `font-family`**，否则会破坏 Excalidraw 的排版测量，导致换行与框宽错位。
+- 细则与邮件侧同步规则见 `C:\Users\Administrator\.workbuddy-ai\scripts\MAIL_RENDER_RULES.md`「图解字体规范」。
+- 例外：2026-12-31 对既有三类目 83 张图解做字体统一回填时，允许覆盖历史 PNG/WebP（用户明确要求）；日常新增课程仍遵守下方「不得覆盖」规则。
+
 - 把本次生成的 `第NN课_主题_图解.png` 复制为 `D:\hugo\blog\static\images\lessons\<系列目录>\<slug>.png`（如 `psychology/50.png`）。若文件名已存在，不得覆盖。
 - **首图必须切成竖排多片 WebP**（整张 Excalidraw 巨图像素动辄 6000 万，iPhone 会被系统降采样，点击放大后模糊）。复制完 PNG 后立刻执行：
 

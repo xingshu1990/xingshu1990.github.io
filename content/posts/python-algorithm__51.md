@@ -517,7 +517,7 @@ def run_pipeline(root, keywords, out_dir, mode="any", use_regex=False,
 
 ## 十一、运行结果
 
-![第51课 文件批量处理与内容检索工具 概念图解（6/6）](/images/lessons/python-algorithm/51-06.webp)
+![第51课 文件批量处理与内容检索工具 概念图解（5/6）](/images/lessons/python-algorithm/51-05.webp)
 
 运行命令：
 
@@ -606,7 +606,7 @@ OK
 
 ## 十二、常见错误与解决方法（含本课真实踩坑记录）
 
-![第51课 文件批量处理与内容检索工具 概念图解（5/6）](/images/lessons/python-algorithm/51-05.webp)
+![第51课 文件批量处理与内容检索工具 概念图解（6/6）](/images/lessons/python-algorithm/51-06.webp)
 
 | 错误 / 现象 | 报错或后果 | 原因 | 正确做法 |
 |---|---|---|---|

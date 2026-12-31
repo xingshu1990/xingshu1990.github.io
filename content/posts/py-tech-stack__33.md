@@ -17,7 +17,7 @@ seo:
     - "/images/lessons/py-tech-stack/33-01.webp"
 ---
 
-![第 33 课 把项目变成服务：异常、日志与网页接口（1/5）](/images/lessons/py-tech-stack/33-01.webp)
+![第 33 课 把项目变成服务：异常、日志与网页接口（1/2）](/images/lessons/py-tech-stack/33-01.webp)
 
 ---
 
@@ -27,7 +27,7 @@ seo:
 
 ## 一、生活化引入：从「摆摊」到「开店」
 
-![第 33 课 把项目变成服务：异常、日志与网页接口（2/5）](/images/lessons/py-tech-stack/33-02.webp)
+![第 33 课 把项目变成服务：异常、日志与网页接口（2/2）](/images/lessons/py-tech-stack/33-02.webp)
 
 第 32 课结束时，你手里有一台很好用的「机器」：
 
@@ -761,7 +761,7 @@ six==1.17.0
 
 ## 七、第 4 步：服务层 —— 把 `handle()` 包成「不会崩、会记账」的 `ask()`（约 20 分钟）
 
-![第 33 课 把项目变成服务：异常、日志与网页接口（3/5）](/images/lessons/py-tech-stack/33-03.webp)
+
 
 ### 4.1 这一步解决什么问题
 
@@ -1781,7 +1781,7 @@ python day33_client.py --port 8765
 
 ## 十、第 7 步：兜底、并发、自检、八个坑（约 20 分钟）
 
-![第 33 课 把项目变成服务：异常、日志与网页接口（4/5）](/images/lessons/py-tech-stack/33-04.webp)
+
 
 ### 7.1 `--boom`：后端崩了，服务为什么没死
 
@@ -2612,7 +2612,7 @@ python _hw33_check.py
 
 ## 十六、本课小结与下一站
 
-![第 33 课 把项目变成服务：异常、日志与网页接口（5/5）](/images/lessons/py-tech-stack/33-05.webp)
+
 
 ### 一张表看完 7 步
 

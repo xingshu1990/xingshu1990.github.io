@@ -275,7 +275,7 @@ for o in todo:
 
 ## 十、运行结果
 
-![第49课 算法在真实业务中的应用 概念图解（6/6）](/images/lessons/python-algorithm/49-06.webp)
+![第49课 算法在真实业务中的应用 概念图解（5/6）](/images/lessons/python-algorithm/49-05.webp)
 
 以下为 `python 第49课_算法在真实业务中的应用.py` 在 Python 3.13.14 环境的一次完整实跑输出，**退出码 0，所有 `assert` 断言通过**。其中秒数/微秒耗时与内存字节数在重复运行时可能有轻微波动，订单笔数、超时数、金额、SKU 销量均固定随机种子可逐字复现。
 
@@ -351,7 +351,7 @@ DONE 总营收：10344 元；热销 Top3：[('热可可', 140), ('冰美式', 13
 
 ## 十二、常见错误与解决方法（三错实测）
 
-![第49课 算法在真实业务中的应用 概念图解（5/6）](/images/lessons/python-algorithm/49-05.webp)
+![第49课 算法在真实业务中的应用 概念图解（6/6）](/images/lessons/python-algorithm/49-06.webp)
 
 ### 错误 1（崩溃型）：工位空闲堆忘了初始化就 `heappop`
 

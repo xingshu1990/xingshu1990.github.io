@@ -537,7 +537,7 @@ python -m log_analyzer.main 第52课_演示数据 out_cli
 
 ## 十一、日志分析运行结果（逐字核对）
 
-![第52课 日志分析与统计工具 概念图解（6/6）](/images/lessons/python-algorithm/52-06.webp)
+![第52课 日志分析与统计工具 概念图解（5/6）](/images/lessons/python-algorithm/52-05.webp)
 
 以下输出块由脚本直接读入本次 `python 第52课_日志分析与统计工具.py` 的真实标准输出（Python 3.13.14，退出码 0），未经手工修改。除注明「单次实测」的耗时外，所有计数、比率、排行均固定可复现：
 
@@ -703,7 +703,7 @@ OK
 
 ## 十三、日志分析常见错误与解决方法（含三错误实测）
 
-![第52课 日志分析与统计工具 概念图解（5/6）](/images/lessons/python-algorithm/52-05.webp)
+![第52课 日志分析与统计工具 概念图解（6/6）](/images/lessons/python-algorithm/52-06.webp)
 
 ### 1. 本课三错误隔离实测输出（1 崩溃 + 2 静默）
 
