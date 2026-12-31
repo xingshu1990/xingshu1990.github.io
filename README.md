@@ -3,19 +3,25 @@
 在线阅读（含完整目录、正文图解与系列内链，各系列列表按课号从高到低排列）：
 
 - [博客首页](https://xingshu1990.github.io/)
-- **Python 算法系列（55 课，含图解与实战代码）**
-  - [最新：第 55 课 网络数据采集：超时重试与分页合规实战](https://xingshu1990.github.io/python-algorithm/55/)
-  - [系列目录（全部 55 课）](https://xingshu1990.github.io/categories/python%E7%AE%97%E6%B3%95/)
-- **Python 技术栈系列（49 课，进阶工具链 / Git / 数据处理 / AI 基础，文末附配套源码下载）**
-  - [最新：第 49 课 Python 命令行工具打包与一键发布](https://xingshu1990.github.io/py-tech-stack/49-cli-packaging/)
-  - [系列目录（全部 49 课）](https://xingshu1990.github.io/categories/python%E6%8A%80%E6%9C%AF%E6%A0%88/)
-- **心理学与生活应用系列（59 课，认知偏差与决策判断）**
-  - [最新：第 59 课 知识诅咒：为什么你懂了就讲不明白](https://xingshu1990.github.io/psychology/59/)
-  - [系列目录（全部 59 课）](https://xingshu1990.github.io/categories/%E5%BF%83%E7%90%86%E5%AD%A6/)
+- **Python 算法系列（57 课，含图解与实战代码）**
+  - [最新：第 57 课 多线程批量任务处理：线程池、锁与断点续跑](https://xingshu1990.github.io/python-algorithm/57/)
+  - [系列目录（全部 57 课）](https://xingshu1990.github.io/categories/python%E7%AE%97%E6%B3%95/)
+- **Python 技术栈系列（50 课，进阶工具链 / Git / 数据处理 / AI 基础，文末附配套源码下载）**
+  - [最新：第 50 课 NLP 命令行工具：真实文本模型打包、融合与部署](https://xingshu1990.github.io/py-tech-stack/50-nlp-cli-model/)
+  - [系列目录（全部 50 课）](https://xingshu1990.github.io/categories/python%E6%8A%80%E6%9C%AF%E6%A0%88/)
+- **心理学与生活应用系列（61 课，认知偏差与决策判断）**
+  - [最新：第 61 课 隐藏档案：为什么关键消息早就在屋里却没人说](https://xingshu1990.github.io/psychology/61/)
+  - [系列目录（全部 61 课）](https://xingshu1990.github.io/categories/%E5%BF%83%E7%90%86%E5%AD%A6/)
 - [全部分类](https://xingshu1990.github.io/categories/)
 - [文章归档（站内按课号顺序导航）](https://xingshu1990.github.io/archives/)
 - [站点地图 sitemap.xml（供搜索引擎抓取）](https://xingshu1990.github.io/sitemap.xml)
 - [实用小工具 · 日期计算器](https://xingshu1990.github.io/date-calculation.html)
+
+## 每日更新记录
+
+| 日期 | Python 算法 | Python 技术栈 | 心理学 |
+| --- | --- | --- | --- |
+| 2026-12-31 | 第 56 课 本地文件索引：倒排增量与两阶段检索；第 57 课 多线程批量任务处理：线程池、锁与断点续跑 | 第 50 课 NLP 命令行工具：真实文本模型打包、融合与部署 | 第 60 课 群体盲思：为什么一群聪明人会一起做蠢决定；第 61 课 隐藏档案：为什么关键消息早就在屋里却没人说 |
 
 ## 说明
 
