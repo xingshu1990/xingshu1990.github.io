@@ -131,3 +131,21 @@ git push origin main
 - [ ] 图解 PNG 已复制到 `static/images/lessons/` 且正文引用路径一致
 - [ ] `git commit` 与 `git push origin main` 均成功（给出 commit 短哈希）
 - [ ] 线上 URL 轮询返回 HTTP 200（给出 URL 与耗时）
+- [ ] `README.md` 已同步更新（最新课程、系列课数、当日更新记录）
+
+## 6. 更新 README.md（每次发布必做，与新文章同一 commit）
+
+推送前必须更新 `D:\hugo\blog\README.md`。先读取原文件，只改对应位置，保留其他全部内容与格式：
+
+1. **顶部系列条目**：
+   - 系列行数 `（NN 课，...）` 改为本次文章 front matter 的 `lesson`。
+   - 「最新：第 N 课 <标题>」行改为本次课程，链接改为线上 URL `https://xingshu1990.github.io<url前缀>`（如 `https://xingshu1990.github.io/psychology/61/`）。
+   - 「系列目录」链接保持不变。
+2. **「每日更新记录」表格**：
+   - 日期取 front matter `date` 的 `YYYY-MM-DD`。
+   - 表内已有该日期行：在对应系列单元格末尾追加 `第N课 <主题>`，与已有内容用中文分号 `；` 分隔，不覆盖旧内容。
+   - 表内无该日期行：在表头分隔行之后新增一行 `| YYYY-MM-DD | ... | ... | ... |`，本次系列填 `第N课 <主题>`，另两列填 `无新增`。
+   - 保留所有历史日期行，按日期从新到旧排列。
+3. `<主题>` 取文章 `title` 去掉 `｜第N课` 后缀；课号、标题必须与本次 front matter 一致。
+4. 自检：无重复日期行、三列齐全、最新链接与 url 一致，再执行第 4 节 `git add -A && git commit && git push origin main`（README、文章、图解在同一 commit）。
+5. 执行报告「博客发布」小节追加：README.md 更新结果（系列、课号、日期行）。
